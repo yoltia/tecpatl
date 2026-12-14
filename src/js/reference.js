@@ -360,6 +360,34 @@ window.REFERENCE = {
    "js": "L.phys.bjt.qpoint({ IB: 40, WB: 0.5, NE: 1e19, VCC: 12, RC: 1 }).vce",
    "esperado": 4.509377942888822,
    "tol": 1e-06
+  },
+  {
+   "grupo": "Coahuila",
+   "nombre": "Resistencia ideal de deriva, Si a 600 V",
+   "js": "L.phys.drift('Si', 600).Ron",
+   "esperado": 0.038135581044567504,
+   "tol": 1e-06
+  },
+  {
+   "grupo": "Coahuila",
+   "nombre": "Resistencia ideal de deriva, Si a 1200 V",
+   "js": "L.phys.drift('Si', 1200).Ron",
+   "esperado": 0.15254232417827002,
+   "tol": 1e-06
+  },
+  {
+   "grupo": "Coahuila",
+   "nombre": "Resistencia ideal de deriva, SiC a 1200 V",
+   "js": "L.phys.drift('SiC', 1200).Ron",
+   "esperado": 0.000277134346721391,
+   "tol": 1e-06
+  },
+  {
+   "grupo": "Coahuila",
+   "nombre": "Resistencia ideal de deriva, GaN a 650 V",
+   "js": "L.phys.drift('GaN', 650).Ron",
+   "esperado": 5.967688535650251e-05,
+   "tol": 1e-06
   }
  ]
 };

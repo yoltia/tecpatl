@@ -120,6 +120,17 @@ for IB, VCC, RC in [(20, 12, 2), (10, 9, 3), (40, 12, 1)]:
     v = bisect(f, 0, VCC)
     add('Transistor BJT', f'Punto Q: V_CE con I_B = {IB} µA, V_CC = {VCC} V, R_C = {RC} kΩ', f'L.phys.bjt.qpoint({{ IB: {IB}, WB: 0.5, NE: 1e19, VCC: {VCC}, RC: {RC} }}).vce', v, 1e-6)
 
+# 8. Coahuila: capa de deriva ideal (Baliga) y celda solar con temperatura, por otro camino.
+DB = {}
+for k in ['Si', 'SiC', 'GaN']:
+    blk = re.search(r"\{ k: '" + k + r"'[^}]*\}", src).group(0)
+    DB[k] = {x: num(x, blk) for x in ['er', 'mun', 'Ebr']}
+for k, VB in [('Si', 600), ('Si', 1200), ('SiC', 1200), ('GaN', 650)]:
+    d = DB[k]; eps = d['er'] * eps0 / 100; Ec = d['Ebr']; W = 2 * VB / Ec; ND = eps * Ec ** 2 / (2 * q * VB)
+    # resistencia integrando dx/(qμN_D) por la capa (numéricamente), no con la fórmula cerrada
+    x = np.linspace(0, W, 2001); Ron = float(np.trapezoid(np.full_like(x, 1 / (q * d['mun'] * ND)), x))
+    add('Coahuila', f'Resistencia ideal de deriva, {k} a {VB} V', f"L.phys.drift('{k}', {VB}).Ron", Ron, 1e-6)
+
 out = {'generado': datetime.date.today().isoformat(), 'por': 'tools/make_reference.py', 'casos': cases}
 (ROOT / 'src/js/reference.js').write_text(
     '/* ARCHIVO GENERADO por tools/make_reference.py: no lo edites a mano.\n'

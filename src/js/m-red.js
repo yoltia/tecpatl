@@ -279,7 +279,7 @@
       [[2, 2], [6, 1], [8, 5], [3, 5]].forEach(([i, j]) => hl.setAtom(j * 10 + i, 'P'));
       hl.setAtom(4 * 10 + 6, 'B');
       L.heroMode = '3d';
-      L.chips('#hmode', [['3d', 'Cristal 3D'], ['red', 'Portadores']], '3d', k => { L.heroMode = k; L.$('#htitle').textContent = k === '3d' ? 'Celda unitaria del silicio' : 'Red de silicio a 500 K con fósforo y boro'; });
+      L.chips('#hmode', [['3d', 'Cristal 3D'], ['red', 'Portadores']], '3d', k => { L.heroMode = k; L.$('#htitle').textContent = k === '3d' ? 'Cristal de silicio: 2×2×2 celdas' : 'Red de silicio a 500 K con fósforo y boro'; });
     },
     frame(dt) {
       if (L.heroMode !== 'red' && L.drawHero3D) { L.drawHero3D(hc, dt); return; }

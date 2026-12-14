@@ -82,18 +82,40 @@
   }
   L.phys.crystal = n => { const o = S.n; S.n = n; build(); const nb = new Array(atoms.length).fill(0); bonds.forEach(([a, b]) => { nb[a]++; nb[b]++; }); const k = atoms.findIndex(t => t.p.every(v => Math.abs(v - 0.25) < 1e-6)); const r = { atoms: atoms.length, cls: atoms.reduce((m, t) => (m[t.cls] = (m[t.cls] || 0) + 1, m), {}), coord: nb[k] }; S.n = o; build(); return r; };
   let H = null, hth = 0;
+  /* portada: cristal de silicio de 2×2×2 celdas que gira, con electrones (verde) y huecos (rojo) que viajan por los enlaces */
+  let HP = null, hdrag = null, hpitch = 0.42;
   L.drawHero3D = (cvh, dt) => {
-    if (!H) { const o = S.n; S.n = 1; build(); H = { atoms: atoms.slice(), bonds: bonds.slice() }; S.n = o; build(); }
-    const w = cvh.clientWidth, h = Math.min(460, Math.round(w * 0.7)), { c } = L.fit(cvh, h); hth += dt * 0.4;
-    c.fillStyle = '#0b1726'; c.fillRect(0, 0, w, h);
-    const P = p => { const x = p[0] - 0.5, y = p[1] - 0.5, z = p[2] - 0.5, ct = Math.cos(hth), st = Math.sin(hth), cp = Math.cos(0.42), sp = Math.sin(0.42);
-      const x1 = ct * x - st * y, y1 = st * x + ct * y, y2 = cp * y1 - sp * z, z2 = sp * y1 + cp * z, sc = Math.min(w, h) * 0.62, k = 4.2 / (4.2 + y2); return [w / 2 + x1 * sc * k, h / 2 - z2 * sc * k, y2, k, sc]; };
+    const NH = 2;
+    if (!H) {
+      const o = S.n; S.n = NH; build(); H = { atoms: atoms.slice(), bonds: bonds.slice() }; S.n = o; build();
+      H.adj = H.atoms.map(() => []); H.bonds.forEach(([a, b], i) => { H.adj[a].push(i); H.adj[b].push(i); });
+      HP = Array.from({ length: 22 }, (_, i) => ({ e: i < 15, b: Math.floor(Math.random() * H.bonds.length), t: Math.random(), dir: 1, sp: 0.5 + Math.random() * 0.7 }));
+      cvh.style.touchAction = 'pan-y';
+      cvh.addEventListener('pointerdown', e => { hdrag = [e.clientX, e.clientY]; });
+      cvh.addEventListener('pointermove', e => { if (!hdrag) return; hth -= (e.clientX - hdrag[0]) * 0.01; hpitch = L.clamp(hpitch + (e.clientY - hdrag[1]) * 0.006, 0.05, 1.2); hdrag = [e.clientX, e.clientY]; });
+      ['pointerup', 'pointerleave'].forEach(ev => cvh.addEventListener(ev, () => hdrag = null));
+    }
+    const w = cvh.clientWidth, h = Math.min(520, Math.round(w * 0.78)), { c } = L.fit(cvh, h); if (!hdrag) hth += dt * 0.25;
+    const bg = c.createRadialGradient(w * 0.5, h * 0.45, 10, w * 0.5, h * 0.5, Math.max(w, h) * 0.7); bg.addColorStop(0, '#143052'); bg.addColorStop(1, '#070f1a');
+    c.fillStyle = bg; c.fillRect(0, 0, w, h);
+    const P = p => { const x = (p[0] - NH / 2) / NH, y = (p[1] - NH / 2) / NH, z = (p[2] - NH / 2) / NH, ct = Math.cos(hth), st = Math.sin(hth), cp = Math.cos(hpitch), sp = Math.sin(hpitch);
+      const x1 = ct * x - st * y, y1 = st * x + ct * y, y2 = cp * y1 - sp * z, z2 = sp * y1 + cp * z, sc = Math.min(w, h) * 0.66, k = 3.2 / (3.2 + y2); return [w / 2 + x1 * sc * k, h / 2 - z2 * sc * k, y2, k, sc]; };
     const pp = H.atoms.map(a => P(a.p)), items = [];
-    H.bonds.forEach(([a, b]) => items.push({ d: (pp[a][2] + pp[b][2]) / 2 + 0.05, f: () => L.line(c, pp[a][0], pp[a][1], pp[b][0], pp[b][1], 'rgba(120,190,255,.55)', Math.max(2, pp[a][4] * 0.03 * pp[a][3])) }));
-    H.atoms.forEach((a, i) => items.push({ d: pp[i][2], f: () => { const [x, y, , k, sc] = pp[i], r = sc * 0.06 * k, g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, a.s ? '#18b6a4' : '#4c9be8'); g.addColorStop(1, '#0b2a45'); c.beginPath(); c.arc(x, y, r, 0, 7); c.fillStyle = g; c.fill(); } }));
+    H.bonds.forEach(([a, b]) => items.push({ d: (pp[a][2] + pp[b][2]) / 2 + 0.02, f: () => L.line(c, pp[a][0], pp[a][1], pp[b][0], pp[b][1], `rgba(120,190,255,${0.25 + 0.35 * pp[a][3] * pp[a][3]})`, Math.max(1.5, pp[a][4] * 0.016 * pp[a][3])) }));
+    H.atoms.forEach((a, i) => items.push({ d: pp[i][2], f: () => { const [x, y, , k, sc] = pp[i], r = sc * 0.032 * k, g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#8cc4ff'); g.addColorStop(1, '#2a5fa8'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }));
+    // portadores: avanzan por un enlace y al llegar a un átomo eligen otro enlace al azar
+    HP.forEach(q => {
+      q.t += dt * q.sp * q.dir;
+      if (q.t > 1 || q.t < 0) {
+        const [a, b] = H.bonds[q.b], at = q.t > 1 ? b : a, nb = H.adj[at].filter(i => i !== q.b), nx = nb.length ? nb[Math.floor(Math.random() * nb.length)] : q.b;
+        q.b = nx; const [na] = H.bonds[nx]; q.dir = na === at ? 1 : -1; q.t = q.dir > 0 ? 0 : 1;
+      }
+      const [a, b] = H.bonds[q.b], A = pp[a], B = pp[b], x = A[0] + (B[0] - A[0]) * q.t, y = A[1] + (B[1] - A[1]) * q.t, d = A[2] + (B[2] - A[2]) * q.t - 0.03, k = A[3];
+      items.push({ d, f: () => { const r = 13 * k, g = c.createRadialGradient(x, y, 0, x, y, r); const col = q.e ? '127,255,212' : '255,138,122'; g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(0.35, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } });
+    });
     items.sort((A, B) => B.d - A.d).forEach(it => it.f());
-    const E = [[0,0,0],[1,0,0],[1,1,0],[0,1,0],[0,0,1],[1,0,1],[1,1,1],[0,1,1]].map(P);
-    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a, b]) => L.line(c, E[a][0], E[a][1], E[b][0], E[b][1], 'rgba(200,220,240,.35)', 1.2, [5, 5]));
+    L.text(c, '● electrones', 14, h - 34, '#7fffd4', 12, 'left', 600, false); L.text(c, '● huecos', 14, h - 16, '#ff8a7a', 12, 'left', 600, false);
+    L.text(c, 'Arrastra para girar', w - 14, h - 16, 'rgba(200,220,240,.6)', 12, 'right', 400, false);
   };
   const VIEWS = { '001': [0, 1.5707], '100': [Math.PI / 2, 0], '110': [Math.PI / 4, 0], '111': [Math.PI / 4, -Math.atan(1 / Math.SQRT2)] };
   L.reg('cristal', {

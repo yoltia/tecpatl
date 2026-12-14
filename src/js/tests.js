@@ -170,6 +170,9 @@
     return { got: CONST.MAT.Si.ni300, exp: before, ok: CONST.MAT.Si.ni300 === before && Object.isFrozen(CONST.MAT.Si), tol: 'igual', extra: '' };
   });
   add('Constantes', 'Las estaciones usan la misma tabla de materiales que constants.js', () => ({ got: L.MAT === CONST.MAT ? 1 : 0, exp: 1, ok: L.MAT === CONST.MAT, tol: 'igual', extra: '' }));
+  /* Coahuila: la celda solar del modelo debe comportarse como una celda de silicio real */
+  add('Coahuila', 'dV_oc/dT de la celda de silicio entre −2.5 y −1.7 mV/K', () => { const a = L.phys.solarT(1000, 25).Voc, b = L.phys.solarT(1000, 65).Voc, d = (b - a) / 40 * 1e3; return { got: d, exp: -2.1, ok: d > -2.5 && d < -1.7, tol: '−2.5 a −1.7', extra: 'mV/K' }; });
+  add('Coahuila', 'Pérdida de potencia por temperatura entre 0.3 y 0.5 %/°C', () => { const a = L.phys.solarT(1000, 25).Pm, b = L.phys.solarT(1000, 65).Pm, d = (b / a - 1) / 40 * 100; return { got: d, exp: -0.4, ok: d < -0.3 && d > -0.5, tol: '−0.5 a −0.3', extra: '%/°C' }; });
   L.reg('pruebas', { init() { L.$('#trun').addEventListener('click', run); }, start() { if (!L.$('#tlist').children.length) run(); } });
   L.phys.tests = T;
 })();

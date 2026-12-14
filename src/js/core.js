@@ -189,7 +189,7 @@ window.LAB = (() => {
   }
   function init() {
     tidyPanels(); speedUI(); tabs(); paint();
-    try { const last = localStorage.getItem('lab-last'), a = last && $('#tabs a[href="#' + last + '"]'); if (a) { $('#cont').href = '#' + last; $('#contn').textContent = a.textContent.trim(); } else { $('#cont small').textContent = 'Empieza aquí'; } } catch (e) {}
+    try { const last = localStorage.getItem('lab-last'), a = last && $('#tabs a[href="#' + last + '"]'); if (a) { $('#cont').href = '#' + last; $('#contn').textContent = a.textContent.trim(); const en = $('#enter'); if (en) { en.href = '#' + last; en.textContent = 'Continuar: ' + a.textContent.trim(); } } else { $('#cont small').textContent = 'Empieza aquí'; } } catch (e) {}
     const mb = $('#menu'); if (mb) mb.addEventListener('click', () => document.body.classList.toggle('nav-open'));
     const sc = $('#scrim'); if (sc) sc.addEventListener('click', () => document.body.classList.remove('nav-open'));
     const rs = $('#progreset'); if (rs) rs.addEventListener('click', () => { PR = {}; try { localStorage.removeItem('lab-prog'); } catch (e) {} paint(); });

@@ -1,5 +1,5 @@
 {
- "version": "2.3.0",
+ "version": "2.4.0",
  "title": "Laboratorio de Semiconductores",
  "groups": [
   {
@@ -151,6 +151,11 @@
      "icon": "<path d=\"M6 40V20l10 6v-6l10 6v-6l10 6V8h6v32Z\"/>"
     },
     {
+     "id": "coahuila",
+     "name": "Semiconductores en Coahuila",
+     "icon": "<path d=\"M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24Z\"/><circle cx=\"24\" cy=\"20\" r=\"5\"/>"
+    },
+    {
      "id": "acerca",
      "name": "Acerca de",
      "icon": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path d=\"M24 22v12M24 15v1\"/>"
@@ -176,6 +181,7 @@
   "m-materiales.js",
   "m-industria.js",
   "m-industria-extra.js",
+  "m-coahuila.js",
   "exp.js",
   "quiz.js",
   "session.js",
