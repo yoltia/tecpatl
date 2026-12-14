@@ -17,6 +17,7 @@ src/js/reference.js    GENERADO por tools/make_reference.py
 src/js/session.js      Guardar y cargar la sesión del estudiante
 notebooks/             Cuadernos de Python (GENERADOS por tools/make_notebooks.py)
 data/mediciones/       Mediciones reales para validación
+hardware/trazador/     Trazador de curvas con Arduino: firmware, script de Python y guía de armado
 tools/                 Construcción, referencias, cuadernos y validación
 tests/run_tests.py     Revisión automática completa
 dist/                  Sitio construido (no se edita ni se sube a git)

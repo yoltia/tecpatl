@@ -1,0 +1,93 @@
+# Trazador de curvas I-V con Arduino
+
+Un instrumento barato (≈ 25 USD además del Arduino) para medir las curvas de los cinco experimentos del laboratorio con cientos de puntos en segundos. Los datos salen en el mismo formato CSV del laboratorio virtual y entran directo a los cuadernos y a `tools/validate_models.py`.
+
+## ¿Por qué no solo el multímetro?
+
+| | Multímetro a mano | Este trazador |
+|---|---|---|
+| Exactitud por punto | Mejor (0.1 a 0.5 %) | 0.1 a 0.3 % **después de calibrar con el multímetro** |
+| Puntos por curva | 10 a 20 | 100 a 300 |
+| Tiempo por curva | 10 a 20 min | Segundos (BJT: un par de minutos) |
+| Autocalentamiento | Sí: el dispositivo se calienta mientras anotas | Mínimo: cada punto dura milisegundos |
+| Corrientes de µA | Difícil | Sí (resolución ≈ 0.1 µA con R_s = 100 Ω) |
+
+La idea es usar **los dos**: el multímetro calibra el trazador en tres puntos y el trazador mide la curva.
+
+**No uses el ADC del Arduino:** tiene 10 bits (pasos de 4.9 mV) y no alcanza para la parte exponencial del diodo. Por eso va un ADS1115 de 16 bits.
+
+## Material
+
+| Pieza | Para qué | Notas |
+|---|---|---|
+| Arduino Uno o Nano | Controla todo por I²C y USB | |
+| ADS1115 (módulo) | ADC de 16 bits, 4 canales, con amplificador programable | Dirección 0x48 (ADDR a GND) |
+| 2 × MCP4725 (módulo) | DAC de 12 bits: fuentes A y B | Uno en 0x60 y otro en 0x61 (A0 a VCC). Algunos módulos vienen en 0x62/0x63: cámbialo en `trazador.ino` |
+| LM358 o TL072 | Dos seguidores de voltaje | Alimentado con 12 V |
+| TIP31 o BD139 | Refuerzo de corriente de la fuente A | Dentro del lazo del op-amp |
+| Eliminador de 12 V, 1 A | Alimentación de la fuente A | |
+| R_s: 100 Ω 1 % (y 1 Ω 1 W para la celda) | Resistencia de sensado de corriente | Mídela con el multímetro |
+| R_B: 100 kΩ 1 % | Corriente de base del BJT | Mídela |
+| Divisor: 20 kΩ y 10 kΩ 1 % | Baja hasta 10 V al rango del ADS1115 | |
+| 2 × 10 kΩ | Ganancia 2 de la fuente A | |
+| Protoboard o placa perforada, zócalo de 3 pines | | |
+
+## Circuito
+
+```
+            Fuente A (0 a 10 V)                              Fuente B (0 a 5 V)
+ MCP4725 A ──(+)LM358─┬─ base TIP31                MCP4725 B ──(+)LM358──┬── TP_B ──[R_B 100 kΩ]── nodo B
+              (−)─────┤   colector a 12 V                      (−)───────┘                (BJT: base;
+              10 kΩ   └── emisor TIP31 = TP_A                                              MOSFET: compuerta,
+              a TP_A,                                                                      con un puente en R_B)
+              10 kΩ a GND  (ganancia 2)
+
+   TP_A ──┬── DISPOSITIVO (lado alto: ánodo, colector o drenaje)
+          │          │
+       [20 kΩ]       └── lado bajo (cátodo, emisor o fuente) ── nodo S ──[R_s]── GND
+          ├── ADS A0
+       [10 kΩ]
+          │
+         GND
+   ADS A1 = nodo S        ADS A2 = TP_B        ADS A3 = nodo B
+   Todas las tierras juntas: Arduino, ADS1115, MCP4725, LM358, eliminador.
+```
+
+Lo que mide cada canal y cómo lo usa `trazador.py`:
+
+| Canal | Mide | Se usa para |
+|---|---|---|
+| A0 | TP_A / 3 (divisor) | Voltaje del lado alto |
+| A1 | Voltaje en R_s | Corriente: I = V_A1 / R_s |
+| A2 | Salida de la fuente B | Corriente de base: I_B = (V_A2 − V_A3) / R_B |
+| A3 | Nodo B (base o compuerta) | V_BE o V_GS |
+
+## Conexiones por experimento
+
+| Experimento | Lado alto (TP_A) | Lado bajo (nodo S) | Nodo B | R_s | Comando |
+|---|---|---|---|---|---|
+| Diodo 1N4148 | Ánodo | Cátodo | — | 100 Ω | `diodo --T 297` |
+| LED | Ánodo (pata larga) | Cátodo | — | 100 Ω | `led --lam 630` (un archivo por juego de LED; repite con cada color) |
+| BJT NPN (2N2222, BC547) | Colector | Emisor | Base, por R_B | 100 Ω | `bjt --ib 10 20 30 40` |
+| MOSFET 2N7000 | Drenaje | Fuente | Compuerta, R_B puenteada | 100 Ω | `mosfet --vds 5` |
+| Celda o minipanel solar | + de la celda (fuente A desconectada) | El 2N7000 hace de carga: drenaje a +, fuente al nodo S; − de la celda a GND | Compuerta del 2N7000 | 1 Ω | `solar --rs 1 --G 800` |
+
+Para el diodo a otra temperatura: mételo en una bolsa delgada dentro de agua tibia con un termómetro y corre otra vez con la nueva `--T` y el mismo `--salida`; las filas se agregan al mismo archivo.
+
+## Uso
+
+1. Instala en el IDE de Arduino las bibliotecas **Adafruit ADS1X15** y **Adafruit MCP4725**, y carga `trazador/trazador.ino`.
+2. En la computadora: `pip install pyserial matplotlib`.
+3. `python3 trazador.py puertos` para ver el puerto (COM5, /dev/ttyUSB0, etc.).
+4. **Calibración** (una vez, o si cambias resistencias): `python3 trazador.py calibrar --puerto COM5`. Te pide medir con el multímetro el pin de 5 V, R_s, R_B y el voltaje en TP_A en tres puntos, y guarda `calibracion.json`.
+5. Mide, por ejemplo: `python3 trazador.py diodo --puerto COM5 --dispositivo 1N4148 --T 297 --grafica`.
+6. El CSV queda en `data/mediciones/` con un `.md` al lado para anotar el montaje. Después: `python3 tools/validate_models.py`.
+
+Sin hardware, `--simular` recorre todo el flujo con modelos simples. Sirve para probar la instalación y para mostrar en clase qué hace cada barrido.
+
+## Cuidados
+
+- La corriente se limita por software a `--imax` (20 mA por omisión). Para LED no subas de 20 mA; para el 1N4148 puedes llegar a 100 mA, pero entonces el voltaje en R_s de 100 Ω se sale del rango: usa 10 Ω.
+- El divisor protege la entrada A0 hasta 10 V. **Ningún canal del ADS1115 debe pasar de 5.3 V.**
+- En el BJT, la caída en R_s del emisor cambia I_B al subir I_C; el programa reajusta la base en cada punto para mantener I_B constante (por eso tarda más). En una prueba con el simulador, sin ese reajuste V_A salía 20 % alto.
+- La celda solar: usa una lámpara fija a distancia constante y mide la irradiancia con un luxómetro (con luz solar, unos 100 a 120 lux por cada W/m²; con lámparas el factor cambia, así que úsalo solo como referencia relativa).

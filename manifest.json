@@ -1,5 +1,5 @@
 {
- "version": "2.2.0",
+ "version": "2.3.0",
  "title": "Laboratorio de Semiconductores",
  "groups": [
   {
@@ -175,6 +175,7 @@
   "m-fet.js",
   "m-materiales.js",
   "m-industria.js",
+  "m-industria-extra.js",
   "exp.js",
   "quiz.js",
   "session.js",

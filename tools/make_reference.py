@@ -79,8 +79,8 @@ for N, t in [(4, 1.0), (8, 0.7), (16, 1.3)]:
     add('Bandas', f'Niveles de una cadena de {N} átomos (diagonalización), ancho de la banda', f'(a => Math.max(...a) - Math.min(...a))(L.phys.tbLevels(0, {N}, {t}))', float(lv[-1] - lv[0]), 1e-9)
 
 # 4. Efecto túnel: matriz de transferencia con ħ y m₀ del SI (la estación usa la fórmula cerrada).
-def tunnel_tm(E, V0, a_nm):
-    k = math.sqrt(2 * m0 * E * q) / hbar; kap = math.sqrt(2 * m0 * (V0 - E) * q) / hbar; a = a_nm * 1e-9
+def tunnel_tm(E, V0, a_nm, mr=1.0):
+    k = math.sqrt(2 * mr * m0 * E * q) / hbar; kap = math.sqrt(2 * mr * m0 * (V0 - E) * q) / hbar; a = a_nm * 1e-9
     def M(kk, x):  # matriz de onda plana [e^{ikx}, e^{-ikx}] y su derivada
         return np.array([[np.exp(1j * kk * x), np.exp(-1j * kk * x)], [1j * kk * np.exp(1j * kk * x), -1j * kk * np.exp(-1j * kk * x)]])
     def Mb(x): return np.array([[np.exp(kap * x), np.exp(-kap * x)], [kap * np.exp(kap * x), -kap * np.exp(-kap * x)]])
@@ -88,6 +88,12 @@ def tunnel_tm(E, V0, a_nm):
     return float(abs(1 / T[0, 0]) ** 2)
 for E, V0, a in [(0.5, 1, 0.5), (0.2, 1, 1.0), (0.9, 1, 0.3), (1, 3, 0.5)]:
     add('Fundamentos cuánticos', f'Transmisión por túnel, E = {E} eV, V₀ = {V0} eV, a = {a} nm (matriz de transferencia)', f'L.phys.Tun({E}, {V0}, {a})', tunnel_tm(E, V0, a), 2e-3)
+
+# 4b. Límite cuántico (industria): túnel con masa efectiva por el óxido de compuerta y a lo largo del canal.
+for t in [1.0, 1.4, 2.0]:
+    add('Industria', f'Túnel por SiO₂ de {t} nm (φ = 3.1 eV, m* = 0.5 m₀, matriz de transferencia)', f'L.phys.oxideLeak({t})', tunnel_tm(kB * 300, 3.1, t, 0.5), 2e-3)
+for Lg in [3, 5, 8]:
+    add('Industria', f'Túnel fuente-drenaje en un canal de {Lg} nm (φ = 0.4 eV, m* = 0.2 m₀)', f'L.phys.sdTunnel({Lg}, 0.4)', tunnel_tm(kB * 300, 0.4, Lg, 0.2), 2e-3)
 
 # 5. Celda solar: punto de máxima potencia con Newton sobre dP/dV = 0 (la estación barre una malla).
 VT = kB * 300

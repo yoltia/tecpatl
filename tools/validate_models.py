@@ -12,16 +12,28 @@ from pathlib import Path
 import numpy as np, pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / 'data' / 'mediciones'
+DATA = Path(sys.argv[sys.argv.index('--carpeta') + 1]) if '--carpeta' in sys.argv else ROOT / 'data' / 'mediciones'
 kB = 1.380649e-23 / 1.602176634e-19
 
-# Valores que usa el laboratorio virtual (si cambias un modelo, actualiza aquí y en docs/VALIDACION.md).
+# Valores del laboratorio virtual (como referencia) y criterios físicos de aceptación (docs/VALIDACION.md).
 MODEL = {
     'diodo': {'n': 1.752, 'dVdT (mV/K)': -2.0},
     'led': {'h (J·s)': 6.62607015e-34},
     'solar': {'FF': 0.83},
     'bjt': {'β': 188, 'V_A (V)': 80},
     'mosfet': {'V_T (V)': 1.5, 'K (mA/V²)': 1.0},
+}
+CRITERIA = {   # intervalo aceptable (mín, máx)
+    'diodo': {'n': (1.0, 2.0), 'dVdT (mV/K)': (-2.5, -1.5)},
+    'led': {'h (J·s)': (6.626e-34 * 0.85, 6.626e-34 * 1.15)},
+    'solar': {'FF': (0.6, 0.85)},
+    'bjt': {'β': (50, 300), 'V_A (V)': (10, 300)},
+    'mosfet': {'V_T (V)': (0.5, 4.0)},
+}
+DEVICES = {    # intervalos de hojas de datos; el nombre del dispositivo sale del nombre del archivo
+    '2N2222': {'β': (75, 300)},          # h_FE a 10 mA: 75 mínimo; 100 a 300 a 150 mA (ON Semiconductor)
+    'BC547': {'β': (110, 800)},
+    '2N7000': {'V_T (V)': (0.8, 3.0)},   # V_GS(th) de la hoja de datos (ON Semiconductor)
 }
 
 def lab(df):
@@ -77,15 +89,18 @@ if not files:
     lines += ['Todavía no hay mediciones en `data/mediciones/`. Sigue el protocolo de `docs/VALIDACION.md`.']
     print('No hay mediciones reales todavía en data/mediciones/.')
 else:
-    lines += ['| Archivo | Parámetro | Medido | Modelo | Desviación |', '|---|---|---|---|---|']
+    lines += ['| Archivo | Parámetro | Medido | Laboratorio virtual | Intervalo aceptable | ¿Cumple? |', '|---|---|---|---|---|---|']
     for f in files:
         exp = f.stem.split('_')[0]
         if exp not in FN: print('Se ignora (nombre no reconocido):', f.name); continue
         res = FN[exp](lab(pd.read_csv(f)))
         if not res: print(f'{f.name}: pocos datos para ajustar'); continue
+        dev_name = f.stem.split('_')[1] if '_' in f.stem else ''
         for k, v in res.items():
             ref = MODEL[exp].get(k)
-            dev = f'{100 * (v / ref - 1):+.1f} %' if ref else '—'
-            lines.append(f'| {f.name} | {k} | {v:.4g} | {ref if ref is not None else "—"} | {dev} |')
-            print(f'{f.name:40s} {k:14s} medido {v:.4g}   modelo {ref}   {dev}')
-(ROOT / 'docs' / 'validacion-resultados.md').write_text('\n'.join(lines) + '\n')
+            rng = DEVICES.get(dev_name.upper(), {}).get(k) or CRITERIA[exp].get(k)
+            ok = '—' if rng is None else ('sí' if rng[0] <= v <= rng[1] else '**no**')
+            rtxt = '—' if rng is None else f'{rng[0]:.4g} a {rng[1]:.4g}'
+            lines.append(f'| {f.name} | {k} | {v:.4g} | {ref if ref is not None else "—"} | {rtxt} | {ok} |')
+            print(f'{f.name:40s} {k:14s} medido {v:<10.4g} aceptable {rtxt:22s} {ok.strip("*")}')
+if '--carpeta' not in sys.argv: (ROOT / 'docs' / 'validacion-resultados.md').write_text('\n'.join(lines) + '\n')

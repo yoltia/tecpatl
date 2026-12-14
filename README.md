@@ -27,8 +27,8 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 ## Verificación y validación
 
-- **Verificación:** 89 pruebas automáticas, incluidas 45 comparaciones con implementaciones independientes en Python.
-- **Validación física:** protocolo de medición, plantillas y script de comparación listos; faltan las mediciones.
+- **Verificación:** 95 pruebas automáticas, incluidas 51 comparaciones con implementaciones independientes en Python.
+- **Validación física:** protocolo de medición, trazador de curvas con Arduino (`hardware/trazador/`), plantillas y script de comparación listos; faltan las mediciones.
 - **Validación didáctica:** propuesta de estudio pre/post.
 
 Detalles en [docs/VALIDACION.md](docs/VALIDACION.md).

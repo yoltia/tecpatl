@@ -13,8 +13,9 @@ El laboratorio se revisa en tres niveles que responden preguntas distintas:
 `npm test` construye el sitio y corre `tests/run_tests.py`, que:
 
 - abre las 18 vistas y falla si hay un error de JavaScript;
-- corre las pruebas de la página «Pruebas de verificación»: casos analíticos (n_i, V_bi, ocupaciones de Fermi-Dirac y Bose-Einstein exactas, línea H-alfa, etc.) y **45 casos calculados en Python por otro método** (`tools/make_reference.py`): neutralidad de carga por bisección, Poisson integrado numéricamente, diagonalización de la cadena de amarre fuerte, túnel por matriz de transferencia con constantes SI, punto de máxima potencia por Newton y punto Q por bisección;
+- corre las pruebas de la página «Pruebas de verificación»: casos analíticos (n_i, V_bi, ocupaciones de Fermi-Dirac y Bose-Einstein exactas, línea H-alfa, etc.) y **51 casos calculados en Python por otro método** (`tools/make_reference.py`): neutralidad de carga por bisección, Poisson integrado numéricamente, diagonalización de la cadena de amarre fuerte, túnel por matriz de transferencia con constantes SI, punto de máxima potencia por Newton, punto Q por bisección y túnel con masa efectiva para el límite de la miniaturización;
 - revisa que ninguna vista se desborde en un celular de 390 px;
+- corre el trazador de curvas en modo simulado y pasa sus datos por `tools/validate_models.py`, de modo que la cadena completa medición → CSV → validación queda probada;
 - con `--notebooks`, ejecuta los cinco cuadernos de Python.
 
 Además, `npm run build` falla si un texto (problemas, formulario, teoría) cita una constante distinta de la de `src/js/constants.js`, si una ecuación no se puede renderizar o si el manifiesto menciona una página o un script que no existe.
@@ -33,11 +34,15 @@ Los valores de los materiales no son únicos. El laboratorio usa la **tabla clá
 | N_C | 2.8×10¹⁹ cm⁻³ | 3.2×10¹⁹ cm⁻³ |
 | N_V | 1.04×10¹⁹ cm⁻³ | 1.8×10¹⁹ cm⁻³ |
 
-Las mediciones modernas de n_i en silicio dan valores cercanos a 1×10¹⁰ cm⁻³. Esta diferencia es en sí misma un buen tema de discusión en clase. Cada ficha del explorador de materiales dice de dónde sale cada valor (`CONST.MATDB` en `constants.js`).
+Esta diferencia es en sí misma un buen tema de discusión en clase. Cada ficha del explorador de materiales dice de dónde sale cada valor (`CONST.MATDB` en `constants.js`).
 
 ## 2. Validación física: protocolo de medición
 
 Objetivo: tener, para cada experimento guiado, al menos un conjunto de datos medidos en un dispositivo real, con su incertidumbre, y reportar la desviación del modelo como número.
+
+### Instrumento
+
+Hay dos opciones: el multímetro a mano (10 a 20 puntos por curva) o el **trazador de curvas con Arduino** de `hardware/trazador/` (cientos de puntos en segundos, calibrado con el multímetro). La guía de armado está en `hardware/trazador/GUIA.md`; el trazador escribe directamente el CSV en `data/mediciones/`.
 
 ### Dispositivos y montaje sugeridos
 

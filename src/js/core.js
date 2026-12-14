@@ -171,8 +171,24 @@ window.LAB = (() => {
     try { localStorage.setItem('lab-prog', JSON.stringify(PR)); } catch (e) {}
     paint();
   }
+  /* Panel de control uniforme: ordena los hijos directos de cada panel lateral siempre igual */
+  function tidyPanels() {
+    const rank = e => {
+      const c = e.classList;
+      if (c.contains('ctl') || c.contains('check') || c.contains('sub') || c.contains('side') || c.contains('chips')) return 0;
+      if (c.contains('row')) return 1;
+      if (c.contains('read')) return 2;
+      if (c.contains('verdict')) return 3;
+      if (e.tagName === 'CANVAS') return 4;
+      return 5;   // textos: guías, notas y explicaciones
+    };
+    $$('.lab > .side').forEach(sd => {
+      const kids = [...sd.children].map((e, i) => [e, rank(e), i]);
+      kids.sort((a, b) => a[1] - b[1] || a[2] - b[2]).forEach(([e]) => sd.appendChild(e));
+    });
+  }
   function init() {
-    speedUI(); tabs(); paint();
+    tidyPanels(); speedUI(); tabs(); paint();
     try { const last = localStorage.getItem('lab-last'), a = last && $('#tabs a[href="#' + last + '"]'); if (a) { $('#cont').href = '#' + last; $('#contn').textContent = a.textContent.trim(); } else { $('#cont small').textContent = 'Empieza aquí'; } } catch (e) {}
     const mb = $('#menu'); if (mb) mb.addEventListener('click', () => document.body.classList.toggle('nav-open'));
     const sc = $('#scrim'); if (sc) sc.addEventListener('click', () => document.body.classList.remove('nav-open'));

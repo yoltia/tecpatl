@@ -69,15 +69,16 @@
     L.text(c, 'línea: el doble cada 2 años', X(2012), Y(1e5), pal.vb, 12, 'center', 700);
     MOORE.forEach(([y, n, l], i) => { L.dot(c, X(y), Y(n), 6, pal.cb, pal.panel, 2); const r = i % 2 && i < 9; L.text(c, l, X(y) + (r ? 10 : -10), Y(n) + (r ? 12 : -4), pal.ink, 12, r ? 'left' : 'right', 600); });
     L.text(c, 'transistores por chip (escala logarítmica)', x0 + 6, y1 + 4, pal.mut, 12);
+    [[2007, 'high-k', 'right'], [2011, 'FinFET', 'left'], [2022, 'GAA', 'left']].forEach(([y, l, al]) => { L.line(c, X(y), y1 + 14, X(y), y0, rgba(pal.ink, 0.25), 1, [3, 4]); L.text(c, l, X(y) + (al === 'left' ? 4 : -4), y0 - 10, pal.mut, 11, al, 600); });
   }
   L.reg('industria', {
     init() {
-      cv = L.$('#fab'); cm = L.$('#moore');
+      cv = L.$('#fab'); cm = L.$('#moore'); if (L.indExtra) L.indExtra.init();
       L.$('#fprev').addEventListener('click', () => { step = (step + STEPS.length - 1) % STEPS.length; auto = false; L.$('#fauto').checked = false; });
       L.$('#fnext').addEventListener('click', () => { step = (step + 1) % STEPS.length; auto = false; L.$('#fauto').checked = false; });
       L.$('#fauto').addEventListener('change', e => { auto = e.target.checked; at = 0; });
     },
     start() { cm._w = 0; }, resize() { cm._w = 0; },
-    frame(dt) { if (cv.clientWidth) drawFab(dt); if (cm.clientWidth && cm._w !== cm.clientWidth) { drawMoore(); cm._w = cm.clientWidth; } }
+    frame(dt) { if (L.indExtra) L.indExtra.frame(dt); if (cv.clientWidth) drawFab(dt); if (cm.clientWidth && cm._w !== cm.clientWidth) { drawMoore(); cm._w = cm.clientWidth; } }
   });
 })();

@@ -243,6 +243,48 @@ window.REFERENCE = {
    "tol": 0.002
   },
   {
+   "grupo": "Industria",
+   "nombre": "Túnel por SiO₂ de 1.0 nm (φ = 3.1 eV, m* = 0.5 m₀, matriz de transferencia)",
+   "js": "L.phys.oxideLeak(1.0)",
+   "esperado": 4.023953975175073e-07,
+   "tol": 0.002
+  },
+  {
+   "grupo": "Industria",
+   "nombre": "Túnel por SiO₂ de 1.4 nm (φ = 3.1 eV, m* = 0.5 m₀, matriz de transferencia)",
+   "js": "L.phys.oxideLeak(1.4)",
+   "esperado": 2.4995657445400883e-09,
+   "tol": 0.002
+  },
+  {
+   "grupo": "Industria",
+   "nombre": "Túnel por SiO₂ de 2.0 nm (φ = 3.1 eV, m* = 0.5 m₀, matriz de transferencia)",
+   "js": "L.phys.oxideLeak(2.0)",
+   "esperado": 1.2237298823762385e-12,
+   "tol": 0.002
+  },
+  {
+   "grupo": "Industria",
+   "nombre": "Túnel fuente-drenaje en un canal de 3 nm (φ = 0.4 eV, m* = 0.2 m₀)",
+   "js": "L.phys.sdTunnel(3, 0.4)",
+   "esperado": 0.0002156777887395255,
+   "tol": 0.002
+  },
+  {
+   "grupo": "Industria",
+   "nombre": "Túnel fuente-drenaje en un canal de 5 nm (φ = 0.4 eV, m* = 0.2 m₀)",
+   "js": "L.phys.sdTunnel(5, 0.4)",
+   "esperado": 7.927770328198434e-07,
+   "tol": 0.002
+  },
+  {
+   "grupo": "Industria",
+   "nombre": "Túnel fuente-drenaje en un canal de 8 nm (φ = 0.4 eV, m* = 0.2 m₀)",
+   "js": "L.phys.sdTunnel(8, 0.4)",
+   "esperado": 1.7673337236016336e-10,
+   "tol": 0.002
+  },
+  {
    "grupo": "Luz",
    "nombre": "Potencia máxima de la celda a G = 1000 W/m² (Newton)",
    "js": "L.phys.solar(1000).mpp.P",
