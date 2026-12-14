@@ -1,0 +1,51 @@
+name: Construir, probar y publicar
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  probar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Dependencias
+        run: |
+          npm ci || npm install
+          pip install playwright numpy pandas matplotlib nbformat nbclient ipykernel
+          python -m playwright install --with-deps chromium
+      - name: Las referencias de Python están al día
+        run: |
+          python tools/make_reference.py
+          git diff --exit-code -I '"generado"' src/js/reference.js || (echo "Corre tools/make_reference.py y sube el resultado" && exit 1)
+      - name: Construir
+        run: npm run build
+      - name: Pruebas (navegador, Python y cuadernos)
+        run: python tests/run_tests.py --notebooks
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
+        with:
+          path: dist
+
+  publicar:
+    needs: probar
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

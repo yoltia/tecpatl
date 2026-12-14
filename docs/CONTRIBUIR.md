@@ -1,0 +1,52 @@
+# Cómo está organizado y cómo agregar cosas
+
+## Estructura
+
+```
+manifest.json          Lista de estaciones, grupos, páginas de recursos y scripts (fuente única de la navegación)
+src/shell.html         Esqueleto de la página: cabecera, menú, pie
+src/pages/<id>.html    Contenido de cada vista (HTML con ecuaciones en \( \) y \[ \])
+src/css/lab.css        Estilos
+src/js/constants.js    TODAS las constantes físicas y de materiales
+src/js/core.js         Navegación, avance, utilidades de dibujo y registro de módulos
+src/js/m-<id>.js       Simulación de cada estación
+src/js/exp.js          Experimentos guiados
+src/js/quiz.js         Preguntas y problemas
+src/js/tests.js        Pruebas de verificación
+src/js/reference.js    GENERADO por tools/make_reference.py
+src/js/session.js      Guardar y cargar la sesión del estudiante
+notebooks/             Cuadernos de Python (GENERADOS por tools/make_notebooks.py)
+data/mediciones/       Mediciones reales para validación
+tools/                 Construcción, referencias, cuadernos y validación
+tests/run_tests.py     Revisión automática completa
+dist/                  Sitio construido (no se edita ni se sube a git)
+```
+
+## Comandos
+
+```
+npm install                          # una vez (instala KaTeX)
+npm run build                        # construye dist/
+npm run serve                        # sirve dist/ en http://localhost:8000
+npm test                             # construye y revisa todo
+python3 tools/make_reference.py      # regenera las referencias de Python
+python3 tools/make_notebooks.py      # regenera los cuadernos
+python3 tools/validate_models.py     # compara mediciones reales con los modelos
+```
+
+## Agregar una estación
+
+1. Agrega la entrada en `manifest.json` (`stations`) con `id`, `name`, `desc`, `icon` (contenido SVG de 48×48) y `experiments`, y ponla en un grupo de `groups`.
+2. Crea `src/pages/<id>.html` con `<section class="mod" id="v-<id>">`. Copia la estructura de pestañas de otra estación.
+3. Crea `src/js/m-<id>.js` que llame `L.reg('<id>', { init, start, stop, frame, resize })`, y agrégalo a `scripts` en el manifiesto.
+4. Expón las funciones físicas en `L.phys.<algo>` y agrega pruebas en `tests.js` y, si se puede, un caso independiente en `tools/make_reference.py`.
+5. Agrega preguntas y problemas en `quiz.js` (`Q.<id>` y `P.<id>`).
+6. `npm test`.
+
+El menú, las tarjetas de inicio, la ruta, el conteo de avance y los números de la portada se generan solos.
+
+## Reglas
+
+- **Ningún número físico fuera de `constants.js`.** Si un texto cita una constante, la construcción revisa que coincida.
+- **Cada modelo declara sus límites** en el recuadro «Modelo y límites» de su estación.
+- **Todo cambio pasa `npm test`** antes de publicarse.

@@ -1,0 +1,51 @@
+<section class="mod" id="v-cuantica">
+<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true" class=""><circle cx="24" cy="24" r="3.5" fill="currentColor"/><ellipse cx="24" cy="24" rx="19" ry="7"/><ellipse cx="24" cy="24" rx="19" ry="7" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="19" ry="7" transform="rotate(120 24 24)"/></svg></div><div><small>Del átomo al cristal</small><h2>Fundamentos cuánticos</h2><p class="lead">Antes del cristal, el átomo; antes del átomo, la luz. Cuatro experimentos que obligaron a la física a volverse cuántica: la luz llega en paquetes, los átomos solo aceptan ciertas energías, una partícula encerrada tiene niveles discretos y puede atravesar paredes que clásicamente no podría.</p><p class="guide"><b>Pregunta guía.</b> ¿Por qué la luz arranca electrones de un metal solo si tiene el color adecuado, sin importar qué tan intensa sea?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Explicar por qué existe una frecuencia umbral en el efecto fotoeléctrico y qué mide la pendiente de V₀ contra f.</li><li>Calcular la longitud de onda emitida en una transición del hidrógeno.</li><li>Relacionar el tamaño de un pozo con sus niveles y el ancho de una barrera con la probabilidad de túnel.</li></ul></details></div></div>
+<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
+<div class="pane" data-p="sim">
+<div class="lab">
+<div class="stack"><figure><canvas id="qc" aria-label="Experimento cuántico animado"></canvas></figure><figure><canvas id="qg" aria-label="Gráfica del experimento"></canvas></figure></div>
+<div class="side">
+<div class="ctl"><label>Experimento</label><div class="chips" id="qmode"></div></div>
+<div id="qq-foto" class="sub">
+<div class="ctl"><label>Metal</label><div class="chips" id="qmet"></div></div>
+<div class="ctl"><label for="ql"><span>Longitud de onda de la luz</span> <output id="qlo"></output></label><input type="range" id="ql" min="150" max="700" step="5" value="400"></div>
+<div class="ctl"><label for="qi"><span>Intensidad</span> <output id="qio"></output></label><input type="range" id="qi" min="0" max="1" step="0.05" value="0.6"></div>
+<div class="ctl"><label for="qv"><span>Voltaje de frenado</span> <output id="qvo"></output></label><input type="range" id="qv" min="-1" max="4" step="0.05" value="0"></div>
+<div class="row"><button class="btn" id="qrec" type="button">Registrar (f, V)</button><button class="btn" id="qclr" type="button">Borrar</button></div>
+<p class="hint">Sube el voltaje de frenado hasta que la corriente llegue a cero y registra el punto. Repite con otras longitudes de onda: la pendiente es h/e.</p>
+</div>
+<div id="qq-atomo" class="sub">
+<div class="ctl"><label>Nivel inicial</label><div class="chips" id="qni"></div></div>
+<div class="ctl"><label>Nivel final</label><div class="chips" id="qnf"></div></div>
+<div class="row"><button class="btn main" id="qemit" type="button">Emitir fotón</button><button class="btn" id="qspec" type="button">Borrar espectro</button></div>
+<label class="check"><input type="checkbox" id="qauto"> Lámpara de descarga (transiciones al azar)</label>
+</div>
+<div id="qq-pozo" class="sub">
+<div class="ctl"><label for="qL"><span>Ancho del pozo L</span> <output id="qLo"></output></label><input type="range" id="qL" min="0.3" max="3" step="0.05" value="1"></div>
+<div class="ctl"><label>Estado</label><div class="chips" id="qsel"></div></div>
+<p class="hint">Un electrón confinado en unos nanómetros: así funcionan los puntos cuánticos, cuyo color depende de su tamaño.</p>
+</div>
+<div id="qq-tunel" class="sub">
+<div class="ctl"><label for="qV0"><span>Altura de la barrera V₀</span> <output id="qV0o"></output></label><input type="range" id="qV0" min="0.5" max="2" step="0.05" value="1"></div>
+<div class="ctl"><label for="qa"><span>Ancho de la barrera</span> <output id="qao"></output></label><input type="range" id="qa" min="0.1" max="2" step="0.05" value="0.5"></div>
+<div class="ctl"><label for="qE"><span>Energía del electrón E</span> <output id="qEo"></output></label><input type="range" id="qE" min="0.05" max="1.95" step="0.05" value="0.5"></div>
+</div>
+<div class="read" id="qread"><div><span></span><b id="rq1"></b></div><div><span></span><b id="rq2"></b></div><div><span></span><b id="rq3"></b></div><div><span></span><b id="rq4"></b></div><div><span></span><b id="rq5"></b></div><div><span></span><b id="rq6"></b></div></div>
+</div></div>
+</div>
+<div class="pane" data-p="preg" hidden><p class="hint">Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación, compruébalo y regresa.</p><div class="quiz" id="q-cuantica"></div></div>
+<div class="pane" data-p="prob" hidden><div class="probs" id="p-cuantica"></div></div>
+<div class="pane" data-p="teo" hidden><div class="theory">
+<p>Efecto fotoeléctrico (Einstein, 1905): cada fotón entrega toda su energía a un solo electrón. Si supera la función trabajo \(\phi\), el electrón sale con energía cinética máxima</p>
+\[K_{\max}=hf-\phi=eV_0,\qquad f_0=\frac{\phi}{h}.\]
+<p>La intensidad cambia cuántos fotones llegan, no la energía de cada uno: por eso no hay emisión debajo de \(f_0\) por intensa que sea la luz. La pendiente de \(V_0\) contra \(f\) es \(h/e = 4.136\times10^{-15}\ \text{V}\cdot\text{s}\).</p>
+<p>Átomo de hidrógeno (Bohr): las energías permitidas y los fotones emitidos al bajar de nivel son</p>
+\[E_n=-\frac{13.6\ \text{eV}}{n^2},\qquad h\nu=E_{n_i}-E_{n_f},\qquad \lambda=\frac{1240\ \text{eV}\cdot\text{nm}}{E_{n_i}-E_{n_f}}.\]
+<p>Partícula en un pozo infinito de ancho \(L\): la onda de de Broglie (\(\lambda=h/p\)) debe caber un número entero de medias longitudes de onda, lo que cuantiza la energía:</p>
+\[E_n=\frac{n^2h^2}{8mL^2}\approx\frac{0.376\,n^2}{L^2\,[\text{nm}^2]}\ \text{eV}.\]
+<p>Efecto túnel: dentro de una barrera de altura \(V_0>E\) la función de onda decae como \(e^{-\kappa x}\), con</p>
+\[\kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar},\qquad T\approx e^{-2\kappa a}.\]
+<p>Es la base del diodo túnel, de la ruptura Zener y del microscopio de efecto túnel.</p>
+<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Efecto fotoeléctrico con la ecuación de Einstein K<sub>max</sub> = hf − φ; niveles del hidrógeno de Bohr; niveles exactos del pozo infinito; transmisión exacta de una barrera rectangular para E &lt; V₀.</p><p><b>Aproximaciones.</b> Las energías de los fotoelectrones se reparten uniformemente entre 0 y K<sub>max</sub> (en un metal real dependen de la densidad de estados); campo uniforme entre las placas; el modelo de Bohr ignora la estructura fina; la onda dibujada en el efecto túnel es un esquema (el valor de T sí es exacto); masa del electrón libre.</p><p><b>Deja de valer cuando.</b> Se necesita resolución espectral fina, se estudian átomos con más de un electrón, el pozo tiene paredes finitas (la función de onda penetra en ellas) o la barrera no es rectangular (entonces se usa la aproximación WKB).</p><p class="refs"><b>Referencias.</b> R. Eisberg y R. Resnick, <i>Física cuántica</i> (Limusa); D. J. Griffiths, <i>Introduction to Quantum Mechanics</i>, 3.ª ed. (Cambridge, 2018); A. Einstein, Ann. Phys. 17, 132 (1905); R. A. Millikan, Phys. Rev. 7, 355 (1916).</p></div>
+</div></div>
+</section>

@@ -1,0 +1,23 @@
+<section class="mod" id="v-inicio">
+<div class="hero">
+<div>
+<small>Laboratorio virtual</small>
+<h2>Del átomo al transistor, con las manos</h2>
+<p>Doce estaciones para ver lo que las ecuaciones describen: fotones que arrancan electrones, átomos que se enlazan, huecos que saltan, una unión PN que se forma frente a ti y un canal que aparece bajo la compuerta de un MOSFET.</p>
+<div class="row"><a class="btn main" href="#cuantica">Empezar el recorrido</a><a class="btn" href="#red">Ir a la red y el dopado</a></div>
+<div class="stats"><div><b>{{N_STATIONS}}</b><span>estaciones</span></div><div><b>{{N_EXPERIMENTS}}</b><span>experimentos guiados</span></div><div><b>{{N_QUESTIONS}}</b><span>preguntas</span></div><div><b>{{N_PROBLEMS}}</b><span>problemas</span></div></div>
+</div>
+<div class="screen"><div class="tb"><i></i><i></i><i></i><span id="htitle">Celda unitaria del silicio</span><div class="hchips chips" id="hmode"></div></div><canvas id="hero" aria-label="Visualización animada del silicio"></canvas></div>
+</div>
+<div class="dash"><a class="cont" id="cont" href="#cuantica"><small>Continuar</small><b id="contn">Fundamentos cuánticos</b><span>Retoma donde te quedaste</span></a><div class="avance"><b>Tu avance</b><div class="prog-bar"><i></i></div><span>Estaciones completas: <b class="prog-n">0 de {{N_STATIONS}}</b></span></div></div>
+<div class="grp"><div class="gh"><b>Ruta de aprendizaje: del átomo al transistor</b></div><div class="route">{{ROUTE}}</div></div>
+<div class="grp"><div class="gh"><b>Cómo trabajar cada estación</b></div>
+<div class="how">
+<div><b>Simulación</b><p>Mueve un control a la vez y anota lo que pasa. Antes, predice qué esperas.</p></div>
+<div><b>Preguntas</b><p>Elige una respuesta y lee la explicación. Comprueba cada una en la simulación.</p></div>
+<div><b>Problemas</b><p>Resuélvelos con tu calculadora; pide pista si te atoras. Los datos cambian cada vez.</p></div>
+<div><b>Teoría</b><p>Las ecuaciones que formalizan lo que viste, para repasar después.</p></div>
+</div></div>
+<a class="indban" href="#industria"><div><small>Industria</small><b>¿Cómo se fabrica un chip?</b><span>De un grano de arena a un procesador con miles de millones de transistores: el recorrido ilustrado y una fabricación de MOSFET paso a paso.</span></div><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="40" r="34" fill="url(#waf2)"/><g stroke="rgba(11,23,38,.35)"><path d="M30 28h60M26 40h68M30 52h60M48 8v64M60 6v68M72 8v64"/></g><defs><linearGradient id="waf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfd8e3"/><stop offset=".45" stop-color="#7fa8d8"/><stop offset=".6" stop-color="#d6b3ff"/><stop offset="1" stop-color="#8fd1c4"/></linearGradient></defs></svg></a>
+{{CARDS}}
+</section>

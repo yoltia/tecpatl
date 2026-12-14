@@ -1,0 +1,35 @@
+<section class="mod" id="v-bjt">
+<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true" class=""><circle cx="27" cy="24" r="16"/><path d="M4 24h14M18 14v20M18 19l11-7V4M18 29l11 7v8"/><path d="M24 37l5-1-1-5"/></svg></div><div><small>Transistores</small><h2>El transistor bipolar (BJT)</h2><p class="lead">Dos uniones PN espalda con espalda: emisor n⁺, base p muy delgada y colector n. El emisor inyecta electrones a la base; como la base es delgada, casi todos la cruzan antes de recombinarse y el campo del colector los recoge. Una corriente de base pequeña controla así una corriente de colector grande.</p><p class="guide"><b>Pregunta guía.</b> ¿Cómo puede una corriente pequeña controlar a una grande?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Explicar el transporte de electrones a través de la base y el origen de β.</li><li>Identificar las regiones de operación en las curvas de salida.</li><li>Determinar el punto de operación con la recta de carga y medir β y el voltaje de Early.</li></ul></details></div></div>
+<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button><button type="button" role="tab" data-t="exp" aria-selected="false">Experimento</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
+<div class="pane" data-p="sim">
+<div class="lab">
+<div class="stack"><figure><canvas id="bc" aria-label="Transistor NPN con flujo de electrones"></canvas></figure><figure><canvas id="bg" aria-label="Curvas características del BJT"></canvas>
+<figcaption>Curvas I<sub>C</sub> contra V<sub>CE</sub> para varias corrientes de base, recta de carga del circuito emisor común y punto de operación Q.</figcaption></figure></div>
+<div class="side">
+<div class="ctl"><label>Vista</label><div class="chips" id="bview2"></div></div>
+<div class="ctl"><label for="bIB"><span>Corriente de base I<sub>B</sub></span> <output id="bIBo"></output></label><input type="range" id="bIB" min="0" max="60" step="1" value="20"></div>
+<div class="ctl"><label for="bWB"><span>Ancho de la base W<sub>B</sub></span> <output id="bWBo"></output></label><input type="range" id="bWB" min="0.2" max="3" step="0.1" value="0.5"></div>
+<div class="ctl"><label><span>Dopado del emisor N<sub>E</sub> (cm⁻³)</span></label><div class="chips" id="bNE"></div></div>
+<p class="hint" id="bgam"></p>
+<div class="ctl"><label for="bVCC"><span>Fuente V<sub>CC</sub></span> <output id="bVCCo"></output></label><input type="range" id="bVCC" min="5" max="20" step="1" value="12"></div>
+<div class="ctl"><label for="bRC"><span>Resistencia de colector R<sub>C</sub></span> <output id="bRCo"></output></label><input type="range" id="bRC" min="0.5" max="5" step="0.1" value="2"></div>
+<div class="read"><div><span>Ganancia β</span><b id="rb1"></b></div><div><span>α = I<sub>C</sub>/I<sub>E</sub></span><b id="rb2"></b></div><div><span>I<sub>C</sub></span><b id="rb3"></b></div><div><span>V<sub>CE</sub></span><b id="rb4"></b></div><div><span>V<sub>BE</sub></span><b id="rb5"></b></div><div><span>Región</span><b id="rb6"></b></div><div><span>Transconductancia g<sub>m</sub></span><b id="rb7"></b></div><div><span>Potencia disipada</span><b id="rb8"></b></div></div>
+</div></div>
+</div>
+<div class="pane" data-p="exp" hidden><div class="xhost" id="xp-bjt"></div></div>
+<div class="pane" data-p="preg" hidden><p class="hint">Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación, compruébalo y regresa.</p><div class="quiz" id="q-bjt"></div></div>
+<div class="pane" data-p="prob" hidden><div class="probs" id="p-bjt"></div></div>
+<div class="pane" data-p="teo" hidden><div class="theory">
+<p>Corrientes y ganancias:</p>
+\[I_E=I_B+I_C,\qquad I_C=\beta I_B,\qquad \alpha=\frac{I_C}{I_E}=\frac{\beta}{\beta+1}.\]
+<p>En la región activa la unión base-emisor está en directa y la base-colector en inversa; la corriente de colector sigue la ley del diodo de la unión de emisor:</p>
+\[I_C=I_Se^{qV_{BE}/kT}\left(1+\frac{V_{CE}}{V_A}\right),\qquad g_m=\frac{I_C}{V_T}.\]
+<p>\(V_A\) es el voltaje de Early. La ganancia sale de dos factores. La eficiencia de inyección \(\gamma\) mide qué fracción de la corriente del emisor son electrones inyectados a la base (y no huecos que regresan al emisor); el factor de transporte \(\alpha_T\) mide qué fracción de esos electrones cruza la base sin recombinarse:</p>
+\[\gamma=\frac{1}{1+\dfrac{D_{pE}N_BW_B}{D_{nB}N_EW_E}},\qquad \alpha_T=\frac{1}{\cosh(W_B/L_{nB})}\approx1-\frac{W_B^2}{2L_{nB}^2},\qquad \alpha=\gamma\,\alpha_T,\qquad \beta=\frac{\alpha}{1-\alpha}.\]
+<p>Por eso la base debe ser mucho más delgada que la longitud de difusión y el emisor mucho más dopado que la base. La simulación usa \(N_B=5\times10^{17}\ \text{cm}^{-3}\), \(D_{nB}=20\), \(D_{pE}=2\ \text{cm}^2/\text{s}\), \(W_E=0.5\ \mu\text{m}\) y \(L_{nB}=14\ \mu\text{m}\).</p>
+<p>Regiones: corte (ambas uniones en inversa), activa (B-E directa, B-C inversa, el transistor amplifica) y saturación (ambas en directa, \(V_{CE}\approx0.2\) V, el transistor es un interruptor cerrado).</p>
+<p>Recta de carga en emisor común: \(V_{CE}=V_{CC}-I_CR_C\). El punto de operación Q es la intersección con la curva de la \(I_B\) aplicada.</p>
+<p>Configuraciones: emisor común (ganancia de voltaje y corriente, invierte la fase), base común (ganancia de voltaje, impedancia de entrada baja, buena a alta frecuencia) y colector común o seguidor de emisor (ganancia de voltaje cercana a 1, impedancia de entrada alta: un buffer).</p>
+<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Ganancia β = γα<sub>T</sub>/(1 − γα<sub>T</sub>) con la eficiencia de inyección γ del modelo de diodo corto y α<sub>T</sub> = sech(W<sub>B</sub>/L<sub>n</sub>); I<sub>C</sub> = βI<sub>B</sub> con efecto Early; punto Q por intersección numérica con la recta de carga (comprobado en las pruebas). El diagrama de bandas es cualitativo.</p><p><b>Aproximaciones.</b> Parámetros fijos de dopado de base, difusividades, ancho del emisor y longitud de difusión; β no depende de la corriente (efecto Kirk, recombinación en la zona de agotamiento) ni de la temperatura; la saturación se modela con un factor suave; la animación exagera la fracción de electrones que se recombinan en la base para que se vea.</p><p><b>Deja de valer cuando.</b> Hay alta inyección, alta frecuencia, ruptura o se trata de transistores de potencia.</p><p class="refs"><b>Referencias.</b> D. A. Neamen, <i>Semiconductor Physics and Devices</i>, 4.ª ed. (McGraw-Hill, 2012), cap. 12; S. M. Sze y K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 5; R. F. Pierret, <i>Semiconductor Device Fundamentals</i> (Addison-Wesley, 1996), cap. 10 y 11; A. S. Sedra y K. C. Smith, <i>Circuitos microelectrónicos</i> (McGraw-Hill).</p></div>
+</div></div>
+</section>

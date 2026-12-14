@@ -1,0 +1,184 @@
+{
+ "version": "2.2.0",
+ "title": "Laboratorio de Semiconductores",
+ "groups": [
+  {
+   "name": "Del átomo al cristal",
+   "stations": [
+    "cuantica",
+    "cristal",
+    "bandas"
+   ]
+  },
+  {
+   "name": "Portadores de carga",
+   "stations": [
+    "red",
+    "estadistica",
+    "portadores",
+    "transporte"
+   ]
+  },
+  {
+   "name": "Unión PN y diodos",
+   "stations": [
+    "union",
+    "diodos",
+    "luz"
+   ]
+  },
+  {
+   "name": "Transistores",
+   "stations": [
+    "bjt",
+    "fet"
+   ]
+  }
+ ],
+ "stations": [
+  {
+   "id": "cuantica",
+   "name": "Fundamentos cuánticos",
+   "desc": "Efecto fotoeléctrico, espectro del hidrógeno, pozo cuántico y efecto túnel.",
+   "icon": "<circle cx=\"24\" cy=\"24\" r=\"3.5\" fill=\"currentColor\"/><ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"7\"/><ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"7\" transform=\"rotate(60 24 24)\"/><ellipse cx=\"24\" cy=\"24\" rx=\"19\" ry=\"7\" transform=\"rotate(120 24 24)\"/>",
+   "experiments": false
+  },
+  {
+   "id": "cristal",
+   "name": "El cristal",
+   "desc": "La red del silicio en 3D: celda unitaria, tetraedros y zincblenda.",
+   "icon": "<path d=\"M24 6 41 37H7Z\"/><path d=\"M24 6v20M7 37l17-11 17 11\"/><circle cx=\"24\" cy=\"26\" r=\"3\"/>",
+   "experiments": false
+  },
+  {
+   "id": "bandas",
+   "name": "Bandas de energía",
+   "desc": "Acerca átomos y mira cómo un nivel se abre en una banda; toca un nivel y ve su función de onda.",
+   "icon": "<rect x=\"6\" y=\"7\" width=\"36\" height=\"11\" rx=\"2\"/><rect x=\"6\" y=\"30\" width=\"36\" height=\"11\" rx=\"2\"/><path d=\"M10 24h28\" stroke-dasharray=\"3 3\"/>",
+   "experiments": false
+  },
+  {
+   "id": "red",
+   "name": "Red y dopado",
+   "desc": "Mete fósforo o boro en la red, calienta, ilumina y aplica un campo.",
+   "icon": "<path d=\"M6 12h36M6 24h36M6 36h36M12 6v36M24 6v36M36 6v36\" opacity=\".5\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/><circle cx=\"36\" cy=\"24\" r=\"3\"/><circle cx=\"24\" cy=\"36\" r=\"4\" fill=\"currentColor\"/>",
+   "experiments": false
+  },
+  {
+   "id": "estadistica",
+   "name": "Estadísticas cuánticas",
+   "desc": "Partículas en una escalera de niveles: fermiones, bosones y clásicas.",
+   "icon": "<path d=\"M8 40h32M8 32h32M8 24h32M8 16h32M8 8h32\" opacity=\".5\"/><circle cx=\"16\" cy=\"37\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"26\" cy=\"37\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"16\" cy=\"29\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"26\" cy=\"29\" r=\"2.5\" fill=\"currentColor\"/><circle cx=\"21\" cy=\"21\" r=\"2.5\" fill=\"currentColor\"/>",
+   "experiments": false
+  },
+  {
+   "id": "portadores",
+   "name": "Nivel de Fermi",
+   "desc": "g(E), f(E) y n(E) con lupa; dopado y concentración intrínseca.",
+   "icon": "<path d=\"M6 10h12c8 0 4 28 12 28h12\"/><path d=\"M6 42h36M6 6v36\" opacity=\".5\"/>",
+   "experiments": false
+  },
+  {
+   "id": "transporte",
+   "name": "Transporte",
+   "desc": "Deriva, difusión, Haynes-Shockley y portadores en exceso.",
+   "icon": "<path d=\"M6 30l6-12 6 14 6-16 6 12 6-8 6 6\"/><path d=\"M8 42h30m-6-5 6 5-6 5\"/>",
+   "experiments": false
+  },
+  {
+   "id": "union",
+   "name": "Unión PN",
+   "desc": "Junta un lado p y uno n, mira nacer la zona de agotamiento y mide la curva I-V.",
+   "icon": "<rect x=\"5\" y=\"12\" width=\"19\" height=\"24\" rx=\"2\"/><rect x=\"24\" y=\"12\" width=\"19\" height=\"24\" rx=\"2\"/><path d=\"M11 24h6M33 21v6M30 24h6\"/>",
+   "experiments": true
+  },
+  {
+   "id": "diodos",
+   "name": "Diodos",
+   "desc": "Rectificador, Zener y avalancha, contacto metal-semiconductor y varactor.",
+   "icon": "<path d=\"M4 24h12M32 24h12\"/><path d=\"M16 12v24l16-12Z\"/><path d=\"M32 12v24\"/>",
+   "experiments": false
+  },
+  {
+   "id": "luz",
+   "name": "Luz y semiconductores",
+   "desc": "Fotodetector, LED y celda solar.",
+   "icon": "<path d=\"M4 24c3-6 5 6 8 0s5 6 8 0\"/><circle cx=\"33\" cy=\"20\" r=\"9\"/><path d=\"M29 33h8M30 38h6\"/>",
+   "experiments": true
+  },
+  {
+   "id": "bjt",
+   "name": "Transistor BJT",
+   "desc": "Electrones cruzando la base, ganancia, curvas y recta de carga.",
+   "icon": "<circle cx=\"27\" cy=\"24\" r=\"16\"/><path d=\"M4 24h14M18 14v20M18 19l11-7V4M18 29l11 7v8\"/><path d=\"M24 37l5-1-1-5\"/>",
+   "experiments": true
+  },
+  {
+   "id": "fet",
+   "name": "JFET y MOSFET",
+   "desc": "JFET y MOSFET de enriquecimiento y de empobrecimiento: el canal y sus curvas.",
+   "icon": "<path d=\"M4 36h11M15 14v22M20 12v6M20 21v6M20 30v6M20 15h12V4M20 33h12v11M20 24h12v12\"/><path d=\"M26 24l4-3v6Z\" fill=\"currentColor\"/>",
+   "experiments": true
+  }
+ ],
+ "pages": [
+  {
+   "group": "Recursos",
+   "items": [
+    {
+     "id": "materiales",
+     "name": "Materiales",
+     "icon": "<rect x=\"6\" y=\"6\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"26\" y=\"6\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"6\" y=\"26\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"26\" y=\"26\" width=\"16\" height=\"16\" rx=\"2\"/>"
+    },
+    {
+     "id": "pruebas",
+     "name": "Pruebas de verificación",
+     "icon": "<path d=\"M8 24l10 10 22-22\"/>"
+    },
+    {
+     "id": "formulario",
+     "name": "Formulario y glosario",
+     "icon": "<path d=\"M10 8h28v32H10Z\"/><path d=\"M16 16h16M16 24h16M16 32h10\"/>"
+    }
+   ]
+  },
+  {
+   "group": "Más",
+   "items": [
+    {
+     "id": "industria",
+     "name": "Cómo se fabrica un chip",
+     "icon": "<path d=\"M6 40V20l10 6v-6l10 6v-6l10 6V8h6v32Z\"/>"
+    },
+    {
+     "id": "acerca",
+     "name": "Acerca de",
+     "icon": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path d=\"M24 22v12M24 15v1\"/>"
+    }
+   ]
+  }
+ ],
+ "scripts": [
+  "constants.js",
+  "core.js",
+  "m-red.js",
+  "m-cuantica.js",
+  "m-cristal.js",
+  "m-bandas.js",
+  "m-estadistica.js",
+  "m-portadores.js",
+  "m-transporte.js",
+  "m-union.js",
+  "m-diodos.js",
+  "m-luz.js",
+  "m-bjt.js",
+  "m-fet.js",
+  "m-materiales.js",
+  "m-industria.js",
+  "exp.js",
+  "quiz.js",
+  "session.js",
+  "reference.js",
+  "tests.js"
+ ]
+}

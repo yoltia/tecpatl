@@ -1,0 +1,15 @@
+{
+  "name": "laboratorio-semiconductores",
+  "version": "2.2.0",
+  "private": true,
+  "description": "Laboratorio virtual de física de semiconductores",
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "test": "node tools/build.mjs && python3 tests/run_tests.py",
+    "serve": "python3 -m http.server -d dist 8000"
+  },
+  "dependencies": {
+    "katex": "0.16.9"
+  }
+}

@@ -1,0 +1,7 @@
+<section class="mod" id="v-pruebas">
+<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24l10 10 22-22"/></svg></div><div><small>Recursos</small><h2>Pruebas de verificación</h2><p class="lead">Cada simulación se compara aquí con su solución analítica, con un cálculo numérico independiente o con valores de tabla. Las pruebas corren en tu navegador con el mismo código de las estaciones. Las marcadas «Contra Python» comparan con cálculos hechos en otro lenguaje y por otro método numérico (Poisson integrado, diagonalización, matriz de transferencia), de modo que un error tendría que repetirse en dos implementaciones independientes para pasar inadvertido.</p><p class="guide"><b>Verificación no es validación.</b> Estas pruebas comprueban que el código resuelve correctamente sus modelos. Si esos modelos describen bien un dispositivo real se decide comparando con mediciones: para eso, cada experimento guiado permite agregar los puntos que midas en el laboratorio y ajustarlos junto a la simulación.</p></div></div>
+<div class="row" style="margin:8px 0 16px"><button class="btn main" id="trun" type="button">Correr las pruebas otra vez</button></div>
+<div class="verdict" id="tsum"></div>
+<div id="tlist" class="tlist"></div>
+<p class="note">Las pruebas con números aleatorios (Monte Carlo, partículas) tienen tolerancias que cubren la fluctuación estadística; en raras ocasiones una puede fallar por azar: vuelve a correrlas.</p>
+</section>

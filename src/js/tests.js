@@ -1,0 +1,175 @@
+(() => {
+  const L = LAB;
+  const kB = CONST.kB, q = CONST.q, h = CONST.h, me = CONST.m0, e0 = CONST.eps0;
+  const rel = (a, b) => Math.abs(a - b) / Math.abs(b);
+  const f3 = x => (Math.abs(x) >= 1e4 || (Math.abs(x) < 1e-2 && x !== 0)) ? x.toExponential(3) : (+x.toPrecision(4)).toString();
+
+  /* ocupación media canónica exacta (recursión sobre niveles) */
+  function exactCanon(type, N, kT, NL) {
+    const maxn = type === 'F' ? 2 : N, g = n => type === 'F' ? [1, 2, 1][n] : 1, w = (j, n) => g(n) * Math.exp(-j * n / kT);
+    const Z = skip => { let z = new Array(N + 1).fill(0); z[0] = 1; for (let j = 0; j < NL; j++) { if (j === skip) continue; const nz = new Array(N + 1).fill(0); for (let m = 0; m <= N; m++) if (z[m]) for (let n = 0; n <= maxn && m + n <= N; n++) nz[m + n] += z[m] * w(j, n); z = nz; } return z; };
+    const ZN = Z(-1)[N];
+    return [...Array(NL).keys()].map(j => { const z = Z(j); let s = 0; for (let n = 1; n <= maxn && n <= N; n++) s += n * w(j, n) * z[N - n]; return s / ZN; });
+  }
+  /* eigenvalores de una matriz simétrica por rotaciones de Jacobi */
+  function jacobi(A) {
+    const n = A.length, a = A.map(r => r.slice());
+    for (let sweep = 0; sweep < 100; sweep++) {
+      let off = 0; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) off += a[i][j] ** 2;
+      if (off < 1e-22) break;
+      for (let p = 0; p < n; p++) for (let r = p + 1; r < n; r++) {
+        if (Math.abs(a[p][r]) < 1e-14) continue;
+        const th = (a[r][r] - a[p][p]) / (2 * a[p][r]), t = Math.sign(th || 1) / (Math.abs(th) + Math.sqrt(th * th + 1)), c = 1 / Math.sqrt(t * t + 1), s = t * c;
+        for (let k = 0; k < n; k++) { const akp = a[k][p], akr = a[k][r]; a[k][p] = c * akp - s * akr; a[k][r] = s * akp + c * akr; }
+        for (let k = 0; k < n; k++) { const apk = a[p][k], ark = a[r][k]; a[p][k] = c * apk - s * ark; a[r][k] = s * apk + c * ark; }
+      }
+    }
+    return a.map((r, i) => r[i]).sort((x, y) => x - y);
+  }
+
+  const T = [];
+  const add = (st, name, fn) => T.push({ st, name, fn });
+  const chk = (got, exp, tol, extra = '') => ({ got, exp, ok: rel(got, exp) <= tol, tol: '±' + (tol * 100).toFixed(tol < 0.01 ? 2 : 0) + ' %', extra });
+  const abs = (got, exp, tol, extra = '') => ({ got, exp, ok: Math.abs(got - exp) <= tol, tol: '±' + tol, extra });
+
+  /* ---------- constantes y nivel de Fermi ---------- */
+  add('Nivel de Fermi', 'n_i del silicio a 300 K contra la tabla (1.5×10¹⁰ cm⁻³)', () => chk(L.NI(L.MAT.Si, 300), 1.5e10, 0.005));
+  add('Nivel de Fermi', 'n_i del germanio a 300 K (2.4×10¹³ cm⁻³)', () => chk(L.NI(L.MAT.Ge, 300), 2.4e13, 0.005));
+  add('Nivel de Fermi', 'n_i del GaAs a 300 K (1.8×10⁶ cm⁻³)', () => chk(L.NI(L.MAT.GaAs, 300), 1.8e6, 0.005));
+  add('Nivel de Fermi', 'Gap del silicio a 300 K, relación de Varshni (1.12 eV)', () => chk(L.Eg(L.MAT.Si, 300), 1.12, 0.01));
+  add('Nivel de Fermi', 'Neutralidad de carga con N_D = 10¹⁶: n − p − N_D = 0', () => { const r = L.phys.carriers('Si', 300, 1e16, 0); return abs((r.n - r.p - 1e16) / 1e16, 0, 1e-9, 'relativo'); });
+  add('Nivel de Fermi', 'Ley de acción de masas: n·p = n_i²', () => { const r = L.phys.carriers('Si', 300, 3e15, 1e15); return chk(r.n * r.p, r.ni * r.ni, 1e-9); });
+  add('Nivel de Fermi', 'E_F − E_i = kT ln(N_D/n_i) para N_D = 10¹⁶', () => { const r = L.phys.carriers('Si', 300, 1e16, 0); return chk(r.EF - r.Ei, kB * 300 * Math.log(1e16 / 1.5e10), 1e-3); });
+  add('Nivel de Fermi', 'n_i(T) crece con T: n_i(400 K)/n_i(300 K) ≫ 1', () => { const x = L.NI(L.MAT.Si, 400) / L.NI(L.MAT.Si, 300); return { got: x, exp: '> 100', ok: x > 100, tol: '' }; });
+
+  /* ---------- cristal ---------- */
+  add('El cristal', 'Átomos que pertenecen a la celda: 8 × 1/8 + 6 × 1/2 + 4 = 8', () => { const c = L.phys.crystal(1); const n = (c.cls.corner || 0) / 8 + (c.cls.face || 0) / 2 + (c.cls.in || 0); return abs(n, 8, 1e-9, c.atoms + ' átomos dibujados'); });
+  add('El cristal', 'Coordinación: cada átomo tiene 4 vecinos', () => abs(L.phys.crystal(2).coord, 4, 0));
+  add('El cristal', 'Densidad atómica del Si, 8/a³ contra 5.0×10²² cm⁻³', () => chk(8 / (5.431e-8) ** 3, 5.0e22, 0.01));
+
+  /* ---------- bandas ---------- */
+  add('Bandas', 'Enlace fuerte, N = 8: fórmula analítica contra diagonalización numérica', () => {
+    const N = 8, t = 1.3, H = Array.from({ length: N }, (_, i) => Array.from({ length: N }, (_, j) => Math.abs(i - j) === 1 ? -t : 0));
+    const num = jacobi(H), an = L.phys.tbLevels(0, N, t).sort((a, b) => a - b);
+    return abs(Math.max(...num.map((v, i) => Math.abs(v - an[i]))), 0, 1e-9, 'diferencia máxima en eV');
+  });
+  add('Bandas', 'Ancho de banda con N = 64 tiende a 4t', () => { const l = L.phys.tbLevels(0, 64, 1); return chk(Math.max(...l) - Math.min(...l), 4, 0.01); });
+
+  /* ---------- cuántica ---------- */
+  add('Fundamentos cuánticos', 'Línea H-alfa del hidrógeno (n = 3 → 2) contra 656.3 nm', () => chk(1240 / (L.phys.En(3) - L.phys.En(2)), 656.3, 0.002));
+  add('Fundamentos cuánticos', 'Estado base de un pozo de 1 nm, h²/8mL² con constantes SI (0.376 eV)', () => chk(h * h / (8 * me * 1e-18) / 1.602177e-19, 0.376, 0.002));
+  add('Fundamentos cuánticos', 'Túnel: fórmula exacta contra el límite de barrera gruesa 16E(V₀−E)/V₀² e^(−2κa)', () => {
+    const E = 0.5, V0 = 1, a = 1.5, k = Math.sqrt(2 * me * (V0 - E) * 1.602177e-19) / (h / (2 * Math.PI)) * 1e-9;
+    return chk(L.phys.Tun(E, V0, a), 16 * E * (V0 - E) / V0 / V0 * Math.exp(-2 * k * a), 0.01, 'κ = ' + k.toFixed(3) + ' nm⁻¹');
+  });
+
+  /* ---------- estadística ---------- */
+  [['F', 10, 0.6], ['F', 10, 1.5], ['B', 10, 0.8], ['B', 10, 2]].forEach(([ty, N, kT]) =>
+    add('Estadísticas cuánticas', `Metropolis contra ensamble canónico exacto: ${ty === 'F' ? 'fermiones' : 'bosones'}, N = ${N}, kT = ${kT}Δ`, () => {
+      const m = L.phys.mc(ty, N, kT, ty === 'B' ? 120000 : 30000), e = exactCanon(ty, N, kT, L.phys.NL);
+      return abs(Math.max(...m.map((v, j) => Math.abs(v - e[j]))), 0, 0.05, 'error máximo en la ocupación de un nivel');
+    }));
+
+  /* ---------- transporte ---------- */
+  add('Transporte', 'Velocidad de deriva simulada contra v_d = −μE', () => { const P = L.phys.transport, r = P.run(0.5, 0.2, 300, 20); return chk(r.vd, -P.QM * 0.2 * 0.5, 0.06); });
+  add('Transporte', 'Relación de Einstein: D/μ simulado contra kT/q', () => { const P = L.phys.transport, r = P.run(0, 0.2, 300, 20); return chk(r.D / (P.QM * 0.2), P.vthT(300) ** 2 / P.QM, 0.08); });
+
+  /* ---------- red ---------- */
+  add('Red y dopado', 'Conservación de carga en la red: e − h = P⁺ − B⁻ en cada paso', () => {
+    const lat = L.makeLattice(10, 7); lat.S.T = 650; lat.S.Eg = L.Eg(L.MAT.Si, 650); lat.S.light = true; lat.S.E = 0.4;
+    [[1, 1], [6, 1], [8, 4], [3, 5], [5, 3]].forEach(([i, j]) => lat.setAtom(j * 10 + i, 'P')); [[2, 4], [7, 6], [4, 2]].forEach(([i, j]) => lat.setAtom(j * 10 + i, 'B'));
+    let bad = 0; for (let k = 0; k < 3000; k++) { lat.step(0.02); const c = lat.count(); if (c.e - c.h !== c.Pi - c.Bi) bad++; }
+    return abs(bad, 0, 0, '3000 pasos');
+  });
+
+  /* ---------- unión PN ---------- */
+  add('Unión PN', 'Ancho W (N_A = N_D = 10¹⁶): unidades CGS del código contra cálculo en SI', () => {
+    const r = L.phys.pnAnal(1e16, 1e16, 0), epsSI = 11.7 * 8.854188e-12, N = 1e22;
+    const W = Math.sqrt(2 * epsSI * r.Vbi / 1.602177e-19 * (2 / N));
+    return chk(r.W * 1e-2, W, 0.002, 'W = ' + (W * 1e6).toFixed(3) + ' µm');
+  });
+  add('Unión PN', 'Neutralidad de la zona de agotamiento: x_n N_D = x_p N_A', () => { const r = L.phys.pnAnal(1e18, 1e15, -1); return chk(r.xn * 1e15, r.xp * 1e18, 1e-9); });
+  add('Unión PN', 'Campo máximo: qN_Dx_n/ε = 2(V_bi − V)/W', () => { const r = L.phys.pnAnal(1e17, 3e15, -2); return chk(r.Em, 2 * (r.Vbi - r.Vj) / r.W, 1e-6); });
+  add('Unión PN', 'Partículas en equilibrio (V = 0): barrera contra V_bi del modelo', () => {
+    const pn = L.makePN(); pn.setup(400, 400); pn.S.joined = true; pn.S.V = 0; for (let k = 0; k < 3500; k++) pn.step(0.02);
+    const Vbi = Math.log((400 / 49) ** 2 / pn.NI2), bar = pn.S.phi[pn.NB] - pn.S.phi[0];
+    return chk(bar, Vbi, 0.01, 'en unidades de kT');
+  });
+  add('Unión PN', 'Partículas: corriente neta en equilibrio ≈ 0 y crecimiento en directa', () => {
+    const I = V => { const pn = L.makePN(); pn.setup(400, 400); pn.S.joined = true; pn.S.V = V; for (let k = 0; k < 3000; k++) pn.step(0.02); let a = 0; for (let k = 0; k < 1500; k++) { pn.step(0.02); a += pn.S.I; } return a / 1500; };
+    const i0 = I(0), i1 = I(0.1), i2 = I(0.2);
+    return { got: `${i0.toFixed(2)} · ${i1.toFixed(2)} · ${i2.toFixed(2)}`, exp: '≈0 · >0 · > 5×', ok: Math.abs(i0) < 0.3 && i2 > 5 * Math.max(i1, 0.05), tol: '', extra: 'I(0), I(0.1 V), I(0.2 V)' };
+  });
+
+  /* ---------- diodos ---------- */
+  add('Diodos', 'Rectificador de media onda: promedio simulado contra la integral exacta', () => {
+    const Vp = 12, Vd = 0.7, w = L.phys.rect({ Vp, Vd, full: false, filt: false, C: 100 }), avg = w.out.reduce((s, v) => s + v, 0) / w.out.length, th0 = Math.asin(Vd / Vp);
+    return chk(avg, (2 * Vp * Math.cos(th0) - Vd * (Math.PI - 2 * th0)) / (2 * Math.PI), 0.01);
+  });
+  add('Diodos', 'Rizo con filtro (470 µF, 1 kΩ, onda completa) contra V_p/(fRC)', () => {
+    const w = L.phys.rect({ Vp: 12, Vd: 0.7, full: true, filt: true, C: 470 }), o = w.out.slice(200);
+    return chk(Math.max(...o) - Math.min(...o), (12 - 1.4) / (120 * 1000 * 470e-6), 0.12, 'aproximación de descarga lineal');
+  });
+  add('Diodos', 'Capacitancia: C ∝ (V_bi − V)^(−1/2)', () => { const a = L.phys.cj(1e16, -3), b = L.phys.cj(1e16, -8); return chk(a.C / b.C, Math.sqrt((a.Vbi + 8) / (a.Vbi + 3)), 1e-9); });
+
+  /* ---------- BJT ---------- */
+  add('Transistor BJT', 'β = α/(1 − α) con α = γα_T, y β dentro del rango típico (50 a 500)', () => { const B = L.phys.bjt, b = B.beta(0.5, 1e19), a = B.gamma(0.5, 1e19) * B.alphaT(0.5); return { got: b, exp: a / (1 - a), ok: rel(b, a / (1 - a)) < 1e-12 && b > 50 && b < 500, tol: '' }; });
+  add('Transistor BJT', 'Punto Q: satisface a la vez la recta de carga y la curva del transistor', () => {
+    const B = L.phys.bjt, o = { IB: 25, WB: 0.5, NE: 1e19, VCC: 12, RC: 2 }, Q = B.qpoint(o);
+    return chk(B.Ic(Q.ib, Q.vce, B.beta(o.WB, o.NE)), (o.VCC - Q.vce) / (o.RC * 1e3), 1e-6);
+  });
+  add('Transistor BJT', 'Base más ancha da menor β (W_B = 0.5 contra 3 µm)', () => { const B = L.phys.bjt, a = B.beta(0.5, 1e19), b = B.beta(3, 1e19); return { got: a.toFixed(0) + ' → ' + b.toFixed(0), exp: 'disminuye', ok: b < a / 4, tol: '' }; });
+
+  /* ---------- FET ---------- */
+  add('JFET y MOSFET', 'Continuidad de I_D en la frontera óhmica-saturación (MOSFET)', () => { const F = L.phys.fet, ov = 3 - 1.5; return chk(F.Id(3, ov - 1e-9, 'mosE'), F.Id(3, ov + 1e-9, 'mosE'), 1e-6); });
+  add('JFET y MOSFET', 'JFET: I_D(V_GS = 0) en saturación = I_DSS = 10 mA', () => { const F = L.phys.fet; return chk(F.Id(0, 4, 'jfet') / (1 + F.lam * 4), 10, 1e-9); });
+  add('JFET y MOSFET', 'Transconductancia: derivada numérica contra 2K(V_GS − V_T)', () => { const F = L.phys.fet, d = (F.Id(3.001, 6, 'mosE') - F.Id(2.999, 6, 'mosE')) / 0.002; return chk(d, 2 * 1 * 1.5 * (1 + F.lam * 6), 1e-5); });
+
+  /* ---------- luz ---------- */
+  add('Luz y semiconductores', 'Celda solar: V_oc analítico contra la raíz numérica de I(V) = 0', () => { const s = L.phys.solar(1000); let lo = 0, hi = 1; for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2; if (s.Icell(m) > 0) lo = m; else hi = m; } return chk(s.Voc, lo, 1e-6); });
+  add('Luz y semiconductores', 'Celda solar: factor de llenado y eficiencia en rangos de silicio real', () => { const s = L.phys.solar(1000), FF = s.mpp.P / (s.Voc * s.IL), eta = s.mpp.P / 10; return { got: 'FF ' + FF.toFixed(3) + ' · η ' + (eta * 100).toFixed(1) + ' %', exp: 'FF 0.75–0.86 · η 15–25 %', ok: FF > 0.75 && FF < 0.86 && eta > 0.15 && eta < 0.25, tol: '' }; });
+
+  /* ---------- experimentos guiados ---------- */
+  const xrun = (id, plan) => { const E = L.EXP.find(e => e.id === id), rows = []; plan.forEach(p => rows.push(E.meas(p))); return { E, rows, txt: E.fit(rows).html.join(' ') }; };
+  add('Experimentos', 'Diodo: el ajuste recupera el factor de idealidad del modelo SPICE del 1N4148 (n = 1.752)', () => {
+    const { txt } = xrun('diodo', [0.35, 0.4, 0.45, 0.5, 0.55, 0.6, 0.65].map(V => ({ V, T: 300 }))); const n = parseFloat(txt.match(/n = ([\d.]+)/)[1]); return chk(n, 1.752, 0.03);
+  });
+  add('Experimentos', 'LED: la constante de Planck obtenida queda dentro del 10 % del valor aceptado', () => {
+    const plan = []; [['rojo', 1.97], ['naranja', 2.03], ['amarillo', 2.12], ['verde', 2.18], ['azul', 2.69]].forEach(([led, th]) => [0.12, 0.2, 0.28, 0.36].forEach(d => plan.push({ led, V: th + d })));
+    const { txt } = xrun('led', plan), h = parseFloat(txt.match(/h = e·pendiente\/c = ([\d.e+-]+)/)[1]); return chk(h, 6.62607e-34, 0.10);
+  });
+  add('Experimentos', 'MOSFET: el método de la raíz cuadrada recupera V_T = 1.5 V', () => {
+    const { txt } = xrun('mosfet', [2, 2.5, 3, 3.5, 4, 4.5, 5].map(VGS => ({ VGS, VDS: 8 }))); return chk(parseFloat(txt.match(/V<sub>T<\/sub> = ([\d.]+)/)[1]), 1.5, 0.03);
+  });
+
+  /* ---------- interfaz ---------- */
+  function run() {
+    const box = L.$('#tlist'), sum = L.$('#tsum'); box.innerHTML = ''; let i = 0, ok = 0;
+    sum.textContent = 'Corriendo pruebas…';
+    const next = () => {
+      if (i >= T.length) { sum.textContent = `${ok} de ${T.length} pruebas pasan.`; sum.className = 'verdict ' + (ok === T.length ? 'ok' : 'no'); return; }
+      const t = T[i++]; let r;
+      try { r = t.fn(); } catch (e) { r = { got: 'error', exp: String(e), ok: false, tol: '' }; }
+      if (r.ok) ok++;
+      const row = document.createElement('div'); row.className = 'trow ' + (r.ok ? 'ok' : 'no');
+      const cell = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/([A-Za-zα-ωφ])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>'); return d; };
+      row.append(cell('tst', r.ok ? '✓' : '✗'), cell('tsn', t.st), cell('tnm', t.name + (r.extra ? ' (' + r.extra + ')' : '')), cell('tv', 'obtenido ' + (typeof r.got === 'number' ? f3(r.got) : r.got)), cell('tv', 'esperado ' + (typeof r.exp === 'number' ? f3(r.exp) : r.exp) + (r.tol ? ' ' + r.tol : '')));
+      box.appendChild(row); sum.textContent = `Corriendo… ${i} de ${T.length}`;
+      setTimeout(next, 10);
+    };
+    next();
+  }
+  /* comparación con implementaciones independientes en Python (tools/make_reference.py) */
+  if (window.REFERENCE) REFERENCE.casos.forEach(c => add('Contra Python · ' + c.grupo, c.nombre, () => {
+    let got; try { got = Function('L', 'return ' + c.js)(L); } catch (e) { return { got: NaN, exp: c.esperado, ok: false, tol: '', extra: 'error: ' + e.message }; }
+    return chk(got, c.esperado, c.tol);
+  }));
+  /* las constantes no se pueden modificar por accidente */
+  add('Constantes', 'Las constantes compartidas están congeladas', () => {
+    const before = CONST.MAT.Si.ni300; try { CONST.MAT.Si.ni300 = 1; } catch (e) {}
+    return { got: CONST.MAT.Si.ni300, exp: before, ok: CONST.MAT.Si.ni300 === before && Object.isFrozen(CONST.MAT.Si), tol: 'igual', extra: '' };
+  });
+  add('Constantes', 'Las estaciones usan la misma tabla de materiales que constants.js', () => ({ got: L.MAT === CONST.MAT ? 1 : 0, exp: 1, ok: L.MAT === CONST.MAT, tol: 'igual', extra: '' }));
+  L.reg('pruebas', { init() { L.$('#trun').addEventListener('click', run); }, start() { if (!L.$('#tlist').children.length) run(); } });
+  L.phys.tests = T;
+})();
