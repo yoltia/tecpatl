@@ -29,6 +29,7 @@ CAL0 = {
     'RB': 100e3,     # Ω, resistencia de base del BJT (mídela)
 }
 COLS = {
+    'lote': ['dispositivo', 'parámetro', 'valor', 'unidad'],
     'diodo': ['T (K)', 'V (V)', 'I (mA)'],
     'led': ['λ (nm)', 'V (V)', 'I (mA)'],
     'solar': ['G (W/m²)', 'R (Ω)', 'V (V)', 'I (A)', 'P (W)'],
@@ -78,10 +79,15 @@ class Simulado:
 
     def __init__(self, exp, cal, args):
         self.exp, self.c, self.a, self.mv = exp, cal, args, {'A': 0, 'B': 0}
+        self.var = {'Is': 1.0, 'Vt': 0.0}
         T = getattr(args, 'T', 300) or 300
         self.VTT = 8.617333e-5 * T
         lam = getattr(args, 'lam', 630) or 630
         self.led_Is = 1e-3 / (math.exp(1239.84 / lam / (2 * 0.025852)) - 1)   # 1 mA a V ≈ hc/λ con n = 2
+
+    def nuevo(self):
+        # otro dispositivo de la misma bolsa: pequeñas variaciones de fabricación
+        self.var = {'Is': math.exp(random.gauss(0, 0.18)), 'Vt': random.gauss(0, 0.2)}
 
     def dac(self, canal, mv):
         self.mv[canal] = max(0, min(5000, mv))
@@ -104,14 +110,20 @@ class Simulado:
         VB = self.mv['B'] / 1000
         Rs = c['Rs']
         e = self.exp
-        if e in ('diodo', 'led'):
-            if e == 'diodo':
+        mos_lote = e == 'lote' and (self.a.tipo == 'mosfet')
+        if e in ('diodo', 'led') or (e == 'lote' and not mos_lote):
+            if e in ('diodo', 'lote'):
                 T = getattr(self.a, 'T', 300) or 300
-                Is = 2.52e-9 * (T / 300) ** (3 / 1.752) * math.exp(-1.11 / (1.752 * self.VTT) * (1 - T / 300))
+                Is = 2.52e-9 * (T / 300) ** (3 / 1.752) * math.exp(-1.11 / (1.752 * self.VTT) * (1 - T / 300)) * self.var['Is']
                 Vd = lambda I: 1.752 * self.VTT * math.log(I / Is + 1) + 0.568 * I
             else:
                 Vd = lambda I: 2 * self.VT * math.log(I / self.led_Is + 1) + 15 * I
             I = self._bis(lambda I: Vd(I) + I * Rs - VA, 0, VA / Rs + 1e-12) if VA > 0 else 0
+            m = [VA / c['K0'], I * Rs, VB, VB]
+        elif mos_lote:   # compuerta unida al drenaje: V_GS = V_DS
+            Vt, K = 2.1 + self.var['Vt'], 0.11
+            Id = lambda v: K * max(v - Vt, 0) ** 2
+            I = self._bis(lambda I: I - Id(VA - I * Rs), 0, VA / Rs + 1e-12) if VA > 0 else 0
             m = [VA / c['K0'], I * Rs, VB, VB]
         elif e == 'mosfet':
             Vt, K, lam = 2.1, 0.11, 0.02    # A/V², típico de un 2N7000 pequeño
@@ -218,6 +230,22 @@ def correr(exp, ins, cal, a):
             filas.append([a.vds, q['VBnode'] - q['Vlow'], ID * 1e3])
             if ID * 1e3 > a.imax: break
         ins.cero()
+    elif exp == 'lote':
+        # prueba de producción: un dispositivo tras otro, el mismo punto de prueba de la hoja de datos
+        mosfet = a.dispositivo.upper().startswith('2N7000') or a.tipo == 'mosfet'
+        for k in range(1, a.n + 1):
+            if not isinstance(ins, Simulado):
+                input(f'Coloca el dispositivo {k} de {a.n} y presiona Enter… ')
+            else:
+                ins.nuevo()
+            if mosfet:   # V_GS(th): compuerta unida al drenaje (en el lado alto), I_D = 1 mA
+                mv, _ = ajustar(ins, 'A', 1e-3, lambda: magnitudes(ins.medir(), cal)['Is'], 1500, tol=0.01)
+                q = magnitudes(ins.medir(16), cal); filas.append([k, 'V_GS(th) a 1 mA', q['Vtop'] - q['Vlow'], 'V'])
+            else:        # V_F a 10 mA
+                mv, _ = ajustar(ins, 'A', 10e-3, lambda: magnitudes(ins.medir(), cal)['Is'], 1500, tol=0.005)
+                q = magnitudes(ins.medir(16), cal); filas.append([k, 'V_F a 10 mA', q['Vtop'] - q['Vlow'], 'V'])
+            ins.cero()
+            print(f'  {k}: {filas[-1][1]} = {filas[-1][2]:.4f} V')
     elif exp == 'solar':
         for mv in [0] + list(range(1500, 5001, 50)):
             ins.dac('B', mv); time.sleep(0.005)
@@ -252,6 +280,8 @@ def calibrar(ins, cal):
 def main():
     p = argparse.ArgumentParser(description='Trazador de curvas I-V con Arduino')
     p.add_argument('exp', choices=['puertos', 'calibrar', *COLS])
+    p.add_argument('--n', type=int, default=20, help='dispositivos a medir en modo lote')
+    p.add_argument('--tipo', choices=['diodo', 'mosfet'], default='diodo', help='tipo de dispositivo en modo lote')
     p.add_argument('--puerto'); p.add_argument('--simular', action='store_true')
     p.add_argument('--dispositivo', default='dut'); p.add_argument('--salida')
     p.add_argument('--T', type=float, default=298.0, help='temperatura del dispositivo en K (diodo)')

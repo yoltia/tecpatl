@@ -1,0 +1,51 @@
+<section class="mod" id="v-produccion">
+<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="17"/><path d="M13 20h22M11 27h26M13 34h22M19 10v32M29 10v32" opacity=".5"/><path d="M24 2v14" stroke-width="3"/></svg></div><div><small>De la física a la industria</small><h2>Prueba eléctrica de producción</h2><p class="lead">Una fábrica no mide un diodo: mide millones. En la etapa de prueba, un probador toca cada dado de la oblea, mide sus parámetros y decide en milisegundos si pasa. Aquí manejas esa línea: el proceso, la contaminación, los defectos, el instrumento y los límites de prueba.</p><p class="guide"><b>Pregunta guía.</b> ¿Cómo se garantiza que un componente cumple su hoja de datos, si cada uno sale un poco distinto?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Leer los límites eléctricos de una hoja de datos y convertirlos en un programa de prueba.</li><li>Calcular el rendimiento, el índice de capacidad C<sub>pk</sub> y el rendimiento por defectos de Poisson.</li><li>Explicar con física de semiconductores de dónde sale la variación de V<sub>F</sub>, I<sub>R</sub> y V<sub>BR</sub>.</li><li>Elegir una banda de guarda que equilibre escapes y sobre-rechazo.</li></ul></details></div></div>
+<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Línea de prueba</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
+
+<div class="pane" data-p="sim">
+<div class="lab"><figure><canvas id="prw" aria-label="Mapa de la oblea: cada cuadro es un dado, coloreado según el resultado de la prueba"></canvas><figcaption><span class="binleg"><i style="background:#0d8a7a"></i>Pasa <i style="background:#2b2f36"></i>Abierto o corto <i style="background:#c9822b"></i>Bin 3 <i style="background:#a8327f"></i>Bin 4 <i style="background:#c1121f"></i>Bin 5</span></figcaption></figure>
+<div class="side">
+<div class="ctl"><label>Producto</label><div class="chips" id="prprod"></div></div>
+<div class="ctl"><label for="prsig"><span>Variabilidad del proceso</span> <output id="prsigo"></output></label><input type="range" id="prsig" min="0.3" max="2.5" step="0.05" value="1"></div>
+<div class="ctl"><label for="prgrad"><span>Gradiente del horno (centro contra orilla)</span> <output id="prgrado"></output></label><input type="range" id="prgrad" min="0" max="3" step="0.1" value="1"></div>
+<div class="ctl"><label for="prcont"><span>Contaminación metálica</span> <output id="prconto"></output></label><input type="range" id="prcont" min="0" max="1.5" step="0.05" value="0.6"></div>
+<div class="ctl"><label for="prdef"><span>Partículas en la sala limpia</span> <output id="prdefo"></output></label><input type="range" id="prdef" min="0" max="80" step="1" value="12"></div>
+<div class="ctl"><label for="prnoise"><span>Ruido del instrumento de prueba</span> <output id="prnoiseo"></output></label><input type="range" id="prnoise" min="0" max="4" step="0.1" value="1"></div>
+<div class="ctl"><label for="prgb"><span>Banda de guarda</span> <output id="prgbo"></output></label><input type="range" id="prgb" min="0" max="3" step="0.1" value="0"></div>
+<label class="check"><input type="checkbox" id="prtruth"> Mostrar la verdad: marcar escapes (rojo) y sobre-rechazo (azul)</label>
+<div class="row"><button class="btn main" id="prgo" type="button">Probar la oblea</button><button class="btn" id="prnow" type="button">Resultado al instante</button></div>
+<div class="row"><button class="btn" id="prfab" type="button">Fabricar otra vez con estos ajustes</button><button class="btn" id="prnew" type="button">Oblea nueva</button></div>
+<div class="read" id="prd"></div>
+<p class="hint">Los controles del proceso (variabilidad, gradiente, contaminación y partículas) se aplican al fabricar; el ruido y la banda de guarda, al probar. Primero prueba con los valores iniciales, después sube el ruido del instrumento y activa "Mostrar la verdad": ¿qué dados se clasificaron mal y por qué?</p>
+</div></div>
+<p class="note" id="prds" style="margin-top:14px"></p>
+<div class="sub2">
+<div><h3 class="mini">Distribución del parámetro</h3><div class="chips" id="prpar" style="margin-bottom:10px"></div><canvas id="prh" aria-label="Histograma del parámetro medido con los límites de la hoja de datos"></canvas></div>
+<div><h3 class="mini">¿Por qué se rechazan? (Pareto por bin)</h3><canvas id="prp" aria-label="Número de dados por categoría de resultado"></canvas></div>
+</div>
+<div class="sub2">
+<div><h3 class="mini">Compara con tus dispositivos reales</h3><p class="note" id="prrealhint">Valores de V_F a 10 mA en volts, uno por línea (o el CSV del trazador en modo lote).</p><textarea id="prreal" rows="6" placeholder="0.712&#10;0.718&#10;0.709&#10;…"></textarea><p id="prrealout" class="note"></p></div>
+<div><h3 class="mini">Cómo medirlos</h3><p>Con el trazador de curvas de Arduino, el modo lote mide un dispositivo tras otro y escribe un CSV: <code>python3 trazador.py lote --dispositivo 1N4148 --n 20</code>. Con multímetro y fuente también se puede: fija 10 mA con una resistencia y anota V<sub>F</sub> de cada diodo. Veinte diodos de la misma bolsa ya muestran una distribución, y tu histograma aparece en rojo sobre el de la oblea simulada.</p></div>
+</div>
+</div>
+
+<div class="pane" data-p="preg" hidden><p class="hint">Responde con la línea de prueba a la mano: cuando una pregunta diga "Observa", cambia a esa pestaña, compruébalo y regresa.</p><div class="quiz" id="q-produccion"></div></div>
+<div class="pane" data-p="prob" hidden><div class="probs" id="p-produccion"></div></div>
+<div class="pane" data-p="teo" hidden><div class="theory">
+<h3>De la hoja de datos al programa de prueba</h3>
+<p>La hoja de datos es una promesa: cada pieza vendida cumple sus límites. El fabricante la cumple midiendo cada dado. Para el 1N4148 (Vishay) se garantiza \(V_F \le 1\ \text{V}\) a 10 mA, \(I_R \le 25\ \text{nA}\) a 20 V y \(V_{BR} \ge 100\ \text{V}\); para el 2N7000 (onsemi), \(0.8 \le V_{GS(th)} \le 3.0\ \text{V}\) a 1 mA, \(R_{DS(on)} \le 5\ \Omega\) e \(I_{GSS} \le 10\ \text{nA}\).</p>
+<h3>De dónde sale la variación: física que ya conoces</h3>
+<p>\(V_F = nV_T\ln(I_F/I_s)\): la corriente de saturación \(I_s \propto n_i^2\) depende del dopado y del grosor de las capas, que varían un poco a lo ancho de la oblea por la temperatura del horno; como \(V_F\) depende de \(\ln I_s\), varía poco. La fuga \(I_R\) viene de la generación en la zona de agotamiento, que crece con las trampas que introducen los metales contaminantes: por eso aparece en manchas. El voltaje de ruptura baja si el dopado sube, y el dopado varía del centro a la orilla.</p>
+<h3>Rendimiento y defectos</h3>
+<p>Si caen \(D\) partículas al azar sobre \(N\) dados, el número que toca a cada dado sigue una distribución de Poisson y la fracción de dados sin ningún defecto es</p>
+\[Y = e^{-D/N} = e^{-A D_0},\]
+<p>con \(A\) el área del dado y \(D_0\) la densidad de defectos. Por eso los chips grandes cuestan mucho más: su rendimiento cae exponencialmente con el área.</p>
+<h3>Capacidad del proceso</h3>
+<p>El índice \(C_{pk}\) mide cuántas "tres desviaciones estándar" caben entre la media y el límite más cercano:</p>
+\[C_{pk} = \min\left(\frac{\text{LSE} - \mu}{3\sigma},\ \frac{\mu - \text{LIE}}{3\sigma}\right).\]
+<p>Con \(C_{pk} = 1\), unas 1350 piezas por millón caen fuera de un límite; con \(C_{pk} = 1.33\), unas 32; con \(C_{pk} = 2\), prácticamente ninguna. La industria automotriz suele exigir \(C_{pk} \ge 1.33\) o más.</p>
+<h3>El instrumento también se equivoca</h3>
+<p>Si el probador mide con ruido, un dado justo en el límite puede clasificarse mal: un <b>escape</b> es un dado malo que pasa (llega al cliente) y un <b>sobre-rechazo</b>, uno bueno que se tira. La <b>banda de guarda</b> estrecha el límite de prueba unas cuantas desviaciones del instrumento: reduce los escapes a cambio de tirar más piezas buenas.</p>
+<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Cada dado tiene parámetros físicos: \(I_s\), \(n\) y \(R_s\) para el diodo, de donde sale \(V_F\) a 10 mA con la ecuación del diodo; los demás parámetros se generan con distribuciones normales y lognormales cuyas medias y dispersiones son típicas, no de un fabricante en particular. La contaminación se modela como manchas que multiplican la fuga; los defectos, como partículas que dejan el dado en corto o abierto.</p><p><b>Aproximaciones.</b> Las correlaciones entre parámetros, la deriva del instrumento y la temperatura de prueba se ignoran; el probador mide cada parámetro una vez.</p><p class="refs"><b>Referencias.</b> Hojas de datos: Vishay 1N4148 (documento 81857) y onsemi 2N7000/D. D. C. Montgomery, <i>Introduction to Statistical Quality Control</i>, 8.ª ed. (Wiley, 2019), cap. 8; S. M. Sze y M.-K. Lee, <i>Semiconductor Devices: Physics and Technology</i>, 3.ª ed. (Wiley, 2012), cap. 15 (rendimiento).</p></div>
+</div></div>
+</section>

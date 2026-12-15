@@ -91,7 +91,7 @@ async def main():
         tz = ROOT / 'hardware' / 'trazador' / 'trazador.py'
         runs = [['diodo', '--T', '300', '--salida', f'{d}/diodo_1N4148_x.csv'], ['diodo', '--T', '330', '--salida', f'{d}/diodo_1N4148_x.csv'],
                 ['led', '--lam', '630', '--salida', f'{d}/led_kit_x.csv'], ['led', '--lam', '590', '--salida', f'{d}/led_kit_x.csv'], ['led', '--lam', '470', '--salida', f'{d}/led_kit_x.csv'],
-                ['bjt', '--salida', f'{d}/bjt_2N2222_x.csv'], ['mosfet', '--salida', f'{d}/mosfet_2N7000_x.csv'], ['solar', '--rs', '1', '--salida', f'{d}/solar_panel_x.csv']]
+                ['bjt', '--salida', f'{d}/bjt_2N2222_x.csv'], ['lote', '--n', '5', '--salida', f'{d}/lote_x.csv'], ['mosfet', '--salida', f'{d}/mosfet_2N7000_x.csv'], ['solar', '--rs', '1', '--salida', f'{d}/solar_panel_x.csv']]
         for r in runs:
             out = subprocess.run([sys.executable, str(tz), *r, '--simular'], capture_output=True, text=True)
             if out.returncode: problems.append(f'El trazador simulado falló en {r[0]}: {out.stderr[-300:]}')

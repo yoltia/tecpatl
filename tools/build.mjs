@@ -30,7 +30,8 @@ M.scripts.forEach(f => { if (!fs.existsSync(path.join(SRC, 'js', f))) fail(`Falt
 // --- piezas generadas ---
 const icon = (svg, cls = '') => `<svg viewBox="0 0 48 48" aria-hidden="true"${cls ? ` class="${cls}"` : ''}>${svg}</svg>`;
 const HOME = '<path d="M8 22 24 8l16 14v18H8Z"/><path d="M19 40V28h10v12"/>';
-const SIDEBAR = '<nav id="tabs" aria-label="Estaciones">' +
+const SIDEBAR = '<div class="search" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" type="search" autocomplete="off" placeholder="Buscar: gap, Cpk, Zener…" aria-label="Buscar en el laboratorio"><kbd>/</kbd><div id="qres" role="listbox" hidden></div></div>' +
+  '<nav id="tabs" aria-label="Estaciones">' +
   `<a href="#inicio" class="home">${icon(HOME)}Inicio</a>` +
   M.groups.map(g => `<h4>${g.name}</h4>` + g.stations.map(id => `<a href="#${id}">${icon(S[id].icon)}<span>${S[id].name}</span><i class="bdg" data-k="${id}"></i></a>`).join('')).join('') +
   M.pages.map(g => `<h4>${g.group}</h4>` + g.items.map(i => `<a href="#${i.id}">${icon(i.icon)}<span>${i.name}</span></a>`).join('')).join('') +

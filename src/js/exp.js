@@ -5,12 +5,34 @@
   const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   const sub = s => esc(s).replace(/([A-Za-zα-ωφ])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>');
   const fmt = (x, d = 3) => !isFinite(x) ? '—' : (Math.abs(x) >= 1e4 || (Math.abs(x) < 1e-3 && x !== 0)) ? x.toExponential(d - 1) : (+x.toPrecision(d)).toString();
+  // mínimos cuadrados con errores estándar de pendiente y ordenada, su covarianza y los residuales
   function linfit(xs, ys) {
     const n = xs.length; if (n < 2) return null;
     const mx = xs.reduce((a, b) => a + b) / n, my = ys.reduce((a, b) => a + b) / n;
     let sxy = 0, sxx = 0, syy = 0; xs.forEach((x, i) => { sxy += (x - mx) * (ys[i] - my); sxx += (x - mx) ** 2; syy += (ys[i] - my) ** 2; });
-    if (sxx === 0) return null; const m = sxy / sxx; return { m, b: my - m * mx, r2: syy ? sxy * sxy / (sxx * syy) : 1 };
+    if (sxx === 0) return null; const m = sxy / sxx, b = my - m * mx;
+    const res = xs.map((x, i) => ys[i] - (m * x + b)), s2 = n > 2 ? res.reduce((a, r) => a + r * r, 0) / (n - 2) : NaN;
+    return { m, b, r2: syy ? sxy * sxy / (sxx * syy) : 1, sm: Math.sqrt(s2 / sxx), sb: Math.sqrt(s2 * (1 / n + mx * mx / sxx)), cov: -mx * s2 / sxx, res, xs, n };
   }
+  // valor ± incertidumbre con dos cifras significativas en la incertidumbre
+  function pm(x, s, unit = '') {
+    if (!isFinite(x)) return '—';
+    if (!isFinite(s) || s <= 0) return fmt(x) + (unit ? ' ' + unit : '');
+    const e = Math.floor(Math.log10(s)) - 1, k = 10 ** e, sc = Math.abs(x) >= 1e4 || Math.abs(x) < 1e-3;
+    if (sc) { const p = Math.floor(Math.log10(Math.abs(x))), f = 10 ** p; const dd = Math.max(0, p - e); return `(${(x / f).toFixed(dd)} ± ${(s / f).toFixed(dd)})×10<sup>${p}</sup>` + (unit ? ' ' + unit : ''); }
+    const d = Math.max(0, -e); return `${(Math.round(x / k) * k).toFixed(d)} ± ${(Math.round(s / k) * k).toFixed(d)}` + (unit ? ' ' + unit : '');
+  }
+  // incertidumbre de la intersección con el eje x, x0 = −b/m
+  // parábola y = ax² + bx + c por mínimos cuadrados
+  function quadfit(xs, ys) {
+    const S = k => xs.reduce((a, x) => a + x ** k, 0), T = k => xs.reduce((a, x, i) => a + x ** k * ys[i], 0);
+    const A = [[S(4), S(3), S(2)], [S(3), S(2), S(1)], [S(2), S(1), xs.length]], B = [T(2), T(1), T(0)];
+    const det = M => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]);
+    const D = det(A); if (!D) return null;
+    const col = j => det(A.map((r, i) => r.map((v, k) => k === j ? B[i] : v))) / D;
+    return { a: col(0), b: col(1), c: col(2) };
+  }
+  const sx0 = f => Math.sqrt((f.sb / f.m) ** 2 + (f.b * f.sm / (f.m * f.m)) ** 2 - 2 * f.b / f.m ** 3 * f.cov);
   const groupBy = (rows, f) => rows.reduce((g, r) => { const k = f(r); (g[k] = g[k] || []).push(r); return g; }, {});
   const bisect = (f, lo, hi, n = 80) => { for (let i = 0; i < n; i++) { const m = (lo + hi) / 2; if (f(m) > 0) lo = m; else hi = m; } return (lo + hi) / 2; };
 
@@ -38,17 +60,19 @@
     meas: p => ({ T: p.T, V: p.V, I: noise(diodeI(p.V, p.T) * 1e3, 0.01) }),
     ser: r => r.src === 'lab' ? 'laboratorio' : r.T + ' K', x: 'V', y: 'I', xl: 'V (V)', yl: 'I (mA)', logy: true,
     fit(rows) {
-      const g = groupBy(rows, this.ser), out = [], curves = [], v1 = [];
+      const g = groupBy(rows, this.ser), out = [], curves = [], v1 = [], resid = [];
       Object.entries(g).forEach(([s, rr]) => {
         const pts = rr.filter(r => r.I > 1e-4 && r.I < 1); const f = linfit(pts.map(r => r.V), pts.map(r => Math.log(r.I * 1e-3)));
         if (!f || pts.length < 3) return;
         const T = rr[0].T || 300, Vt = kB * T, n = 1 / (f.m * Vt), Is = Math.exp(f.b), V1 = (Math.log(1e-3) - f.b) / f.m;
-        out.push(`<b>${esc(s)}</b>: factor de idealidad n = ${fmt(n)}, I<sub>s</sub> = ${fmt(Is)} A, voltaje para 1 mA = ${fmt(V1)} V (R² = ${f.r2.toFixed(4)})`);
-        curves.push({ s, f: V => Math.exp(f.m * V + f.b) * 1e3 }); if (rr[0].T) v1.push([T, V1]);
+        const sV1 = Math.sqrt((f.sb / f.m) ** 2 + ((Math.log(1e-3) - f.b) * f.sm / f.m ** 2) ** 2 + 2 * (Math.log(1e-3) - f.b) / f.m ** 3 * f.cov);
+        out.push(`<b>${esc(s)}</b>: factor de idealidad n = ${pm(n, n * f.sm / f.m)}, I<sub>s</sub> = ${pm(Is, Is * f.sb, 'A')}, voltaje para 1 mA = ${pm(V1, sV1, 'V')} (R² = ${f.r2.toFixed(4)}, ${f.n} puntos)`);
+        curves.push({ s, f: V => Math.exp(f.m * V + f.b) * 1e3 }); resid.push({ s, pts: f.xs.map((x, i) => [x, f.res[i]]), yl: 'residuo de ln I' }); if (rr[0].T) v1.push([T, V1]);
+        if (s === 'laboratorio') { const lab = rr.slice().sort((a, b) => a.I - b.I), hi = lab.find(r => r.I >= 10); if (hi) out.push(`<b>Contra la hoja de datos</b>: V<sub>F</sub> a 10 mA ≈ ${fmt(hi.V)} V; el 1N4148 garantiza V<sub>F</sub> ≤ 1 V → ${hi.V <= 1 ? 'cumple' : 'no cumple'}.`); }
       });
-      if (v1.length >= 2) { const f = linfit(v1.map(a => a[0]), v1.map(a => a[1])); if (f) out.push(`<b>Coeficiente de temperatura</b> del voltaje a 1 mA: ${fmt(f.m * 1e3)} mV/K (el valor típico para un diodo de silicio es de unos −2 mV/K)`); }
+      if (v1.length >= 2) { const f = linfit(v1.map(a => a[0]), v1.map(a => a[1])); if (f) out.push(`<b>Coeficiente de temperatura</b> del voltaje a 1 mA: ${v1.length > 2 ? pm(f.m * 1e3, f.sm * 1e3, 'mV/K') : fmt(f.m * 1e3) + ' mV/K (mide una tercera temperatura para tener su incertidumbre)'}; el valor típico para un diodo de silicio es de unos −2 mV/K.`); }
       if (!out.length) out.push('Mide al menos tres puntos con corriente entre 0.1 µA y 1 A en una misma temperatura para ajustar.');
-      return { html: out, curves };
+      return { html: out, curves, resid };
     },
     formal: 'En la región exponencial, ln I = ln I<sub>s</sub> + qV/(nkT): la pendiente de ln I contra V da el factor de idealidad n. Un diodo ideal tiene n = 1; la recombinación en la zona de agotamiento lo lleva hacia 2. El 1N4148 real tiene n ≈ 1.75. A temperatura mayor, I<sub>s</sub> crece muy rápido (∝ T³e<sup>−E<sub>g</sub>/kT</sup>) y el diodo conduce con menos voltaje.',
     q: '¿Qué valor de n obtuviste y qué te dice sobre el mecanismo dominante de la corriente? ¿Por qué la curva se aparta de la recta en escala logarítmica a corrientes altas?' },
@@ -64,18 +88,20 @@
     meas: p => ({ lam: LEDS[p.led][0], V: p.V, I: noise(ledI(p.V, p.led) * 1e3, 0.01) }),
     ser: r => (r.src === 'lab' ? 'lab ' : '') + r.lam + ' nm', x: 'V', y: 'I', xl: 'V (V)', yl: 'I (mA)', logy: false,
     fit(rows) {
-      const g = groupBy(rows, this.ser), out = [], curves = [], th = [];
+      const g = groupBy(rows, this.ser), out = [], curves = [], th = [], resid = [];
       Object.entries(g).forEach(([s, rr]) => {
         const pts = rr.filter(r => r.I > 2 && r.I < 60); const f = linfit(pts.map(r => r.V), pts.map(r => r.I));
-        if (!f || pts.length < 3) return; const Vth = -f.b / f.m; th.push([1 / rr[0].lam, Vth]);
-        out.push(`<b>${esc(s)}</b>: voltaje de encendido ${fmt(Vth)} V; energía del fotón ${fmt(CONST.hc / rr[0].lam)} eV`);
+        if (!f || pts.length < 3) return; const Vth = -f.b / f.m; th.push([1 / rr[0].lam, Vth, sx0(f)]);
+        out.push(`<b>${esc(s)}</b>: voltaje de encendido ${pm(Vth, sx0(f), 'V')}; energía del fotón ${fmt(CONST.hc / rr[0].lam)} eV`);
+        resid.push({ s, pts: f.xs.map((x, i) => [x, f.res[i]]), yl: 'residuo de I (mA)' });
         curves.push({ s, f: V => Math.max(0, f.m * V + f.b) });
       });
       if (th.length >= 2) {
-        const f = linfit(th.map(a => a[0]), th.map(a => a[1])); const h = f.m * 1e-9 * CONST.q / CONST.c;
-        out.push(`<b>Constante de Planck</b>: pendiente de V<sub>enc</sub> contra 1/λ = ${fmt(f.m * 1e-9)} V·m, de donde h = e·pendiente/c = ${fmt(h)} J·s. Valor aceptado: 6.626×10⁻³⁴ J·s; diferencia ${fmt(Math.abs(h - 6.62607e-34) / 6.62607e-34 * 100, 2)} %.`);
+        const f = linfit(th.map(a => a[0]), th.map(a => a[1])), k = 1e-9 * CONST.q / CONST.c, h = f.m * k, sh = f.sm * k;
+        const z = th.length > 2 && sh > 0 ? Math.abs(h - CONST.h) / sh : NaN;
+        out.push(`<b>Constante de Planck</b>: pendiente de V<sub>enc</sub> contra 1/λ = ${pm(f.m * 1e-9, f.sm * 1e-9, 'V·m')}, de donde h = e·pendiente/c = ${pm(h, sh, 'J·s')}. Valor exacto: 6.62607015×10⁻³⁴ J·s; diferencia ${fmt(Math.abs(h - CONST.h) / CONST.h * 100, 2)} %` + (isFinite(z) ? `, es decir, ${fmt(z, 2)} desviaciones estándar: ${z < 2 ? 'compatible con el valor exacto.' : 'la diferencia es mayor que la incertidumbre estadística, así que hay un error sistemático del método (el voltaje de encendido no es exactamente hc/eλ).'}` : '. Con tres o más colores se obtiene también la incertidumbre.'));
       } else out.push('Mide al menos dos colores (tres puntos cada uno, arriba de 2 mA) para obtener h.');
-      return { html: out, curves };
+      return { html: out, curves, resid };
     },
     formal: 'Un electrón que cruza la unión y se recombina emite un fotón de energía cercana al gap, eV<sub>enc</sub> ≈ hc/λ. Así, V<sub>enc</sub> = (hc/e)(1/λ): la pendiente contra 1/λ da h. El método tiene errores de algunos por ciento porque el voltaje de encendido no coincide exactamente con el gap (resistencias, ancho espectral, materiales distintos).',
     q: '¿Qué tan lejos quedó tu h del valor aceptado? ¿Qué LED se aparta más de la recta y qué podría explicarlo?' },
@@ -97,7 +123,10 @@
         if (rr.length < 4) return; rr.forEach(r => r.P = r.P || r.V * r.I);
         const best = rr.reduce((a, b) => b.P > a.P ? b : a), Voc = Math.max(...rr.map(r => r.V)), Isc = Math.max(...rr.map(r => r.I)), G = rr[0].G;
         const th = G ? L.phys.solar(G) : null;
-        out.push(`<b>${esc(s)}</b>: P<sub>max</sub> medida ${fmt(best.P)} W en V = ${fmt(best.V)} V; FF ≈ ${fmt(best.P / (Voc * Isc))} (con los extremos medidos)` + (G ? `; eficiencia ${fmt(best.P / (G * 0.01) * 100)} %. Teoría: P<sub>max</sub> = ${fmt(th.mpp.P)} W, V<sub>oc</sub> = ${fmt(th.Voc)} V, I<sub>sc</sub> = ${fmt(th.IL)} A` : ''));
+        // refinamiento: parábola P(V) por los puntos cercanos al máximo
+        const near = rr.filter(r => r.P >= 0.8 * best.P); let Pm = best.P, Vm = best.V, how = 'el mejor punto medido';
+        if (near.length >= 3) { const q = quadfit(near.map(r => r.V), near.map(r => r.P)); if (q && q.a < 0) { Vm = -q.b / (2 * q.a); Pm = q.c - q.b * q.b / (4 * q.a); how = 'una parábola por ' + near.length + ' puntos cercanos al máximo'; } }
+        out.push(`<b>${esc(s)}</b>: P<sub>max</sub> = ${fmt(Pm)} W en V = ${fmt(Vm)} V (de ${how}); FF ≈ ${fmt(Pm / (Voc * Isc))} (con los extremos medidos)` + (G ? `; eficiencia ${fmt(Pm / (G * 0.01) * 100)} % (la incertidumbre de η la domina la de la irradiancia: un luxómetro da ±5 a 10 %). Teoría: P<sub>max</sub> = ${fmt(th.mpp.P)} W, V<sub>oc</sub> = ${fmt(th.Voc)} V, I<sub>sc</sub> = ${fmt(th.IL)} A` : ''));
         if (G) curves.push({ s, f: V => Math.max(0, th.Icell(V)) });
       });
       if (!out.length) out.push('Mide al menos cuatro cargas distintas en una misma irradiancia.');
@@ -118,16 +147,17 @@
     meas(p) { return { IB: p.IB, VCE: p.VCE, IC: noise(this.ic(p), 0.008) }; },
     ser: r => (r.src === 'lab' ? 'lab ' : '') + r.IB + ' µA', x: 'VCE', y: 'IC', xl: 'V_CE (V)', yl: 'I_C (mA)', logy: false,
     fit(rows) {
-      const g = groupBy(rows, this.ser), out = [], curves = [], act = [];
+      const g = groupBy(rows, this.ser), out = [], curves = [], act = [], resid = [];
       Object.entries(g).forEach(([s, rr]) => {
         const pts = rr.filter(r => r.VCE >= 1); const f = linfit(pts.map(r => r.VCE), pts.map(r => r.IC));
         if (!f || pts.length < 3) return; act.push([rr[0].IB, f.m * 5 + f.b]);
-        out.push(`<b>${esc(s)}</b>: en región activa I<sub>C</sub>(5 V) = ${fmt(f.m * 5 + f.b)} mA; la recta corta el eje en V<sub>CE</sub> = ${fmt(-f.b / f.m)} V, así que V<sub>A</sub> ≈ ${fmt(f.b / f.m)} V`);
+        out.push(`<b>${esc(s)}</b>: en región activa I<sub>C</sub>(5 V) = ${fmt(f.m * 5 + f.b)} mA; la recta corta el eje en V<sub>CE</sub> = ${fmt(-f.b / f.m)} V, así que V<sub>A</sub> = ${pm(f.b / f.m, sx0(f), 'V')}`);
+        resid.push({ s, pts: f.xs.map((x, i) => [x, f.res[i]]), yl: 'residuo de I_C (mA)' });
         curves.push({ s, f: V => V >= 0.5 ? f.m * V + f.b : NaN });
       });
-      if (act.length >= 2) { const f = linfit(act.map(a => a[0] * 1e-3), act.map(a => a[1])); out.push(`<b>Ganancia</b>: β = ΔI<sub>C</sub>/ΔI<sub>B</sub> a 5 V = ${fmt(f.m)} (el modelo del laboratorio tiene β = ${fmt(L.phys.bjt.beta(0.5, 1e19))} y V<sub>A</sub> = ${L.phys.bjt.VA} V)`); }
+      if (act.length >= 2) { const f = linfit(act.map(a => a[0] * 1e-3), act.map(a => a[1])); out.push(`<b>Ganancia</b>: β = ΔI<sub>C</sub>/ΔI<sub>B</sub> a 5 V = ${act.length > 2 ? pm(f.m, f.sm) : fmt(f.m)} (el modelo del laboratorio tiene β = ${fmt(L.phys.bjt.beta(0.5, 1e19))} y V<sub>A</sub> = ${L.phys.bjt.VA} V). Un 2N2222 real garantiza h<sub>FE</sub> ≥ 75 a 10 mA y de 100 a 300 a 150 mA: la ganancia de un transistor real depende de la corriente.`); }
       else if (!out.length) out.push('Mide al menos tres puntos con V<sub>CE</sub> ≥ 1 V en dos corrientes de base distintas.');
-      return { html: out, curves };
+      return { html: out, curves, resid, bands: [{ x0: 0, x1: 0.3, l: 'saturación', c: 'vb' }, { x0: 0.3, x1: 1e9, l: 'activa', c: 'cb' }] };
     },
     formal: 'En la región activa I<sub>C</sub> = βI<sub>B</sub>(1 + V<sub>CE</sub>/V<sub>A</sub>): las curvas son casi horizontales, con una pequeña pendiente cuya extrapolación corta el eje en −V<sub>A</sub> (efecto Early, por el angostamiento de la base). Debajo de unos 0.2 V el transistor se satura y I<sub>C</sub> cae.',
     q: '¿En qué rango de V<sub>CE</sub> está la saturación? ¿Tu β es la misma para todas las corrientes de base? En un transistor real, ¿esperarías que lo fuera?' },
@@ -143,15 +173,19 @@
     meas: p => ({ VDS: p.VDS, VGS: p.VGS, ID: Math.max(0, noise(L.phys.fet.Id(p.VGS, p.VDS, 'mosE'), 0.01) + 0.0005 * L.gauss()) }),
     ser: r => r.src === 'lab' ? 'laboratorio' : 'V_DS = ' + r.VDS + ' V', x: 'VGS', y: 'ID', xl: 'V_GS (V)', yl: 'I_D (mA)', logy: false,
     fit(rows) {
-      const g = groupBy(rows, this.ser), out = [], curves = [];
+      const g = groupBy(rows, this.ser), out = [], curves = [], resid = [];
       Object.entries(g).forEach(([s, rr]) => {
         const pts = rr.filter(r => r.ID > 0.05 && (r.VDS === undefined || r.VDS >= r.VGS - 1.4)); const f = linfit(pts.map(r => r.VGS), pts.map(r => Math.sqrt(r.ID)));
         if (!f || pts.length < 3) return; const VT = -f.b / f.m, K = f.m * f.m;
-        out.push(`<b>${esc(s)}</b>: √I<sub>D</sub> contra V<sub>GS</sub> es una recta (R² = ${f.r2.toFixed(4)}); V<sub>T</sub> = ${fmt(VT)} V, K = ${fmt(K)} mA/V²`);
-        curves.push({ s, f: v => v > VT ? K * (v - VT) ** 2 : 0 });
+        out.push(`<b>${esc(s)}</b>: √I<sub>D</sub> contra V<sub>GS</sub> es una recta (R² = ${f.r2.toFixed(4)}); V<sub>T</sub> = ${pm(VT, sx0(f), 'V')}, K = ${pm(K, 2 * f.m * f.sm, 'mA/V²')}`);
+        // transconductancia: derivada numérica de los datos contra la del modelo, 2K(V_GS − V_T)
+        const so = rr.filter(r => r.ID > 0.05).sort((a, b) => a.VGS - b.VGS);
+        if (so.length >= 3) { const i = so.length - 2, gm = (so[i + 1].ID - so[i - 1].ID) / (so[i + 1].VGS - so[i - 1].VGS); out.push(`Transconductancia en V<sub>GS</sub> = ${fmt(so[i].VGS)} V: g<sub>m</sub> = ΔI<sub>D</sub>/ΔV<sub>GS</sub> ≈ ${fmt(gm)} mS de los datos; 2K(V<sub>GS</sub> − V<sub>T</sub>) = ${fmt(2 * K * (so[i].VGS - VT))} mS del ajuste.`); }
+        if (s === 'laboratorio') out.push(`<b>Contra la hoja de datos</b>: el 2N7000 garantiza V<sub>GS(th)</sub> entre 0.8 y 3.0 V (medido con V<sub>DS</sub> = V<sub>GS</sub> e I<sub>D</sub> = 1 mA) → ${VT >= 0.8 && VT <= 3 ? 'cumple' : 'no cumple'}. Ojo: el método de la raíz y el de 1 mA no dan exactamente el mismo umbral.`);
+        curves.push({ s, f: v => v > VT ? K * (v - VT) ** 2 : 0 }); resid.push({ s, pts: f.xs.map((x, i) => [x, f.res[i]]), yl: 'residuo de √I_D' });
       });
       out.push(`Valores del modelo: V<sub>T</sub> = 1.5 V, K = 1 mA/V² (multiplicado por 1 + λV<sub>DS</sub> = ${fmt(1 + L.phys.fet.lam * 8)} a 8 V).`);
-      return { html: out, curves };
+      return { html: out, curves, resid };
     },
     formal: 'En saturación I<sub>D</sub> = K(V<sub>GS</sub> − V<sub>T</sub>)², así que √I<sub>D</sub> = √K(V<sub>GS</sub> − V<sub>T</sub>): una recta cuya intersección con el eje da V<sub>T</sub> y cuya pendiente al cuadrado da K. Es el método estándar para extraer el umbral de un MOSFET.',
     q: '¿Qué pasa con el método si V<sub>DS</sub> es pequeño? ¿Qué parte de la curva real se aparta de la ley cuadrática cerca del umbral?' }
@@ -164,7 +198,10 @@
 
   /* ---------- gráfica con cursor, series y escala log ---------- */
   function plot(ui) {
-    const E = ui.E, st = ui.st, cv = ui.cv, w = cv.clientWidth; if (!w) return; const h = 320, { c } = L.fit(cv, h);
+    const E = ui.E, st = ui.st, cv = ui.cv, w = cv.clientWidth; if (!w) return;
+    const fit = E.fit(st.rows); ui.fitRes = fit;
+    const showR = ui.resOn && fit.resid && fit.resid.some(r => r.pts.length > 2), H = 320 + (showR ? 110 : 0), h = 320, { c } = L.fit(cv, H);
+    c.fillStyle = pal.panel; c.fillRect(0, 0, w, H);
     c.fillStyle = pal.panel; c.fillRect(0, 0, w, h);
     const rows = st.rows.filter(r => isFinite(r[E.x]) && isFinite(r[E.y])), logy = ui.logy;
     const x0 = 62, x1 = w - 14, y0 = h - 40, y1 = 16;
@@ -181,12 +218,19 @@
     L.text(c, E.xl, x1, y0 + 30, pal.mut, 12, 'right'); L.text(c, E.yl, x0 + 6, y1 + 2, pal.mut, 12, 'left');
     const series = [...new Set(rows.map(E.ser))]; ui.series = series;
     const col = s => s.includes('lab') ? pal.vb : COLS[series.filter(z => !z.includes('lab')).indexOf(s) % COLS.length];
-    const fit = E.fit(st.rows); ui.fitRes = fit;
     c.save(); c.beginPath(); c.rect(x0, y1, x1 - x0, y0 - y1); c.clip();
+    (fit.bands || []).forEach((bd, i) => { const a = X(Math.max(bd.x0, xmin)), b = X(Math.min(bd.x1, xmax)); if (b <= a) return; c.fillStyle = rgba(pal[bd.c], 0.07); c.fillRect(a, y1, b - a, y0 - y1); L.text(c, bd.l, b - a > 140 ? (a + b) / 2 : a + 4, y1 + 12 + 14 * i, rgba(pal[bd.c], 0.9), 11, b - a > 140 ? 'center' : 'left', 700); });
     fit.curves.forEach(cu => { if (ui.hide.has(cu.s)) return; c.beginPath(); let on = false; for (let k = 0; k <= 300; k++) { const x = xmin + (xmax - xmin) * k / 300, y = cu.f(x); if (!isFinite(y) || (logy && y <= 0)) { on = false; continue; } on ? c.lineTo(X(x), Y(y)) : c.moveTo(X(x), Y(y)); on = true; } c.strokeStyle = rgba(col(cu.s), 0.6); c.lineWidth = 1.6; c.setLineDash([5, 4]); c.stroke(); c.setLineDash([]); });
     rows.forEach(r => { const s = E.ser(r); if (ui.hide.has(s) || (logy && r[E.y] <= 0)) return; if (r.src === 'lab') { const x = X(r[E.x]), y = Y(r[E.y]); L.line(c, x - 5, y - 5, x + 5, y + 5, col(s), 2.5); L.line(c, x - 5, y + 5, x + 5, y - 5, col(s), 2.5); } else L.dot(c, X(r[E.x]), Y(r[E.y]), 4.5, col(s), pal.panel, 1.5); });
     c.restore();
     if (ui.cur) { const { px, py } = ui.cur; if (px > x0 && px < x1 && py > y1 && py < y0) { L.line(c, px, y1, px, y0, rgba(pal.ink, 0.35), 1, [3, 3]); L.line(c, x0, py, x1, py, rgba(pal.ink, 0.35), 1, [3, 3]); const xv = xmin + (px - x0) / (x1 - x0) * (xmax - xmin), yr = ymin + (y0 - py) / (y0 - y1) * (ymax - ymin), yv = logy ? 10 ** yr : yr; L.text(c, `(${fmt(xv)}, ${fmt(yv)})`, Math.min(px + 8, x1 - 90), Math.max(py - 12, y1 + 10), pal.ink, 12, 'left', 600); } }
+    if (showR) {   // residuales: lo que el ajuste no explica; deben verse como ruido sin forma
+      const r0 = h + 14, r1 = H - 22, all = fit.resid.flatMap(r => r.pts.map(p => Math.abs(p[1]))), M = Math.max(...all, 1e-12) * 1.2, RY = v => (r0 + r1) / 2 - v / M * (r1 - r0) / 2;
+      c.fillStyle = rgba(pal.mut, 0.06); c.fillRect(x0, r0, x1 - x0, r1 - r0);
+      L.line(c, x0, RY(0), x1, RY(0), pal.mut, 1, [4, 4]); L.text(c, fit.resid[0].yl, x0 + 6, r0 + 9, pal.mut, 11, 'left');
+      L.text(c, '+' + fmt(M / 1.2, 2), x0 - 6, RY(M / 1.2), pal.mut, 10, 'right'); L.text(c, '−' + fmt(M / 1.2, 2), x0 - 6, RY(-M / 1.2), pal.mut, 10, 'right');
+      fit.resid.forEach(rs => { if (ui.hide.has(rs.s)) return; rs.pts.forEach(([x, r]) => { if (x >= xmin && x <= xmax) L.dot(c, X(x), RY(r), 3.2, col(rs.s)); }); });
+    }
     ui.leg.innerHTML = series.map(s => `<button type="button" data-s="${esc(s)}" aria-pressed="${!ui.hide.has(s)}"><i style="background:${col(s)}"></i>${sub(s)}</button>`).join('') || '<span class="note">Sin mediciones todavía.</span>';
     ui.fitbox.innerHTML = fit.html.map(t => `<p>${t}</p>`).join('');
   }
@@ -206,14 +250,14 @@
 <div class="xinst"><div class="xctl">${ctlHtml}</div><div class="xread"><span id="${id}-rl"></span><b id="${id}-rv"></b><button type="button" class="btn main" data-a="meas">Medir y registrar</button></div></div>
 <details class="xlab"><summary>Agregar una medición hecha en el laboratorio real</summary><div class="row">${E.lab.map(k => `<label class="xin"><span>${sub(k.l)}</span><input id="${id}-lab-${k.k}" inputmode="decimal"></label>`).join('')}<button type="button" class="btn" data-a="labadd">Agregar</button></div><p class="note">Los puntos de laboratorio se dibujan con una cruz roja y se ajustan por separado, para comparar el modelo con tu dispositivo real.</p></details>
 <div class="xtbl"><table><thead><tr><th>#</th>${E.cols.map(k => `<th>${sub(k.l)}</th>`).join('')}<th>origen</th><th></th></tr></thead><tbody></tbody></table></div></li>
-<li><b>Análisis</b><div class="xbar"><label class="check"><input type="checkbox" id="${id}-log"> Escala logarítmica en el eje vertical</label><div class="xleg"></div></div><canvas class="xplot" aria-label="Gráfica de las mediciones"></canvas><div class="xfit"></div></li>
+<li><b>Análisis</b><div class="xbar"><label class="check"><input type="checkbox" id="${id}-log"> Escala logarítmica en el eje vertical</label><label class="check"><input type="checkbox" id="${id}-res" checked> Ver residuales del ajuste</label><div class="xleg"></div></div><canvas class="xplot" aria-label="Gráfica de las mediciones"></canvas><div class="xfit"></div></li>
 <li><b>Formalización</b><p>${E.formal}</p></li>
 <li><b>Conclusión</b><p>${E.q}</p><textarea id="${id}-concl" rows="4" placeholder="Explica con la física del curso lo que obtuviste"></textarea></li>
 </ol>
 <div class="row xtools"><button type="button" class="btn" data-a="csv">Copiar datos (CSV)</button><button type="button" class="btn" data-a="dcsv">Descargar CSV</button><button type="button" class="btn" data-a="rep">Copiar reporte</button><button type="button" class="btn" data-a="drep">Descargar reporte</button><button type="button" class="btn" data-a="clr">Borrar mediciones</button><span class="note xmsg" aria-live="polite"></span></div>
 <p class="note xnb">¿Quieres hacer el análisis tú mismo? Descarga el CSV y el cuaderno de Python <a href="notebooks/${E.id}.ipynb" download>${E.id}.ipynb</a>; ábrelo en Google Colab o Jupyter. Hace los mismos ajustes que esta página y te deja modificarlos.</p>
 </div>`;
-    const $ = s => host.querySelector(s), ui = { E, st, cv: $('.xplot'), leg: $('.xleg'), fitbox: $('.xfit'), hide: new Set(), logy: !!E.logy };
+    const $ = s => host.querySelector(s), ui = { E, st, cv: $('.xplot'), leg: $('.xleg'), fitbox: $('.xfit'), hide: new Set(), logy: !!E.logy, resOn: true };
     $('#' + id + '-log').checked = ui.logy;
     E.ctl.forEach(k => { if (k.ch) L.chips('#' + id + '-' + k.k, k.ch, k.v, v => { p[k.k] = v; live(); }); else L.range('#' + id + '-' + k.k, v => fmt(v) + ' ' + k.u, v => { p[k.k] = v; live(); }); });
     const live = () => { const r = E.read(p); $('#' + id + '-rl').textContent = r.l; $('#' + id + '-rv').textContent = fmt(r.v) + ' ' + r.u; };
@@ -244,6 +288,7 @@
     });
     ['pred', 'concl'].forEach(f => { const t = $('#' + id + '-' + f); t.value = st[f] || ''; t.addEventListener('input', () => { st[f] = t.value; save(E.id, st); }); });
     $('#' + id + '-log').addEventListener('change', e => { ui.logy = e.target.checked; plot(ui); });
+    $('#' + id + '-res').addEventListener('change', e => { ui.resOn = e.target.checked; plot(ui); });
     ui.cv.addEventListener('pointermove', e => { const r = ui.cv.getBoundingClientRect(); ui.cur = { px: e.clientX - r.left, py: e.clientY - r.top }; plot(ui); });
     ui.cv.addEventListener('pointerleave', () => { ui.cur = null; plot(ui); });
     live(); table();

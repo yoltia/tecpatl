@@ -213,6 +213,22 @@
   P.luz.push(() => { const IL = pick([2, 3, 3.5, 4]), I0 = pick([1e-10, 1e-11, 1e-12]), ans = kT * Math.log(IL / I0 + 1);
     return { q: `Una celda solar produce I_L = ${IL} A con I₀ = ${S(I0)} A a 300 K. Calcula su voltaje de circuito abierto.`, u: 'V', ans, hint: 'V_oc = (kT/q) ln(I_L/I₀ + 1).', sol: `V_oc = 0.02585 × ln(${S(IL / I0)}) = ${ans.toFixed(3)} V` }; });
 
+  Q.produccion = [
+      { t: 'Predice', q: 'Sube la contaminación metálica y fabrica otra vez. ¿Qué parámetro esperas que falle más?', o: ['V_F a 10 mA', 'La fuga I_R', 'El voltaje de ruptura', 'Ninguno: la contaminación no afecta lo eléctrico'], a: 1, e: 'Los átomos metálicos crean trampas a mitad del gap que generan pares electrón-hueco en la zona de agotamiento: la corriente de fuga en inversa crece justo donde está la mancha.' },
+      { t: 'Observa', q: 'Con los valores iniciales, ¿qué parámetro del 1N4148 casi nunca rechaza dados?', o: ['V_F', 'I_R', 'V_BR', 'La continuidad'], a: 0, e: 'V_F ≈ 0.7 V contra un límite de 1 V: hay muchas desviaciones estándar de margen (C_pk muy alto). La hoja de datos lo garantiza con holgura; los que deciden el rendimiento son la fuga, la ruptura y los defectos.' },
+      { t: 'Observa', q: 'Sube el ruido del instrumento a 3 y activa "Mostrar la verdad". ¿Qué aparece?', o: ['Nada cambia', 'Dados mal clasificados cerca de los límites', 'Todos los dados fallan', 'Los defectos desaparecen'], a: 1, e: 'Un dado cuyo valor verdadero está cerca del límite puede medirse del otro lado: aparecen escapes (malos que pasan) y sobre-rechazo (buenos que se tiran).' },
+      { t: 'Explica', q: '¿Para qué sirve la banda de guarda?', o: ['Para que pasen más dados', 'Para que casi ningún dado malo llegue al cliente aunque el instrumento tenga ruido', 'Para medir más rápido', 'Para reducir la contaminación'], a: 1, e: 'El límite de prueba se pone más estricto que el de la hoja de datos, unas desviaciones del instrumento adentro. Bajan los escapes, pero se tiran algunos dados buenos: es una decisión económica.' },
+      { t: 'Explica', q: 'Al subir el gradiente del horno, ¿dónde se concentran los dados con V_BR bajo?', o: ['En el centro', 'En la orilla de la oblea', 'Al azar', 'En una línea diagonal'], a: 1, e: 'El dopado varía del centro a la orilla; donde hay más dopado la zona de agotamiento es más delgada y el campo de ruptura se alcanza con menos voltaje.' }
+  ];
+  P.produccion = [
+      () => { const mu = pick([0.70, 0.72, 0.74]), sd = pick([0.01, 0.02, 0.05]), usl = 1.0, ans = (usl - mu) / (3 * sd);
+        return { q: `En un lote de 1N4148, V_F a 10 mA tiene media ${mu} V y desviación estándar ${sd * 1000} mV. El límite de la hoja de datos es V_F ≤ 1 V. Calcula C_pk.`, u: '', ans, hint: 'Con solo límite superior, C_pk = (LSE − μ)/(3σ).', sol: `C_pk = (1 − ${mu})/(3 × ${sd}) = ${ans.toFixed(2)}` }; },
+      () => { const N = pick([300, 400, 500]), D = pick([10, 20, 40, 60]), ans = 100 * Math.exp(-D / N);
+        return { q: `Caen ${D} partículas al azar sobre una oblea de ${N} dados. Si cada partícula mata al dado donde cae, ¿qué porcentaje de dados se espera que no tenga ningún defecto?`, u: '%', ans, hint: 'Con defectos al azar, el número por dado sigue una distribución de Poisson con media D/N: Y = e^{−D/N}.', sol: `Y = e^{−${D}/${N}} = ${(ans / 100).toFixed(4)}, es decir, ${ans.toFixed(1)} %` }; },
+      () => { const mu = pick([2.0, 2.1, 2.2]), sd = pick([0.15, 0.2, 0.3]), ans = Math.min(3.0 - mu, mu - 0.8) / (3 * sd);
+        return { q: `El V_GS(th) de un lote de 2N7000 tiene media ${mu} V y desviación ${sd} V; la hoja de datos pide entre 0.8 y 3.0 V. Calcula C_pk.`, u: '', ans, hint: 'C_pk = mín[(LSE − μ)/3σ, (μ − LIE)/3σ]: cuenta el límite más cercano a la media.', sol: `(3.0 − ${mu})/(3 × ${sd}) = ${((3 - mu) / (3 * sd)).toFixed(2)}; (${mu} − 0.8)/(3 × ${sd}) = ${((mu - 0.8) / (3 * sd)).toFixed(2)}; C_pk = ${ans.toFixed(2)}` }; }
+  ];
+
   /* ---------- render ---------- */
   function quiz(k) {
     const el = L.$('#q-' + k); if (!el) return;

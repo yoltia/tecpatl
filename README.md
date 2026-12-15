@@ -1,6 +1,6 @@
 # Laboratorio de Semiconductores
 
-Laboratorio virtual de física de semiconductores: doce estaciones interactivas del átomo al transistor, cinco experimentos guiados, preguntas, problemas, cuadernos de Python, explorador de materiales y una sección sobre cómo se fabrica un chip.
+Laboratorio virtual de física de semiconductores: trece estaciones interactivas del átomo al transistor y a la línea de prueba, cinco experimentos guiados, preguntas, problemas, cuadernos de Python, explorador de materiales y una sección sobre cómo se fabrica un chip.
 
 Autor: Luis Eduardo Sánchez González.
 
@@ -27,7 +27,7 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 ## Verificación y validación
 
-- **Verificación:** 101 pruebas automáticas, incluidas 55 comparaciones con implementaciones independientes en Python.
+- **Verificación:** 107 pruebas automáticas, incluidas 55 comparaciones con implementaciones independientes en Python.
 - **Validación física:** protocolo de medición, trazador de curvas con Arduino (`hardware/trazador/`), plantillas y script de comparación listos; faltan las mediciones.
 - **Validación didáctica:** propuesta de estudio pre/post.
 
@@ -40,3 +40,9 @@ Todas viven en `src/js/constants.js`. Los materiales de las estaciones usan la t
 ## Licencia
 
 Por definir.
+
+## Novedades de la versión 2.5
+
+- **Incertidumbres en los cinco experimentos**: cada parámetro se reporta como valor ± error estándar del ajuste, con residuales; la constante de Planck se compara con el valor exacto en desviaciones estándar. Regiones de operación del BJT, transconductancia del MOSFET, potencia máxima con ajuste parabólico y comparación con hojas de datos.
+- **Estación 13, «Prueba de producción»**: oblea con cientos de dados, límites de las hojas de datos del 1N4148 y del 2N7000, rendimiento, C<sub>pk</sub>, Pareto de fallas, escapes, sobre-rechazo y banda de guarda; se comparan con mediciones reales (modo lote del trazador).
+- **Buscador** (tecla /), **bitácora** del estudiante en la portada, **código de colores** del laboratorio y **bibliografía** consolidada en «Acerca de».

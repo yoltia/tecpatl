@@ -1,5 +1,5 @@
 {
- "version": "2.4.0",
+ "version": "2.5.0",
  "title": "Laboratorio de Semiconductores",
  "groups": [
   {
@@ -32,6 +32,12 @@
    "stations": [
     "bjt",
     "fet"
+   ]
+  },
+  {
+   "name": "De la física a la industria",
+   "stations": [
+    "produccion"
    ]
   }
  ],
@@ -119,6 +125,13 @@
    "desc": "JFET y MOSFET de enriquecimiento y de empobrecimiento: el canal y sus curvas.",
    "icon": "<path d=\"M4 36h11M15 14v22M20 12v6M20 21v6M20 30v6M20 15h12V4M20 33h12v11M20 24h12v12\"/><path d=\"M26 24l4-3v6Z\" fill=\"currentColor\"/>",
    "experiments": true
+  },
+  {
+   "id": "produccion",
+   "name": "Prueba de producción",
+   "desc": "Prueba una oblea con cientos de dados: rendimiento, Cpk, escapes y banda de guarda.",
+   "icon": "<circle cx=\"24\" cy=\"26\" r=\"17\"/><path d=\"M13 20h22M11 27h26M13 34h22M19 10v32M29 10v32\" opacity=\".5\"/><path d=\"M24 2v14\" stroke-width=\"3\"/>",
+   "experiments": false
   }
  ],
  "pages": [
@@ -182,10 +195,13 @@
   "m-industria.js",
   "m-industria-extra.js",
   "m-coahuila.js",
+  "m-produccion.js",
   "exp.js",
   "quiz.js",
   "session.js",
   "reference.js",
+  "bitacora.js",
+  "search.js",
   "tests.js"
  ]
 }

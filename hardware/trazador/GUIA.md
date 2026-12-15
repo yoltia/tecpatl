@@ -72,6 +72,13 @@ Lo que mide cada canal y cómo lo usa `trazador.py`:
 | MOSFET 2N7000 | Drenaje | Fuente | Compuerta, R_B puenteada | 100 Ω | `mosfet --vds 5` |
 | Celda o minipanel solar | + de la celda (fuente A desconectada) | El 2N7000 hace de carga: drenaje a +, fuente al nodo S; − de la celda a GND | Compuerta del 2N7000 | 1 Ω | `solar --rs 1 --G 800` |
 
+**Modo lote (prueba de producción).** Mide un dispositivo tras otro en el mismo punto de prueba de la hoja de datos y escribe un CSV que se pega en la estación «Prueba de producción»:
+
+- Diodos: `python3 trazador.py lote --puerto COM5 --dispositivo 1N4148 --n 20` mide V_F a 10 mA (conexión como en el experimento del diodo).
+- MOSFET: `python3 trazador.py lote --puerto COM5 --dispositivo 2N7000 --tipo mosfet --n 20` mide V_GS(th) a 1 mA con la compuerta unida al drenaje en el lado alto (así V_GS = V_DS, como pide la hoja de datos).
+
+El programa pide cambiar de dispositivo entre mediciones.
+
 Para el diodo a otra temperatura: mételo en una bolsa delgada dentro de agua tibia con un termómetro y corre otra vez con la nueva `--T` y el mismo `--salida`; las filas se agregan al mismo archivo.
 
 ## Uso

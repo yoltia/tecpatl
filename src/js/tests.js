@@ -136,11 +136,29 @@
   });
   add('Experimentos', 'LED: la constante de Planck obtenida queda dentro del 10 % del valor aceptado', () => {
     const plan = []; [['rojo', 1.97], ['naranja', 2.03], ['amarillo', 2.12], ['verde', 2.18], ['azul', 2.69]].forEach(([led, th]) => [0.12, 0.2, 0.28, 0.36].forEach(d => plan.push({ led, V: th + d })));
-    const { txt } = xrun('led', plan), h = parseFloat(txt.match(/h = e·pendiente\/c = ([\d.e+-]+)/)[1]); return chk(h, 6.62607e-34, 0.10);
+    const { txt } = xrun('led', plan), m = txt.match(/h = e·pendiente\/c = \(([\d.]+) ± [\d.]+\)×10<sup>(-?\d+)<\/sup>/), h = parseFloat(m[1]) * 10 ** +m[2]; return chk(h, 6.62607e-34, 0.10);
   });
   add('Experimentos', 'MOSFET: el método de la raíz cuadrada recupera V_T = 1.5 V', () => {
     const { txt } = xrun('mosfet', [2, 2.5, 3, 3.5, 4, 4.5, 5].map(VGS => ({ VGS, VDS: 8 }))); return chk(parseFloat(txt.match(/V<sub>T<\/sub> = ([\d.]+)/)[1]), 1.5, 0.03);
   });
+
+  add('Experimentos', 'Incertidumbres: el n verdadero del diodo cae dentro de 4σ del ajuste (datos con 1 % de ruido)', () => {
+    const { txt } = xrun('diodo', [0.35, 0.38, 0.41, 0.44, 0.47, 0.5, 0.53, 0.56, 0.59, 0.62].map(V => ({ V, T: 300 }))), m = txt.match(/n = ([\d.]+) ± ([\d.]+)/);
+    const n = +m[1], sn = +m[2], z = Math.abs(n - 1.752) / sn; return { got: z, exp: 0, ok: z < 4 && sn > 0, tol: '< 4σ', extra: `n = ${m[1]} ± ${m[2]}` };
+  });
+  add('Experimentos', 'BJT: el ajuste recupera V_A = 80 V con su incertidumbre', () => {
+    const plan = []; [20, 40].forEach(IB => [1, 2, 4, 6, 8, 10, 12].forEach(VCE => plan.push({ IB, VCE })));
+    const { txt } = xrun('bjt', plan), m = txt.match(/V<sub>A<\/sub> = ([\d.]+) ± ([\d.]+)/); return chk(+m[1], 80, 0.25);
+  });
+
+  /* prueba de producción: estadística del probador */
+  add('Prueba de producción', 'C_pk de una muestra conocida: media 0.7, σ = 0.05, LSE = 1 → C_pk = 2', () => { const xs = []; for (let k = -500; k <= 500; k++) xs.push(0.7 + 0.05 * Math.SQRT2 * L.phys.erfinv(k / 501)); const r = L.phys.prod.cpk(xs, undefined, 1); return chk(r.cpk, 2, 0.02); });
+  add('Prueba de producción', 'Rendimiento por defectos al azar contra Poisson, Y = e^(−D/N) (promedio de 40 obleas)', () => {
+    const P = L.phys.prod; let y = 0, N = 0; for (let k = 0; k < 40; k++) { const W = P.makeWafer('diodo', { sig: 0.01, grad: 0, contam: 0, defects: 60, seed: 1000 + k }); N = W.dies.length; y += P.testWafer(W, { noise: 0, gb: 0 }).yield; }
+    return chk(y / 40, Math.exp(-60 / N), 0.02);
+  });
+  add('Prueba de producción', 'Sin ruido en el instrumento no hay escapes ni sobre-rechazo', () => { const P = L.phys.prod, W = P.makeWafer('diodo', { sig: 1.5, grad: 2, contam: 1, defects: 20, seed: 777 }), r = P.testWafer(W, { noise: 0, gb: 0 }); return { got: r.esc + r.over, exp: 0, ok: r.esc + r.over === 0, tol: 'igual', extra: '' }; });
+  add('Prueba de producción', 'La banda de guarda reduce los escapes (ruido ×3)', () => { const P = L.phys.prod, mk = () => P.makeWafer('diodo', { sig: 1.5, grad: 2, contam: 1, defects: 0, seed: 4242 }); const a = P.testWafer(mk(), { noise: 3, gb: 0 }).esc, b = P.testWafer(mk(), { noise: 3, gb: 2 }).esc; return { got: b, exp: a, ok: b <= a, tol: 'menor o igual', extra: `sin banda ${a}, con banda ${b}` }; });
 
   /* ---------- interfaz ---------- */
   function run() {

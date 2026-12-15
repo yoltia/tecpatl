@@ -101,8 +101,8 @@
     const P = p => { const x = (p[0] - NH / 2) / NH, y = (p[1] - NH / 2) / NH, z = (p[2] - NH / 2) / NH, ct = Math.cos(hth), st = Math.sin(hth), cp = Math.cos(hpitch), sp = Math.sin(hpitch);
       const x1 = ct * x - st * y, y1 = st * x + ct * y, y2 = cp * y1 - sp * z, z2 = sp * y1 + cp * z, sc = Math.min(w, h) * 0.66, k = 3.2 / (3.2 + y2); return [w / 2 + x1 * sc * k, h / 2 - z2 * sc * k, y2, k, sc]; };
     const pp = H.atoms.map(a => P(a.p)), items = [];
-    H.bonds.forEach(([a, b]) => items.push({ d: (pp[a][2] + pp[b][2]) / 2 + 0.02, f: () => L.line(c, pp[a][0], pp[a][1], pp[b][0], pp[b][1], `rgba(120,190,255,${0.25 + 0.35 * pp[a][3] * pp[a][3]})`, Math.max(1.5, pp[a][4] * 0.016 * pp[a][3])) }));
-    H.atoms.forEach((a, i) => items.push({ d: pp[i][2], f: () => { const [x, y, , k, sc] = pp[i], r = sc * 0.032 * k, g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#8cc4ff'); g.addColorStop(1, '#2a5fa8'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }));
+    H.bonds.forEach(([a, b]) => items.push({ d: (pp[a][2] + pp[b][2]) / 2 + 0.02, f: () => L.line(c, pp[a][0], pp[a][1], pp[b][0], pp[b][1], `rgba(170,190,215,${0.22 + 0.3 * pp[a][3] * pp[a][3]})`, Math.max(1.5, pp[a][4] * 0.016 * pp[a][3])) }));
+    H.atoms.forEach((a, i) => items.push({ d: pp[i][2], f: () => { const [x, y, , k, sc] = pp[i], r = sc * 0.032 * k, g = c.createRadialGradient(x - r * 0.35, y - r * 0.35, r * 0.1, x, y, r); g.addColorStop(0, '#ffffff'); g.addColorStop(0.35, '#c3ccd8'); g.addColorStop(1, '#56627a'); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } }));
     // portadores: avanzan por un enlace y al llegar a un átomo eligen otro enlace al azar
     HP.forEach(q => {
       q.t += dt * q.sp * q.dir;
@@ -111,10 +111,10 @@
         q.b = nx; const [na] = H.bonds[nx]; q.dir = na === at ? 1 : -1; q.t = q.dir > 0 ? 0 : 1;
       }
       const [a, b] = H.bonds[q.b], A = pp[a], B = pp[b], x = A[0] + (B[0] - A[0]) * q.t, y = A[1] + (B[1] - A[1]) * q.t, d = A[2] + (B[2] - A[2]) * q.t - 0.03, k = A[3];
-      items.push({ d, f: () => { const r = 13 * k, g = c.createRadialGradient(x, y, 0, x, y, r); const col = q.e ? '127,255,212' : '255,138,122'; g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(0.35, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } });
+      items.push({ d, f: () => { const r = 13 * k, g = c.createRadialGradient(x, y, 0, x, y, r); const col = q.e ? '90,170,255' : '255,90,100'; g.addColorStop(0, `rgba(${col},1)`); g.addColorStop(0.35, `rgba(${col},.55)`); g.addColorStop(1, `rgba(${col},0)`); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); } });
     });
     items.sort((A, B) => B.d - A.d).forEach(it => it.f());
-    L.text(c, '● electrones', 14, h - 34, '#7fffd4', 12, 'left', 600, false); L.text(c, '● huecos', 14, h - 16, '#ff8a7a', 12, 'left', 600, false);
+    L.text(c, '● electrones', 14, h - 34, '#5aaaff', 12, 'left', 600, false); L.text(c, '● huecos', 14, h - 16, '#ff5a64', 12, 'left', 600, false);
     L.text(c, 'Arrastra para girar', w - 14, h - 16, 'rgba(200,220,240,.6)', 12, 'right', 400, false);
   };
   const VIEWS = { '001': [0, 1.5707], '100': [Math.PI / 2, 0], '110': [Math.PI / 4, 0], '111': [Math.PI / 4, -Math.atan(1 / Math.SQRT2)] };
