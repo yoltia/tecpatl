@@ -37,7 +37,15 @@
       { k: 'InP', Eg: 1.344, er: 12.5, chi: 4.38, mun: 5400, mup: 200, ni: 1.3e7, Ebr: 5e5, kt: 0.68, a: '5.869', ver: 'Ioffe (las movilidades son máximos, ≤)' },
       { k: 'GaN', Eg: 3.39, er: 8.9, chi: 4.1, mun: 1000, mup: 200, ni: 3.4e-10, Ebr: 3.3e6, kt: 1.3, a: '3.189 (c = 5.186)', ver: 'Ioffe, wurtzita (movilidades máximas; en GaN tipo p real μ_p suele ser de 10 a 30); campo de ruptura: Chow y Ghezzo (1996) vía Ioffe; n_i calculada' },
       { k: 'SiC', Eg: 3.23, er: 9.66, chi: 3.2, mun: 900, mup: 120, ni: 1.5e-8, Ebr: 3e6, kt: 3.7, a: '3.073 (c = 10.053)', ver: 'Ioffe, politipo 4H (movilidades máximas; el campo de ruptura va de 3 a 5 MV/cm); n_i calculada; χ: valor típico de la literatura, no está en Ioffe' }
-    ]
+    ],
+    /* Materiales 2D: amarre fuerte de primeros vecinos en la red de panal (t, Δ en eV; acc = distancia entre subredes en Å).
+       Grafeno: Castro Neto et al., RMP 81, 109 (2009). hBN: Δ ajustada a un gap de ≈ 6 eV (ilustrativo).
+       MoS₂: modelo de Xiao et al., PRL 108, 196802 (2012): a = 3.193 Å, ħv = at = 3.51 eV·Å, gap 1.66 eV. */
+    TB2D: {
+      grafeno: { t: 2.8, D: 0, acc: 1.42 },
+      hbn: { t: 2.92, D: 2.98, acc: 1.446 },
+      mos2: { hv: 3.51, gap: 1.66, a: 3.193 }
+    }
   };
   // Congelado a fondo: nadie puede modificar una constante por accidente en tiempo de ejecución.
   const deep = o => { Object.values(o).forEach(v => typeof v === 'object' && deep(v)); return Object.freeze(o); };

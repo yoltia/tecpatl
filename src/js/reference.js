@@ -388,6 +388,90 @@ window.REFERENCE = {
    "js": "L.phys.drift('GaN', 650).Ron",
    "esperado": 5.967688535650251e-05,
    "tol": 1e-06
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "grafeno: banda de conducción en Γ (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('grafeno', 0.0, 0.0)",
+   "esperado": 8.399999999999999,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "grafeno: banda de conducción en M (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('grafeno', 1.4749261284459123, 0.0)",
+   "esperado": 2.8,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "grafeno: banda de conducción en a medio camino Γ–K (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('grafeno', 0.7374630642229562, 0.42577449864653)",
+   "esperado": 5.6,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "hbn: banda de conducción en Γ (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('hbn', 0.0, 0.0)",
+   "esperado": 9.252999513671227,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "hbn: banda de conducción en M (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('hbn', 1.4484060182525555, 0.0)",
+   "esperado": 4.172145730915926,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "hbn: banda de conducción en a medio camino Γ–K (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('hbn', 0.7242030091262778, 0.4181188022669935)",
+   "esperado": 6.556370947406804,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "hbn: gap en K (diagonalización 2×2)",
+   "js": "(K => 2 * L.phys.tb2d.Ek('hbn', K[0], K[1]))(L.phys.tb2d.Kpt('hbn'))",
+   "esperado": 5.96,
+   "tol": 1e-06
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "mos2: banda de conducción en Γ (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('mos2', 0.0, 0.0)",
+   "esperado": 3.8974208943376496,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "mos2: banda de conducción en M (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('mos2', 1.1361098429277905, 0.0)",
+   "esperado": 1.516615003794806,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "mos2: banda de conducción en a medio camino Γ–K (diagonalización 2×2)",
+   "js": "L.phys.tb2d.Ek('mos2', 0.5680549214638952, 0.32796666182167167)",
+   "esperado": 2.670914502364702,
+   "tol": 1e-09
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "mos2: gap en K (diagonalización 2×2)",
+   "js": "(K => 2 * L.phys.tb2d.Ek('mos2', K[0], K[1]))(L.phys.tb2d.Kpt('mos2'))",
+   "esperado": 1.66,
+   "tol": 1e-06
+  },
+  {
+   "grupo": "Materiales 2D",
+   "nombre": "Grafeno: velocidad de Fermi (pendiente de los valores propios en K)",
+   "js": "L.phys.tb2d.vF('grafeno')",
+   "esperado": 906091.1058747476,
+   "tol": 0.002
   }
  ]
 };

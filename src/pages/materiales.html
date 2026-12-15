@@ -31,17 +31,8 @@
 <div class="limits"><h3>Modelo y límites</h3><p>\(n_i(T) = \sqrt{N_C N_V}\,(T/300)^{3/2}e^{-E_g(T)/2kT}\) con \(E_g(T)\) de Varshni para Si, Ge y GaAs (normalizado al valor de tabla a 300 K) y gap constante para SiC y GaN. En la práctica otros límites llegan antes: el encapsulado, los contactos y las fugas por defectos.</p><p class="refs">M. Riordan y L. Hoddeson, <i>Crystal Fire: The Birth of the Information Age</i> (Norton, 1997); S. M. Sze y K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 1; base de datos NSM del Instituto Ioffe para SiC y GaN.</p></div>
 </div></div>
 <div class="pane" data-p="fut" hidden>
-<div class="lab"><figure><canvas id="m2dc" aria-label="Longitud de compuerta mínima para un canal de silicio y uno de MoS2, y movilidad contra grosor"></canvas><figcaption>Entre más delgado el canal, mejor lo controla la compuerta; pero el silicio muy delgado pierde movilidad. Un material 2D es delgado por naturaleza.</figcaption></figure>
-<div class="side"><div class="ctl"><label for="m2dt"><span>Grosor del canal de silicio</span> <output id="m2dto"></output></label><input type="range" id="m2dt" min="1.5" max="10" step="0.1" value="6"></div>
-<div class="ctl"><label for="m2dox"><span>Grosor equivalente del óxido</span> <output id="m2doxo"></output></label><input type="range" id="m2dox" min="0.5" max="2" step="0.1" value="0.9"></div>
-<div class="read" id="m2dr"></div>
-<p class="hint">Adelgaza el silicio para acercarte al MoS₂: la compuerta mínima baja, pero mira qué le pasa a la movilidad abajo de unos 4 nm. Ese es el dilema que los materiales 2D prometen resolver.</p></div></div>
-<div class="theory" style="margin-top:24px">
-<h3>Materiales 2D: semiconductores de un átomo de grueso</h3>
-<p>En 2004 se aisló el grafeno, una sola capa de carbono. Sus electrones son rapidísimos, pero no tiene gap: un transistor de grafeno no se puede apagar. La búsqueda siguió con otros cristales en capas: los dicalcogenuros de metales de transición (MoS₂, WS₂, WSe₂) son semiconductores, y en una sola capa de 0.65 nm el MoS₂ tiene un gap directo de unos 1.8 eV. El nitruro de boro hexagonal (hBN) es su aislante natural.</p>
-<p>¿Por qué interesan? Un canal de silicio más delgado que unos 4 nm pierde movilidad porque los electrones chocan con las superficies. Una capa 2D no tiene superficies rugosas: su grosor es el de una molécula. Con un canal tan delgado, la compuerta lo controla aunque sea muy corto (ver la gráfica).</p>
-<h3>Lo que falta</h3>
-<p>Crecer capas perfectas en obleas de 300 mm, hacer contactos metálicos de baja resistencia (hoy el principal obstáculo, porque el canal es tan delgado que transporta poca corriente) y lograr transistores tipo p tan buenos como los tipo n. Los centros de investigación ya fabrican transistores complementarios 2D en obleas de 300 mm, y las hojas de ruta de la industria los contemplan para después de mediados de la década de 2030.</p>
+<div class="theory">
+<div class="callout"><b>Materiales 2D tiene su propio apartado.</b> Grafeno, nitruro de boro y MoS₂ en 3D, sus bandas de energía con los conos de Dirac y el transistor de un átomo de grueso: <a href="#mat2d">ir a Materiales 2D</a>.</div>
 <h3>Otros caminos que ya están aquí o vienen</h3>
 <div class="cgrid" style="margin-top:8px">
 <div class="fcard"><b>GaN y SiC</b><span>Ya en producción: cargadores rápidos, inversores de autos eléctricos, estaciones base 5G.</span><p><a href="#coahuila">El auto eléctrico</a></p></div>
@@ -51,6 +42,6 @@
 <div class="fcard"><b>Fotónica de silicio</b><span>Luz en lugar de corriente para mover datos entre chips, con detectores de germanio.</span></div>
 <div class="fcard"><b>Qubits de espín en silicio</b><span>Computación cuántica con electrones atrapados en transistores casi convencionales.</span><p><a href="#cuantica">Fundamentos cuánticos</a></p></div>
 </div>
-<div class="limits"><h3>Modelo y límites</h3><p>La longitud natural \(\lambda = \sqrt{(\varepsilon_{canal}/\varepsilon_{ox})\,t_{canal}\,t_{ox}}\) viene de resolver Poisson en un canal delgado; se acepta que la compuerta controla bien el canal si su longitud es mayor que unas \(5\lambda\). Para el MoS₂ se usa \(\varepsilon \approx 7\) y \(t = 0.65\) nm. La curva de movilidad del silicio es un modelo ilustrativo con la caída \(\propto t^6\) observada en capas ultradelgadas; la movilidad del MoS₂ monocapa a temperatura ambiente depende mucho de la calidad del material.</p><p class="refs">C.-K. Yan, A. Ourmazd y K. F. Lee, IEEE Trans. Electron Devices 39, 1704 (1992); K. Uchida et al., IEDM Tech. Dig. (2002); K. S. Novoselov et al., Science 306, 666 (2004); B. Radisavljevic et al., Nature Nanotechnology 6, 147 (2011); imec, «Introducing 2D-material based devices in the logic scaling roadmap».</p></div>
+
 </div></div>
 </section>

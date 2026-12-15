@@ -46,6 +46,18 @@ python3 tools/validate_models.py     # compara mediciones reales con los modelos
 
 El menú, las tarjetas de inicio, la ruta, el conteo de avance y los números de la portada se generan solos.
 
+## Vistas en 3D
+
+`src/js/g3d.js` es un motor 3D mínimo sobre Canvas 2D (sin bibliotecas). Se arma una lista de primitivas y se dibuja:
+
+```js
+const V = L.g3.view(canvas, { yaw: -0.5, pitch: 0.5, dist: 70, scale: 1.5 });   // cámara orbital: arrastrar gira
+const P = [...L.g3.box(0, 1, 0, 1, 0, 1, '#86b6e6'), L.g3.sph([0, 0, 2], 0.3, '#f2c81d'), L.g3.lab([0, 0, 3], 'texto')];
+// en frame(dt): si L.g3.tick(V, dt) devuelve true, redibujar con L.g3.draw(c, w, h, V, P)
+```
+
+Hay cajas, prismas, cilindros, esferas, segmentos, hilos curvos, etiquetas y `section()`, que extruye un corte transversal hecho de rectángulos. Las caras de sólidos cerrados se descartan si miran hacia atrás y todo se ordena por profundidad. Ejemplos: `m-2d.js` (redes y bandas) y `m-hojas3d.js` (encapsulados y chips).
+
 ## Reglas
 
 - **Ningún número físico fuera de `constants.js`.** Si un texto cita una constante, la construcción revisa que coincida.

@@ -13,7 +13,7 @@ El laboratorio se revisa en tres niveles que responden preguntas distintas:
 `npm test` construye el sitio y corre `tests/run_tests.py`, que:
 
 - abre las 20 vistas y falla si hay un error de JavaScript;
-- corre las pruebas de la página «Pruebas de verificación»: casos analíticos (n_i, V_bi, ocupaciones de Fermi-Dirac y Bose-Einstein exactas, línea H-alfa, etc.) y **55 casos calculados en Python por otro método** (`tools/make_reference.py`): neutralidad de carga por bisección, Poisson integrado numéricamente, diagonalización de la cadena de amarre fuerte, túnel por matriz de transferencia con constantes SI, punto de máxima potencia por Newton, punto Q por bisección y túnel con masa efectiva para el límite de la miniaturización;
+- corre las pruebas de la página «Pruebas de verificación»: casos analíticos (n_i, V_bi, ocupaciones de Fermi-Dirac y Bose-Einstein exactas, línea H-alfa, etc.) y **67 casos calculados en Python por otro método** (`tools/make_reference.py`): neutralidad de carga por bisección, Poisson integrado numéricamente, diagonalización de la cadena de amarre fuerte, túnel por matriz de transferencia con constantes SI, punto de máxima potencia por Newton, punto Q por bisección, túnel con masa efectiva para el límite de la miniaturización y diagonalización del hamiltoniano 2×2 de los materiales 2D;
 - revisa que ninguna vista se desborde en un celular de 390 px;
 - corre el trazador de curvas en modo simulado y pasa sus datos por `tools/validate_models.py`, de modo que la cadena completa medición → CSV → validación queda probada;
 - con `--notebooks`, ejecuta los cinco cuadernos de Python.

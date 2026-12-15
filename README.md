@@ -1,8 +1,21 @@
 # Laboratorio de Semiconductores
 
-Laboratorio virtual de física de semiconductores: trece estaciones interactivas del átomo al transistor y a la línea de prueba, cinco experimentos guiados, preguntas, problemas, cuadernos de Python, explorador de materiales y una sección sobre cómo se fabrica un chip.
+Laboratorio virtual de física de semiconductores, del átomo al transistor y a la línea de prueba. Funciona en cualquier navegador, sin instalar nada y sin conexión a internet.
 
-Autor: Luis Eduardo Sánchez González.
+**Autor:** Luis Eduardo Sánchez González · Instituto Tecnológico de Saltillo, TecNM
+
+## Qué contiene
+
+| | |
+|---|---|
+| **13 estaciones** | Fundamentos cuánticos, cristal, bandas, red y dopado, estadísticas, nivel de Fermi, transporte, unión PN, diodos, luz, BJT, JFET y MOSFET, y prueba de producción. Cada una con simulación, preguntas, problemas con datos aleatorios y teoría con sus límites. |
+| **5 experimentos guiados** | Diodo, LED (constante de Planck), celda solar, BJT y MOSFET: predicción, medición, ajuste con incertidumbres e intervalos de confianza, comparación de modelos y reporte para imprimir. |
+| **Materiales** | Tabla periódica de los semiconductores, comparador con fuentes, ¿por qué silicio y no germanio? y qué viene después. |
+| **Materiales 2D en 3D** | Grafeno, hBN, MoS₂ y una heteroestructura de van der Waals, átomo por átomo; bandas en 3D con los conos de Dirac. |
+| **Hojas de datos** | 1N4148, 2N2222A y 2N7000 con valores reales del fabricante, área de operación segura, y el dispositivo en 3D: encapsulado, corte y chip por dentro. |
+| **Industria y región** | Cómo se fabrica un chip (transistores en 3D, del wafer al átomo, el límite cuántico) y semiconductores en Coahuila. |
+| **Verificación** | Página de pruebas que corre en el navegador: 136 revisiones, 67 de ellas contra cálculos independientes en Python. |
+| **Cuadernos de Python** | Un cuaderno por experimento para repetir el análisis en Colab o Jupyter. |
 
 ## Usarlo
 
@@ -27,8 +40,8 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 ## Verificación y validación
 
-- **Verificación:** 115 pruebas automáticas, incluidas 55 comparaciones con implementaciones independientes en Python.
-- **Validación física:** protocolo de medición, trazador de curvas con Arduino (`hardware/trazador/`), plantillas y script de comparación listos; faltan las mediciones.
+- **Verificación:** 136 pruebas automáticas, incluidas 67 comparaciones con implementaciones independientes en Python (bisección, Poisson integrado, matriz de transferencia, diagonalización).
+- **Validación física (en construcción):** protocolo de medición, trazador de curvas con Arduino (`hardware/trazador/`), plantillas y script de comparación listos. Las prácticas con mediciones reales se están desarrollando en el laboratorio antes de llevarlas al aula.
 - **Validación didáctica:** propuesta de estudio pre/post.
 
 Detalles en [docs/VALIDACION.md](docs/VALIDACION.md).
@@ -40,6 +53,20 @@ Todas viven en `src/js/constants.js`. Los materiales de las estaciones usan la t
 ## Licencia
 
 Por definir.
+
+## Créditos de terceros
+
+- [KaTeX](https://katex.org) (MIT) para las ecuaciones, prerenderizadas al construir.
+- Tipografías con licencia SIL Open Font License 1.1, incluidas en `src/vendor/fonts/`: STIX Two Text (títulos), Source Sans 3 (texto) e IBM Plex Mono (números).
+
+## Novedades de la versión 2.7
+
+- **Materiales 2D** como apartado propio: estructura atómica en 3D (grafeno, hBN, MoS₂, heteroestructura con separación ajustable), bandas en 3D sobre la zona de Brillouin con los conos de Dirac y el transistor 2D.
+- **Hojas de datos en 3D:** encapsulados DO-35 y TO-92 con sus dimensiones y terminales reales, corte con el chip, el marco y los hilos, y el chip por dentro (diodo planar, BJT planar y MOSFET vertical DMOS).
+- **Motor 3D propio** (`src/js/g3d.js`) en Canvas 2D: sin bibliotecas externas, con giro, acercamiento y pruebas automáticas.
+- **Tipografía científica** autoalojada (funciona sin internet) y **pie de página** nuevo.
+- **En construcción:** sección de prácticas con mediciones reales en el inicio y en la página de pruebas.
+- **Verificación:** 21 pruebas nuevas; las bandas del amarre fuerte se comparan con la diagonalización numérica en Python y sus parámetros viven en `constants.js`.
 
 ## Novedades de la versión 2.6
 

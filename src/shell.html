@@ -6,8 +6,9 @@
 <title>{{TITLE}}</title>
 <link rel="stylesheet" href="css/lab.css">
 <meta name="claude:search" content="Laboratorio virtual de física de semiconductores con trece estaciones animadas: fundamentos cuánticos, cristal de silicio en 3D, bandas, red con dopado, estadísticas cuánticas, nivel de Fermi, transporte, unión PN, diodos, luz, transistor BJT y JFET y MOSFET. Cada estación tiene simulación, preguntas de opción múltiple, problemas numéricos con datos aleatorios y teoría. Similar a simulaciones PhET, con menú lateral y avance del estudiante.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,600;7..72,700&display=swap">
+<link rel="preload" href="vendor/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/fonts.css">
 <link rel="stylesheet" href="vendor/katex/katex.min.css">
 </head>
 <body>
@@ -24,7 +25,13 @@
 
 {{PAGES}}
 
-<footer><span>Laboratorio virtual de Física de Semiconductores · Instituto Tecnológico de Saltillo, TecNM · <a href="#materiales">Materiales</a> · <a href="#pruebas">Pruebas de verificación</a> · <a href="#formulario">Formulario</a> · <a href="#industria">Industria</a> · <a href="#coahuila">Coahuila</a> · <a href="#acerca">Acerca de</a></span><span>Modelos simplificados con fines didácticos: en las animaciones de partículas las tasas están aceleradas; los paneles numéricos usan valores reales cuando así se indica.</span></footer>
+<footer class="foot">
+<div class="fbrand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M20 4 35 31H5Z"/><path d="M20 4v18M5 31l15-9 15 9" opacity=".7"/></g></svg><div><b>Laboratorio de Semiconductores</b><p>Laboratorio virtual de física de semiconductores: simulaciones, experimentos guiados y verificación numérica, del átomo al transistor.</p><p class="fver">Versión {{VERSION}} · código abierto</p></div></div>
+<nav class="fcol" aria-label="Explorar"><b>Explorar</b><a href="#cuantica">Estaciones</a><a href="#union">Experimentos guiados</a><a href="#produccion">Prueba de producción</a><a href="#industria">Cómo se fabrica un chip</a><a href="#coahuila">Semiconductores en Coahuila</a></nav>
+<nav class="fcol" aria-label="Recursos"><b>Recursos</b><a href="#materiales">Materiales</a><a href="#mat2d">Materiales 2D</a><a href="#hojas">Hojas de datos</a><a href="#formulario">Formulario y glosario</a><a href="#pruebas">Pruebas de verificación</a></nav>
+<nav class="fcol" aria-label="Proyecto"><b>Proyecto</b><a href="#acerca">Acerca de y cómo citar</a><a href="#acerca">Autor</a><a href="#pruebas">Validación (en construcción)</a></nav>
+<div class="fbase"><span>© 2026 Luis Eduardo Sánchez González · Instituto Tecnológico de Saltillo, TecNM</span><span>Modelos simplificados con fines didácticos; cada estación declara qué aproxima y cuándo deja de valer.</span></div>
+</footer>
 </main>
 </div>
 <div id="scrim"></div>

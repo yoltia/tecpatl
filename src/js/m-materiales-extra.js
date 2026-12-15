@@ -178,9 +178,10 @@
       L.$('#ptab').addEventListener('click', e => { const b = e.target.closest('.pte[data-s]'); if (!b) return; const s = b.dataset.s; T.sel = T.sel.includes(s) ? T.sel.filter(x => x !== s) : T.sel.length >= 2 ? [s] : T.sel.concat(s); renderPT(); renderCard(); });
       renderPT(); renderCard();
       L.range('#mnin', v => '10' + L.supn(v) + ' cm⁻³', v => W.N = 10 ** v);
-      L.range('#m2dt', v => v.toFixed(1) + ' nm', v => F.tsi = v);
-      L.range('#m2dox', v => v.toFixed(1) + ' nm', v => F.tox = v);
     },
-    frame() { drawNi(); draw2d(); }
+    // el transistor 2D vive en la página de Materiales 2D
+    init2d() { if (!L.$('#m2dt')) return; L.range('#m2dt', v => v.toFixed(1) + ' nm', v => F.tsi = v); L.range('#m2dox', v => v.toFixed(1) + ' nm', v => F.tox = v); },
+    draw2d,
+    frame() { drawNi(); }
   };
 })();

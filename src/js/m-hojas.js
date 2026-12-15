@@ -163,7 +163,8 @@
       cv = L.$('#dsc');
       const defaults = { '1N4148': [0.5, 0.3], '2N2222A': [0.12, 0.15], '2N7000': [0.15, 0.25] };
       const setDef = () => { const [x, y] = defaults[S.dev]; [['#dsx', x], ['#dsy', y]].forEach(([id, v]) => { const r = L.$(id); r.value = v; r.dispatchEvent(new Event('input')); }); };
-      L.chips('#dsdev', Object.keys(DEV).map(k => [k, k]), S.dev, v => { S.dev = v; S.row = null; tables(); labels(); setDef(); });
+      L.chips('#dsdev', Object.keys(DEV).map(k => [k, k]), S.dev, v => { S.dev = v; S.row = null; tables(); labels(); setDef(); if (L.ds3d) L.ds3d.set(v); });
+      if (L.ds3d) { L.ds3d.init(); L.ds3d.set(S.dev); }
       L.range('#dsT', v => v + ' °C', v => S.T = v);
       L.range('#dsx', v => Math.round(v * 100) + ' %', v => S.x = v);
       L.range('#dsy', v => Math.round(v * 100) + ' %', v => S.y = v);
@@ -171,6 +172,6 @@
       L.$('#dsmax').addEventListener('click', click); L.$('#dsel').addEventListener('click', click);
       tables(); labels();
     },
-    frame() { draw(); }
+    frame(dt) { draw(); if (L.ds3d) L.ds3d.frame(dt); }
   });
 })();

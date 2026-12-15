@@ -131,6 +131,29 @@ for k, VB in [('Si', 600), ('Si', 1200), ('SiC', 1200), ('GaN', 650)]:
     x = np.linspace(0, W, 2001); Ron = float(np.trapezoid(np.full_like(x, 1 / (q * d['mun'] * ND)), x))
     add('Coahuila', f'Resistencia ideal de deriva, {k} a {VB} V', f"L.phys.drift('{k}', {VB}).Ron", Ron, 1e-6)
 
+# 9. Materiales 2D (el gap nulo del grafeno, una comparación relativa con cero, se prueba aparte en tests.js): se DIAGONALIZA numéricamente el hamiltoniano 2×2 de amarre fuerte (numpy.linalg.eigvalsh),
+#    en lugar de usar la fórmula cerrada E = ±√(Δ² + t²|f|²) del laboratorio.
+tb = re.search(r"TB2D: \{(.*?)\n    \}", src, re.S).group(1)
+def tbp(k, keys): blk = re.search(k + r": \{[^}]*\}", tb).group(0); return {x: num(x, blk) for x in keys}
+TB = {'grafeno': tbp('grafeno', ['t', 'D', 'acc']), 'hbn': tbp('hbn', ['t', 'D', 'acc'])}
+m2 = tbp('mos2', ['hv', 'gap', 'a']); acc = m2['a'] / math.sqrt(3); TB['mos2'] = {'t': m2['hv'] / (1.5 * acc), 'D': m2['gap'] / 2, 'acc': acc}
+def bands(k, kx, ky):
+    p = TB[k]; a = p['acc']
+    # vecinos de A: tres vectores δ en el espacio real (otra forma de escribir f, equivalente salvo una fase global)
+    d = np.array([[a, 0], [-a / 2, a * math.sqrt(3) / 2], [-a / 2, -a * math.sqrt(3) / 2]])
+    f = np.sum(np.exp(1j * (d @ np.array([kx, ky]))))
+    H = np.array([[p['D'], -p['t'] * f], [-p['t'] * np.conj(f), -p['D']]])
+    return np.linalg.eigvalsh(H)
+for k in ['grafeno', 'hbn', 'mos2']:
+    a = TB[k]['acc']; K = (2 * math.pi / (3 * a), 2 * math.pi / (3 * math.sqrt(3) * a)); M = (2 * math.pi / (3 * a), 0.0)
+    for nom, (kx, ky) in [('Γ', (0.0, 0.0)), ('M', M), ('a medio camino Γ–K', (K[0] / 2, K[1] / 2))]:
+        add('Materiales 2D', f'{k}: banda de conducción en {nom} (diagonalización 2×2)', f"L.phys.tb2d.Ek('{k}', {kx!r}, {ky!r})", float(bands(k, kx, ky)[1]), 1e-9)
+    if TB[k]['D'] > 0: add('Materiales 2D', f'{k}: gap en K (diagonalización 2×2)', f"(K => 2 * L.phys.tb2d.Ek('{k}', K[0], K[1]))(L.phys.tb2d.Kpt('{k}'))", float(np.diff(bands(k, *K))[0]), 1e-6)
+# velocidad de Fermi del grafeno: pendiente del valor propio de conducción al alejarse de K (el cono es |k|, así que la diferencia es hacia un lado), en m/s
+a = TB['grafeno']['acc']; K = (2 * math.pi / (3 * a), 2 * math.pi / (3 * math.sqrt(3) * a)); dk = 1e-5
+slope = (bands('grafeno', K[0] + dk, K[1])[1] - bands('grafeno', K[0], K[1])[1]) / dk
+add('Materiales 2D', 'Grafeno: velocidad de Fermi (pendiente de los valores propios en K)', "L.phys.tb2d.vF('grafeno')", float(slope) * 1e-10 * q / hbar, 2e-3)
+
 out = {'generado': datetime.date.today().isoformat(), 'por': 'tools/make_reference.py', 'casos': cases}
 (ROOT / 'src/js/reference.js').write_text(
     '/* ARCHIVO GENERADO por tools/make_reference.py: no lo edites a mano.\n'

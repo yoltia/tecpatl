@@ -31,7 +31,7 @@ window.LAB = (() => {
     c.setTransform(r, 0, 0, r, 0, 0);
     return { c, w, h };
   }
-  const font = (px, wt = 400) => `${wt} ${px}px 'IBM Plex Sans', system-ui, sans-serif`;
+  const font = (px, wt = 400) => `${wt} ${px}px 'Source Sans 3', system-ui, sans-serif`;
   function text(c, s, x, y, col, px = 13, align = 'left', wt = 400, halo = true) {
     s = String(s);
     if (s.includes('_')) {

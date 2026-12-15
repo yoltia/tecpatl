@@ -71,7 +71,7 @@ const inicio = fill(read('src/pages/inicio.html'), { ...N, ROUTE, CARDS });
 const PAGES = [...stationIds, ...pageIds].map(id => read(`src/pages/${id}.html`)).join('\n');
 const MANIFEST = { version: M.version, stations: M.stations.map(({ id, name, experiments }) => ({ id, name, experiments })), pages: M.pages.map(g => ({ group: g.group, items: g.items.map(({ id, name }) => ({ id, name })) })) };
 const SCRIPTS = `<script>window.MANIFEST = ${JSON.stringify(MANIFEST)};</script>\n` + M.scripts.map(f => `<script src="js/${f}"></script>`).join('\n');
-let html = fill(read('src/shell.html'), { TITLE: M.title, SIDEBAR, INICIO: inicio, PAGES, SCRIPTS });
+let html = fill(read('src/shell.html'), { TITLE: M.title, SIDEBAR, INICIO: inicio, PAGES, SCRIPTS, VERSION: M.version.replace(/\.0$/, '') });
 
 // --- ecuaciones: se renderizan aquí para que el sitio no dependa de un CDN ---
 let nTex = 0;
