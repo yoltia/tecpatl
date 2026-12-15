@@ -97,7 +97,8 @@
     const done = W.dies.filter(d => d.bin !== undefined), n = done.length, pass = done.filter(d => d.bin === 0).length;
     const esc = done.filter(d => d.bin === 0 && d.trueBin !== 0).length, over = done.filter(d => d.bin !== 0 && d.trueBin === 0).length;
     const bins = PRODUCTS[W.prod].bins.map((_, b) => done.filter(d => d.bin === b).length);
-    return { n, pass, yield: n ? pass / n : 0, esc, over, bins };
+    const truePass = done.filter(d => d.trueBin === 0).length;
+    return { n, pass, yield: n ? pass / n : 0, trueYield: n ? truePass / n : 0, esc, over, bins };
   }
   // índice de capacidad del proceso: qué tan lejos están los límites, en unidades de 3σ
   function cpk(xs, lsl, usl) {
@@ -145,9 +146,9 @@
     const S2 = lastSum, pr = PRODUCTS[S.prod];
     const good = W.dies.filter(d => d.bin !== undefined && !d.m.short && !d.m.open);
     const cps = pr.params.map((p, q) => { const xs = good.map(d => p.log ? Math.log10(d.m[p.k]) : d.m[p.k]), sp = { lsl: p.lsl, usl: p.usl }; return cpk(xs, p.log && sp.lsl ? Math.log10(sp.lsl) : sp.lsl, p.log && sp.usl ? Math.log10(sp.usl) : sp.usl); });
-    box.innerHTML = `<div><span>Rendimiento (yield)</span><b>${(S2.yield * 100).toFixed(1)} %</b></div><div><span>Dados probados</span><b>${S2.n} de ${W.dies.length}</b></div>` +
+    box.innerHTML = `<div><span>Rendimiento observado (pasan la prueba)</span><b>${(S2.yield * 100).toFixed(1)} %</b></div><div><span>Rendimiento verdadero (solo lo sabe el simulador)</span><b>${(S2.trueYield * 100).toFixed(1)} %</b></div><div><span>Dados probados</span><b>${S2.n} de ${W.dies.length}</b></div>` +
       `<div><span>Escapes (malos que pasaron)</span><b class="${S2.esc ? 'bad' : ''}">${S2.esc}</b></div><div><span>Sobre-rechazo (buenos tirados)</span><b>${S2.over}</b></div>` +
-      pr.params.map((p, q) => `<div><span>C<sub>pk</sub> de ${sub(p.l)}${p.log ? ' (log)' : ''}</span><b>${fmt(cps[q].cpk, 2)}</b></div>`).join('');
+      pr.params.map((p, q) => `<div><span>C<sub>pk</sub> observado de ${sub(p.l)}${p.log ? ' (log)' : ''}${p.lsl !== undefined && p.usl !== undefined ? ` · C<sub>p</sub> = ${fmt(((p.log ? Math.log10(p.usl) - Math.log10(p.lsl) : p.usl - p.lsl)) / (6 * cps[q].sd), 2)}` : ''}</span><b>${fmt(cps[q].cpk, 2)}</b></div>`).join('');
   }
   const sub = s => s.replace(/_([A-Za-z0-9()]+)/g, '<sub>$1</sub>');
   function drawHist() {
@@ -179,12 +180,24 @@
     const names = PRODUCTS[S.prod].bins, b = lastSum.bins, mx = Math.max(...b, 1), bh = (h - 30) / names.length;
     names.forEach((nm, k) => { const y = 14 + k * bh, wb = b[k] / mx * (w - 200); c.fillStyle = BINCOL[k]; c.fillRect(150, y, Math.max(2, wb), bh - 10); L.text(c, `Bin ${k + 1}: ${nm}`, 142, y + (bh - 10) / 2, pal.ink, 12, 'right', 600); L.text(c, String(b[k]), 156 + wb, y + (bh - 10) / 2, pal.ink, 12, 'left', 700); });
   }
+  // lector de mediciones reales: entiende el CSV del trazador (columnas parámetro, valor, unidad) o una lista de números
   function parseReal() {
-    const t = L.$('#prreal').value, nums = [];
-    t.split(/\r?\n/).forEach(line => { const cells = line.split(/[,;\t]/).map(s => parseFloat(s.replace(',', '.'))).filter(isFinite); if (cells.length) nums.push(cells[cells.length === 1 ? 0 : (S.prod === 'diodo' ? cells.length - 1 : cells.length - 1)]); });
+    const lines = L.$('#prreal').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean), want = S.prod === 'diodo' ? /v_?f/i : /v_?gs/i, nums = [];
+    let msg = '';
+    if (lines.length && /[a-zA-Záéíóú]/.test(lines[0]) && /[,;\t]/.test(lines[0])) {
+      const sep = lines[0].includes(';') ? ';' : lines[0].includes('\t') ? '\t' : ',', H = lines[0].split(sep).map(h => h.trim().toLowerCase());
+      let iv = H.findIndex(h => h === 'valor'); const ip = H.findIndex(h => h.startsWith('par')), iu = H.findIndex(h => h.startsWith('unidad'));
+      if (iv < 0) iv = H.findIndex(h => want.test(h));
+      if (iv < 0) msg = 'No encontré una columna «valor» ni una de ' + (S.prod === 'diodo' ? 'V_F' : 'V_GS(th)') + ' en el encabezado.';
+      else lines.slice(1).forEach(l => {
+        const c = l.split(sep); if (ip >= 0 && !want.test(c[ip] || '')) return;
+        let v = parseFloat(String(c[iv]).replace(',', '.')); const u = iu >= 0 ? (c[iu] || '').trim() : (H[iv].match(/\((m?v)\)/i) || [])[1];
+        if (u && /^mv$/i.test(u)) v /= 1000; if (isFinite(v)) nums.push(v);
+      });
+    } else lines.forEach(l => { const v = parseFloat(l.replace(',', '.')); if (isFinite(v)) nums.push(v > 10 ? v / 1000 : v); });   // un número por línea; si es mayor que 10 se toma como mV
     S.real = nums.filter(v => v > 0 && v < 10);
     const p = PRODUCTS[S.prod].params[0], r = cpk(S.real, p.lsl, p.usl);
-    L.$('#prrealout').innerHTML = S.real.length >= 3 ? `${S.real.length} dispositivos: media ${fmt(r.mu, 4)} ${p.u}, desviación estándar ${fmt(r.sd * 1e3, 3)} m${p.u}, C<sub>pk</sub> = ${fmt(r.cpk, 3)} contra la hoja de datos.` : 'Pega al menos tres valores.';
+    L.$('#prrealout').innerHTML = msg || (S.real.length >= 3 ? `${S.real.length} dispositivos: media ${fmt(r.mu, 4)} ${p.u}, desviación estándar ${fmt(r.sd * 1e3, 3)} m${p.u}, C<sub>pk</sub> observado = ${fmt(r.cpk, 3)} contra la hoja de datos. Con tan pocas piezas, C<sub>pk</sub> es solo una estimación: su incertidumbre es grande.` : 'Pega al menos tres valores.');
   }
   L.reg('produccion', {
     init() {

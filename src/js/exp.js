@@ -22,6 +22,17 @@
     if (sc) { const p = Math.floor(Math.log10(Math.abs(x))), f = 10 ** p; const dd = Math.max(0, p - e); return `(${(x / f).toFixed(dd)} ± ${(s / f).toFixed(dd)})×10<sup>${p}</sup>` + (unit ? ' ' + unit : ''); }
     const d = Math.max(0, -e); return `${(Math.round(x / k) * k).toFixed(d)} ± ${(Math.round(s / k) * k).toFixed(d)}` + (unit ? ' ' + unit : '');
   }
+  // t de Student al 97.5 % (intervalo de confianza del 95 %) para ν grados de libertad
+  const T95 = [12.706, 4.303, 3.182, 2.776, 2.571, 2.447, 2.365, 2.306, 2.262, 2.228];
+  const t95 = nu => nu < 1 ? NaN : nu <= 10 ? T95[nu - 1] : 1.96 + 2.4 / nu + 2.9 / (nu * nu);
+  const ci = (x, s, nu, u = '') => isFinite(s) && s > 0 && nu >= 1 ? ` <span class="ci">IC 95 %: ${fmt(x - t95(nu) * s)} a ${fmt(x + t95(nu) * s)}${u ? ' ' + u : ''}</span>` : '';
+  // datos atípicos (se señalan, no se eliminan)
+  // dato atípico si cumple dos criterios: su residuo supera 3.5 veces la desviación robusta (mediana de |residuo|, Iglewicz y Hoaglin)
+  // y, al ajustar sin él, se separa de la recta más de 5 veces la dispersión de los demás
+  const outl = f => { if (!f || f.n < 6) return []; const ab = f.res.map(Math.abs).sort((x, y) => x - y), mad = 1.4826 * ab[ab.length >> 1], ys = f.xs.map((x, i) => f.m * x + f.b + f.res[i]), o = [];
+    for (let i = 0; i < f.n; i++) { const g = linfit(f.xs.filter((_, j) => j !== i), ys.filter((_, j) => j !== i)); if (!g) continue; const s = Math.sqrt(g.res.reduce((a, r) => a + r * r, 0) / (g.n - 2)); if (s > 0 && Math.abs(ys[i] - g.m * f.xs[i] - g.b) > 5 * s && Math.abs(f.res[i]) > 3.5 * mad) o.push(i); }
+    return o; };
+  const outMsg = (f, name, xl) => { const o = outl(f); return o.length ? `<span class="warn">Posible dato atípico en ${esc(name)} (${xl} = ${o.map(i => fmt(f.xs[i])).join(', ')}): su residuo es varias veces mayor que el típico del resto. No se elimina; revisa la medición.</span>` : ''; };
   // incertidumbre de la intersección con el eje x, x0 = −b/m
   // parábola y = ax² + bx + c por mínimos cuadrados
   function quadfit(xs, ys) {
@@ -66,7 +77,16 @@
         if (!f || pts.length < 3) return;
         const T = rr[0].T || 300, Vt = kB * T, n = 1 / (f.m * Vt), Is = Math.exp(f.b), V1 = (Math.log(1e-3) - f.b) / f.m;
         const sV1 = Math.sqrt((f.sb / f.m) ** 2 + ((Math.log(1e-3) - f.b) * f.sm / f.m ** 2) ** 2 + 2 * (Math.log(1e-3) - f.b) / f.m ** 3 * f.cov);
-        out.push(`<b>${esc(s)}</b>: factor de idealidad n = ${pm(n, n * f.sm / f.m)}, I<sub>s</sub> = ${pm(Is, Is * f.sb, 'A')}, voltaje para 1 mA = ${pm(V1, sV1, 'V')} (R² = ${f.r2.toFixed(4)}, ${f.n} puntos)`);
+        out.push(`<b>${esc(s)}</b>: factor de idealidad n = ${pm(n, n * f.sm / f.m)}${ci(n, n * f.sm / f.m, f.n - 2)}, I<sub>s</sub> = ${pm(Is, Is * f.sb, 'A')}, voltaje para 1 mA = ${pm(V1, sV1, 'V')} (R² = ${f.r2.toFixed(4)}, ${f.n} puntos)` + outMsg(f, s, 'V'));
+        // comparación de modelos con todos los puntos: ideal (recta de ln I) contra el que agrega R_s: V = nV_T ln(I/I_s) + R_s·I
+        const all = rr.filter(r => r.I > 1e-4).map(r => [r.V, r.I * 1e-3]);
+        if (all.some(([, I]) => I > 5e-3) && all.length >= 5) {
+          const X = all.map(([, I]) => [Math.log(I), I, 1]), Yv = all.map(([V]) => V), A = [0, 1, 2].map(i => [0, 1, 2].map(j => X.reduce((a, x) => a + x[i] * x[j], 0))), B = [0, 1, 2].map(i => X.reduce((a, x, q) => a + x[i] * Yv[q], 0));
+          const det = M => M[0][0] * (M[1][1] * M[2][2] - M[1][2] * M[2][1]) - M[0][1] * (M[1][0] * M[2][2] - M[1][2] * M[2][0]) + M[0][2] * (M[1][0] * M[2][1] - M[1][1] * M[2][0]), Dt = det(A);
+          if (Dt) { const sol = [0, 1, 2].map(j => det(A.map((r, i) => r.map((v, q) => q === j ? B[i] : v))) / Dt), rms = a => Math.sqrt(a.reduce((x, y) => x + y * y, 0) / a.length) * 1e3;
+            const eA = all.map(([V, I]) => V - (Math.log(I) - f.b) / f.m), eB = all.map(([V, I], q) => V - (sol[0] * X[q][0] + sol[1] * I + sol[2]));
+            out.push(`<b>Comparación de modelos</b> (${esc(s)}, ${all.length} puntos de todo el intervalo): el modelo ideal, ajustado solo en la región exponencial, se desvía ${fmt(rms(eA), 2)} mV en promedio; el que agrega la resistencia en serie, V = nV<sub>T</sub> ln(I/I<sub>s</sub>) + R<sub>s</sub>I, se desvía ${fmt(rms(eB), 2)} mV, con n = ${fmt(sol[0] / Vt)} y R<sub>s</sub> = ${fmt(sol[1])} Ω. A corriente alta la caída en R<sub>s</sub> deja de ser despreciable: por eso el ajuste ideal se hace solo donde la curva es recta en escala logarítmica.`); }
+        }
         curves.push({ s, f: V => Math.exp(f.m * V + f.b) * 1e3 }); resid.push({ s, pts: f.xs.map((x, i) => [x, f.res[i]]), yl: 'residuo de ln I' }); if (rr[0].T) v1.push([T, V1]);
         if (s === 'laboratorio') { const lab = rr.slice().sort((a, b) => a.I - b.I), hi = lab.find(r => r.I >= 10); if (hi) out.push(`<b>Contra la hoja de datos</b>: V<sub>F</sub> a 10 mA ≈ ${fmt(hi.V)} V; el 1N4148 garantiza V<sub>F</sub> ≤ 1 V → ${hi.V <= 1 ? 'cumple' : 'no cumple'}.`); }
       });
@@ -99,7 +119,7 @@
       if (th.length >= 2) {
         const f = linfit(th.map(a => a[0]), th.map(a => a[1])), k = 1e-9 * CONST.q / CONST.c, h = f.m * k, sh = f.sm * k;
         const z = th.length > 2 && sh > 0 ? Math.abs(h - CONST.h) / sh : NaN;
-        out.push(`<b>Constante de Planck</b>: pendiente de V<sub>enc</sub> contra 1/λ = ${pm(f.m * 1e-9, f.sm * 1e-9, 'V·m')}, de donde h = e·pendiente/c = ${pm(h, sh, 'J·s')}. Valor exacto: 6.62607015×10⁻³⁴ J·s; diferencia ${fmt(Math.abs(h - CONST.h) / CONST.h * 100, 2)} %` + (isFinite(z) ? `, es decir, ${fmt(z, 2)} desviaciones estándar: ${z < 2 ? 'compatible con el valor exacto.' : 'la diferencia es mayor que la incertidumbre estadística, así que hay un error sistemático del método (el voltaje de encendido no es exactamente hc/eλ).'}` : '. Con tres o más colores se obtiene también la incertidumbre.'));
+        out.push(`<b>Constante de Planck</b>: pendiente de V<sub>enc</sub> contra 1/λ = ${pm(f.m * 1e-9, f.sm * 1e-9, 'V·m')}, de donde h = e·pendiente/c = ${pm(h, sh, 'J·s')}${ci(h * 1e34, sh * 1e34, th.length - 2, '×10⁻³⁴ J·s')}. Valor exacto: 6.62607015×10⁻³⁴ J·s; diferencia ${fmt(Math.abs(h - CONST.h) / CONST.h * 100, 2)} %` + (isFinite(z) ? `, es decir, ${fmt(z, 2)} desviaciones estándar: ${z < 2 ? 'compatible con el valor exacto.' : 'la diferencia es mayor que la incertidumbre estadística, así que hay un error sistemático del método (el voltaje de encendido no es exactamente hc/eλ).'}` : '. Con tres o más colores se obtiene también la incertidumbre.'));
       } else out.push('Mide al menos dos colores (tres puntos cada uno, arriba de 2 mA) para obtener h.');
       return { html: out, curves, resid };
     },
@@ -151,7 +171,7 @@
       Object.entries(g).forEach(([s, rr]) => {
         const pts = rr.filter(r => r.VCE >= 1); const f = linfit(pts.map(r => r.VCE), pts.map(r => r.IC));
         if (!f || pts.length < 3) return; act.push([rr[0].IB, f.m * 5 + f.b]);
-        out.push(`<b>${esc(s)}</b>: en región activa I<sub>C</sub>(5 V) = ${fmt(f.m * 5 + f.b)} mA; la recta corta el eje en V<sub>CE</sub> = ${fmt(-f.b / f.m)} V, así que V<sub>A</sub> = ${pm(f.b / f.m, sx0(f), 'V')}`);
+        out.push(`<b>${esc(s)}</b>: en región activa I<sub>C</sub>(5 V) = ${fmt(f.m * 5 + f.b)} mA; la recta corta el eje en V<sub>CE</sub> = ${fmt(-f.b / f.m)} V, así que V<sub>A</sub> = ${pm(f.b / f.m, sx0(f), 'V')}${ci(f.b / f.m, sx0(f), f.n - 2, 'V')}` + outMsg(f, s, 'V<sub>CE</sub>'));
         resid.push({ s, pts: f.xs.map((x, i) => [x, f.res[i]]), yl: 'residuo de I_C (mA)' });
         curves.push({ s, f: V => V >= 0.5 ? f.m * V + f.b : NaN });
       });
@@ -177,7 +197,7 @@
       Object.entries(g).forEach(([s, rr]) => {
         const pts = rr.filter(r => r.ID > 0.05 && (r.VDS === undefined || r.VDS >= r.VGS - 1.4)); const f = linfit(pts.map(r => r.VGS), pts.map(r => Math.sqrt(r.ID)));
         if (!f || pts.length < 3) return; const VT = -f.b / f.m, K = f.m * f.m;
-        out.push(`<b>${esc(s)}</b>: √I<sub>D</sub> contra V<sub>GS</sub> es una recta (R² = ${f.r2.toFixed(4)}); V<sub>T</sub> = ${pm(VT, sx0(f), 'V')}, K = ${pm(K, 2 * f.m * f.sm, 'mA/V²')}`);
+        out.push(`<b>${esc(s)}</b>: √I<sub>D</sub> contra V<sub>GS</sub> es una recta (R² = ${f.r2.toFixed(4)}); V<sub>T</sub> = ${pm(VT, sx0(f), 'V')}${ci(VT, sx0(f), f.n - 2, 'V')}, K = ${pm(K, 2 * f.m * f.sm, 'mA/V²')}` + outMsg(f, s, 'V<sub>GS</sub>'));
         // transconductancia: derivada numérica de los datos contra la del modelo, 2K(V_GS − V_T)
         const so = rr.filter(r => r.ID > 0.05).sort((a, b) => a.VGS - b.VGS);
         if (so.length >= 3) { const i = so.length - 2, gm = (so[i + 1].ID - so[i - 1].ID) / (so[i + 1].VGS - so[i - 1].VGS); out.push(`Transconductancia en V<sub>GS</sub> = ${fmt(so[i].VGS)} V: g<sub>m</sub> = ΔI<sub>D</sub>/ΔV<sub>GS</sub> ≈ ${fmt(gm)} mS de los datos; 2K(V<sub>GS</sub> − V<sub>T</sub>) = ${fmt(2 * K * (so[i].VGS - VT))} mS del ajuste.`); }
@@ -254,7 +274,7 @@
 <li><b>Formalización</b><p>${E.formal}</p></li>
 <li><b>Conclusión</b><p>${E.q}</p><textarea id="${id}-concl" rows="4" placeholder="Explica con la física del curso lo que obtuviste"></textarea></li>
 </ol>
-<div class="row xtools"><button type="button" class="btn" data-a="csv">Copiar datos (CSV)</button><button type="button" class="btn" data-a="dcsv">Descargar CSV</button><button type="button" class="btn" data-a="rep">Copiar reporte</button><button type="button" class="btn" data-a="drep">Descargar reporte</button><button type="button" class="btn" data-a="clr">Borrar mediciones</button><span class="note xmsg" aria-live="polite"></span></div>
+<div class="row xtools"><button type="button" class="btn" data-a="csv">Copiar datos (CSV)</button><button type="button" class="btn" data-a="dcsv">Descargar CSV</button><button type="button" class="btn" data-a="rep">Copiar reporte</button><button type="button" class="btn" data-a="drep">Descargar reporte</button><button type="button" class="btn main" data-a="hrep">Reporte para imprimir o PDF</button><button type="button" class="btn" data-a="clr">Borrar mediciones</button><span class="note xmsg" aria-live="polite"></span></div>
 <p class="note xnb">¿Quieres hacer el análisis tú mismo? Descarga el CSV y el cuaderno de Python <a href="notebooks/${E.id}.ipynb" download>${E.id}.ipynb</a>; ábrelo en Google Colab o Jupyter. Hace los mismos ajustes que esta página y te deja modificarlos.</p>
 </div>`;
     const $ = s => host.querySelector(s), ui = { E, st, cv: $('.xplot'), leg: $('.xleg'), fitbox: $('.xfit'), hide: new Set(), logy: !!E.logy, resOn: true };
@@ -271,6 +291,19 @@
       const tmp = document.createElement('div'); tmp.innerHTML = (ui.fitRes?.html || []).join('\n'); const d = new Date();
       return `REPORTE DE PRÁCTICA: ${E.title}\nLaboratorio de Semiconductores · ${d.toLocaleDateString('es-MX')} ${d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit' })}\n\nOBJETIVO\n${E.obj.replace(/<[^>]+>/g, '')}\n\nPREDICCIÓN\n${st.pred || '(sin escribir)'}\n\nMEDICIONES (${st.rows.length}). Origen «simulacion»: datos del modelo con ruido aleatorio agregado; origen «laboratorio»: mediciones reales.\n${csv()}\n\nANÁLISIS\n${tmp.innerText || tmp.textContent}\n\nCONCLUSIÓN\n${st.concl || '(sin escribir)'}\n`;
     };
+    // reporte completo en HTML: se abre en cualquier navegador y se imprime o guarda como PDF
+    const htmlReport = () => {
+      const d = new Date(), e = t => String(t || '').replace(/&/g, '&amp;').replace(/</g, '&lt;'), img = (() => { try { return ui.cv.toDataURL('image/png'); } catch (x) { return ''; } })();
+      const rows = st.rows.map((r, i) => `<tr><td>${i + 1}</td>${E.cols.map(k => `<td>${r[k.k] === undefined ? '' : fmt(r[k.k], 4)}</td>`).join('')}<td>${r.src === 'lab' ? 'laboratorio' : 'simulación'}</td></tr>`).join('');
+      return `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Reporte: ${e(E.title)}</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:32px auto;padding:0 20px;color:#111}h1{font-size:24px;margin:0}h2{font-size:17px;border-bottom:2px solid #0b4f8a;padding-bottom:3px;margin-top:26px;color:#0b4f8a}table{border-collapse:collapse;font-size:13px;width:100%}td,th{border:1px solid #ccc;padding:3px 6px;text-align:right}th{background:#eef2f6}img{max-width:100%;border:1px solid #ddd;border-radius:6px}.meta{color:#555}.box{background:#f4f6f9;border-radius:8px;padding:10px 14px;white-space:pre-wrap}.ci{color:#0b4f8a}.warn{display:block;color:#a8327f}p{margin:6px 0}@media print{body{margin:0}}</style></head><body>
+<h1>${e(E.title)}</h1><p class="meta">Laboratorio de Semiconductores · ${d.toLocaleDateString('es-MX')} · Nombre: ______________________ · Grupo: ______</p>
+<h2>Objetivo</h2><p>${E.obj}</p><h2>Predicción</h2><div class="box">${e(st.pred) || '(sin escribir)'}</div>
+<h2>Procedimiento</h2><p>${E.how}</p><p class="meta">Datos «simulación»: modelo con ruido aleatorio agregado. Datos «laboratorio»: mediciones reales.</p>
+<h2>Datos (${st.rows.length} mediciones)</h2><table><tr><th>#</th>${E.cols.map(k => `<th>${k.l}</th>`).join('')}<th>origen</th></tr>${rows}</table>
+<h2>Gráfica y ajuste</h2>${img ? `<img src="${img}" alt="Gráfica de las mediciones">` : ''}${(ui.fitRes?.html || []).map(h => `<p>${h}</p>`).join('')}
+<h2>Formalización</h2><p>${E.formal}</p><h2>Conclusión</h2><p>${E.q}</p><div class="box">${e(st.concl) || '(sin escribir)'}</div>
+<p class="meta" style="margin-top:30px">Incertidumbres: errores estándar de los ajustes por mínimos cuadrados; intervalos de confianza del 95 % con t de Student. Para guardar en PDF: Archivo → Imprimir → Guardar como PDF.</p></body></html>`;
+    };
     const copy = (t, ok) => { try { navigator.clipboard.writeText(t).then(() => msg(ok), () => msg('No se pudo copiar; usa el botón de descarga.')); } catch (e) { msg('No se pudo copiar.'); } };
     const dl = (t, name, type) => { try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([t], { type })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); msg('Descarga iniciada (si tu navegador la bloquea, usa Copiar).'); } catch (e) { msg('No se pudo descargar; usa Copiar.'); } };
     host.addEventListener('click', ev => {
@@ -284,6 +317,7 @@
       if (a === 'dcsv') dl(csv(), E.id + '.csv', 'text/csv');
       if (a === 'rep') copy(report(), 'Reporte copiado: pégalo en tu documento.');
       if (a === 'drep') dl(report(), 'reporte-' + E.id + '.txt', 'text/plain');
+      if (a === 'hrep') dl(htmlReport(), 'reporte-' + E.id + '.html', 'text/html');
       if (a === 'clr') { if (b.dataset.sure) { st.rows = []; table(); b.textContent = 'Borrar mediciones'; delete b.dataset.sure; } else { b.dataset.sure = 1; b.textContent = '¿Seguro? Toca otra vez'; setTimeout(() => { b.textContent = 'Borrar mediciones'; delete b.dataset.sure; }, 3000); } }
     });
     ['pred', 'concl'].forEach(f => { const t = $('#' + id + '-' + f); t.value = st[f] || ''; t.addEventListener('input', () => { st[f] = t.value; save(E.id, st); }); });

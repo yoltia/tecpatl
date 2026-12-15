@@ -43,7 +43,9 @@
       L.$('#mcards').addEventListener('click', e => { const b = e.target.closest('.mcard'); if (b) pick(b.dataset.k); });
       L.$('#mbars').addEventListener('click', e => { const b = e.target.closest('.mbar'); if (b) pick(b.dataset.k); });
       detail(); bars();
-    }
+      if (L.matExtra) L.matExtra.init();
+    },
+    frame(dt) { if (L.matExtra) L.matExtra.frame(dt); }
   });
   L.MATS = MATS;
 })();

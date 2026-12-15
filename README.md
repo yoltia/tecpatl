@@ -27,7 +27,7 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 ## Verificación y validación
 
-- **Verificación:** 107 pruebas automáticas, incluidas 55 comparaciones con implementaciones independientes en Python.
+- **Verificación:** 115 pruebas automáticas, incluidas 55 comparaciones con implementaciones independientes en Python.
 - **Validación física:** protocolo de medición, trazador de curvas con Arduino (`hardware/trazador/`), plantillas y script de comparación listos; faltan las mediciones.
 - **Validación didáctica:** propuesta de estudio pre/post.
 
@@ -40,6 +40,15 @@ Todas viven en `src/js/constants.js`. Los materiales de las estaciones usan la t
 ## Licencia
 
 Por definir.
+
+## Novedades de la versión 2.6
+
+- **Hojas de datos interactivas** (1N4148, 2N2222A, 2N7000): límites máximos y características eléctricas tomados de las hojas de Vishay y onsemi, cada renglón explicado y ligado a su estación; curvas con el área de operación segura, potencia máxima reducida con la temperatura y punto de operación movible.
+- **Materiales como tabla periódica**: semiconductores, dopantes, compuestos III-V y II-VI, elementos del chip y de los materiales 2D; al elegir dos elementos aparece el compuesto que forman.
+- **¿Por qué silicio y no germanio?**: n<sub>i</sub> contra temperatura (Ge, Si, GaAs, SiC, GaN), óxido nativo, proceso planar y abundancia.
+- **Más allá del silicio**: materiales 2D (grafeno, MoS₂, hBN) con la longitud natural de escalamiento, GaN/SiC, Ga₂O₃, CFET, chiplets, fotónica y qubits de espín.
+- **Experimentos**: intervalos de confianza del 95 % (t de Student), comparación de modelos del diodo (ideal contra resistencia en serie), señalamiento de datos atípicos sin eliminarlos y reporte completo en HTML para imprimir o guardar como PDF.
+- **Producción**: rendimiento observado contra verdadero, C<sub>pk</sub> observado, aviso del modelo simplificado y lectura de CSV con encabezados.
 
 ## Novedades de la versión 2.5
 
