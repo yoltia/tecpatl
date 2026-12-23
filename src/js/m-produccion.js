@@ -169,8 +169,9 @@
     L.line(c, x0, y0, x1, y0, pal.mut, 1);
     for (let k = 0; k <= 5; k++) { const v = lo + (hi - lo) * k / 5; L.text(c, p.log ? fmt(10 ** v, 2) : fmt(v, 3), X(v), y0 + 14, pal.mut, 11, 'center'); }
     L.text(c, `${p.l} (${p.u})${p.log ? ', escala logarítmica' : ''} · ${p.note}`, (x0 + x1) / 2, y0 + 32, pal.ink, 12, 'center', 600);
-    lim.forEach(v => { L.line(c, X(v), y1, X(v), y0, pal.vb, 2.5); L.text(c, 'hoja de datos', X(v) + 4, y1 + 8, pal.vb, 11, 'left', 700); });
-    if (S.gb > 0) tlim.forEach(v => { L.line(c, X(v), y1 + 14, X(v), y0, pal.ink, 1.5, [5, 4]); L.text(c, 'límite de prueba', X(v) + 4, y1 + 24, pal.ink, 11, 'left', 600); });
+    const side = v => X(v) > (x0 + x1) / 2 ? [-4, 'right'] : [4, 'left'];   // las etiquetas del límite derecho van a su izquierda
+    lim.forEach(v => { const [dx, al] = side(v); L.line(c, X(v), y1, X(v), y0, pal.vb, 2.5); L.text(c, 'hoja de datos', X(v) + dx, y1 + 8, pal.vb, 11, al, 700); });
+    if (S.gb > 0) tlim.forEach(v => { const [dx, al] = side(v); L.line(c, X(v), y1 + 14, X(v), y0, pal.ink, 1.5, [5, 4]); L.text(c, 'límite de prueba', X(v) + dx, y1 + 24, pal.ink, 11, al, 600); });
     if (real.length) L.text(c, `□ tus ${real.length} mediciones reales`, x0 + 4, y1 + 8, pal.vb, 11, 'left', 700);
   }
   function drawPareto() {

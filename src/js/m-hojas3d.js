@@ -119,7 +119,7 @@
       if (!G().tick(V, dt) && cv._w === cv.clientWidth) return;
       const w = cv.clientWidth, h = Math.min(440, Math.max(320, w * 0.6)), { c } = L.fit(cv, h); cv._w = w;
       c.fillStyle = pal.panel; c.fillRect(0, 0, w, h); G().draw(c, w, h, V, P, { light: [-0.5, -0.8, 0.6] });
-      L.text(c, 'Arrastra para girar', 12, h - 14, pal.mut, 12, 'left');
+      L.text(c, 'Arrastra para girar', w - 12, 14, pal.mut, 12, 'right');
     }
   };
 })();

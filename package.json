@@ -1,6 +1,6 @@
 {
-  "name": "laboratorio-semiconductores",
-  "version": "2.2.0",
+  "name": "tecpatl",
+  "version": "1.0.0",
   "private": true,
   "description": "Laboratorio virtual de física de semiconductores",
   "type": "module",

@@ -73,14 +73,19 @@
     [0, 0.5, 1].forEach(k => L.text(c, (Im * k).toFixed(1), x0 - 6, Y(Im * k), pal.mut, 12, 'right'));
     L.text(c, 'V_CE (V)', x1, y0 + 30, pal.mut, 12, 'right'); L.text(c, 'I_C (mA)', x0 + 6, y1 + 4, pal.mut, 12);
     c.fillStyle = rgba(pal.vb, 0.08); c.fillRect(x0, y1, X(0.25) - x0, y0 - y1);
+    const labs = [];
     [10, 20, 30, 40, 50, 60].forEach(ib => {
       c.beginPath(); for (let k = 0; k <= 200; k++) { const v = Vm * k / 200, i = Ic(ib * 1e-6, v) * 1e3; k ? c.lineTo(X(v), Y(Math.min(i, Im))) : c.moveTo(X(v), Y(i)); }
       c.strokeStyle = Math.abs(ib - S.IB) < 0.5 ? pal.cb : rgba(pal.mut, 0.75); c.lineWidth = Math.abs(ib - S.IB) < 0.5 ? 3 : 1.5; c.stroke();
-      const ie = Ic(ib * 1e-6, Vm) * 1e3; if (ie < Im) L.text(c, ib + ' µA', x1 + 4, Y(ie), pal.mut, 12, 'left');
+      const ie = Ic(ib * 1e-6, Vm) * 1e3; if (ie < Im) labs.push([ib + ' µA', Y(ie)]);
     });
+    // etiquetas de las curvas: separadas para que no se encimen cuando las curvas quedan juntas
+    L.spread(labs.map(l => l[1]), 13, y1 + 6, y0 - 4).forEach((y, i) => L.text(c, labs[i][0], x1 + 4, y, pal.mut, 12, 'left'));
     if (S.IB % 10) { c.beginPath(); for (let k = 0; k <= 200; k++) { const v = Vm * k / 200; c.lineTo(X(v), Y(Math.min(Ic(S.IB * 1e-6, v) * 1e3, Im))); } c.strokeStyle = pal.cb; c.lineWidth = 3; c.stroke(); }
     L.line(c, X(0), Y(S.VCC / S.RC), X(S.VCC), Y(0), pal.vb, 2, [7, 5]);
-    L.text(c, 'recta de carga', X(S.VCC * 0.55), Y(S.VCC / S.RC * 0.45) - 12, pal.vb, 12, 'left', 600);
+    // etiqueta de la recta: en el tramo lejano al punto Q y dentro de la gráfica
+    { const tq = Q.vce / S.VCC, t = tq > 0.5 ? 0.22 : 0.72, lx = L.clamp(X(S.VCC * t), x0 + 30, x1 - 100), vce = (lx - x0) / (x1 - x0) * Vm, ly = Y(Math.max(0, (S.VCC - vce) / S.RC));
+      L.text(c, 'recta de carga', lx + 6, L.clamp(ly - 14, y1 + 30, y0 - 10), pal.vb, 12, 'left', 600); }
     L.dot(c, X(Q.vce), Y(Q.ic * 1e3), 7, pal.vb, pal.panel, 2.5); L.text(c, 'Q', X(Q.vce) + 10, Y(Q.ic * 1e3) - 10, pal.vb, 14, 'left', 700);
     L.text(c, 'saturación', X(0.12), y1 + 22, pal.vb, 11, 'center');
   }

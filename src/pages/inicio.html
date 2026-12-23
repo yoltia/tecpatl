@@ -1,16 +1,16 @@
 <section class="mod" id="v-inicio">
 <div class="hero">
 <div class="hcopy">
-<small>Laboratorio virtual de física de semiconductores</small>
+<small>Tecpatl · laboratorio virtual de semiconductores</small>
 <h2>Del átomo<br>al transistor</h2>
-<p>{{N_STATIONS}} estaciones para ver lo que las ecuaciones describen: fotones que arrancan electrones, huecos que saltan entre enlaces, una unión PN que se forma frente a ti, el canal de un MOSFET y la línea donde se prueban miles de chips.</p>
+<p>Un laboratorio para entender, y no solo calcular, cómo funciona un semiconductor. Cada estación parte de un fenómeno que puedes mover y medir, y de ahí construye la ecuación, hasta llegar al diodo, al transistor y a la forma en que la industria los fabrica y los prueba.</p>
 <div class="row"><a class="btn main" id="enter" href="#cuantica">Entrar al laboratorio</a><a class="btn" href="#industria">Cómo se fabrica un chip</a></div>
 <div class="stats"><div><b>{{N_STATIONS}}</b><span>estaciones</span></div><div><b>{{N_EXPERIMENTS}}</b><span>experimentos guiados</span></div><div><b>{{N_QUESTIONS}}</b><span>preguntas</span></div><div><b>{{N_PROBLEMS}}</b><span>problemas</span></div></div>
 </div>
 <div class="screen"><div class="tb"><i></i><i></i><i></i><span id="htitle">Cristal de silicio: 2×2×2 celdas</span><div class="hchips chips" id="hmode"></div></div><canvas id="hero" aria-label="Cristal de silicio en tres dimensiones con electrones y huecos en movimiento; arrastra para girarlo"></canvas></div>
 </div>
 <div class="dash"><a class="cont" id="cont" href="#cuantica"><small>Continuar</small><b id="contn">Fundamentos cuánticos</b><span>Retoma donde te quedaste</span></a><div class="avance bita"><div class="bhead"><b>Tu bitácora</b><span>Estaciones completas: <b class="prog-n">0 de {{N_STATIONS}}</b></span></div><div class="prog-bar"><i></i></div><div class="bstats" id="bstats"></div></div></div>
-<div class="grp"><div class="gh"><b>Ruta de aprendizaje: del átomo al transistor</b></div><div class="route">{{ROUTE}}</div></div>
+<div class="grp"><div class="gh"><b>Mapa de la ruta: del átomo al transistor</b></div><p class="rintro">Cinco etapas en orden. Cada una se apoya en la anterior; las estaciones completadas se marcan en verde.</p>{{ROUTE}}</div>
 <div class="grp"><div class="gh"><b>Cómo trabajar cada estación</b></div>
 <div class="how">
 <div><b>Simulación</b><p>Mueve un control a la vez y anota lo que pasa. Antes, predice qué esperas.</p></div>

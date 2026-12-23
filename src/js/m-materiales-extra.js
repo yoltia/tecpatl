@@ -157,7 +157,8 @@
     const x0 = 140, x1 = w - 20, M = Math.max(LSi, L2, 30), X = v => x0 + v / M * (x1 - x0);
     [['Canal de silicio', `${F.tsi.toFixed(1)} nm de grueso`, LSi, '#0b4f8a', 50], ['Canal de MoS₂', 'una capa: 0.65 nm', L2, '#7b4fd1', 130]].forEach(([n, d, v, col, y]) => {
       c.fillStyle = col; c.fillRect(x0, y, X(v) - x0, 34); L.text(c, n, x0 - 10, y + 11, pal.ink, 13, 'right', 700); L.text(c, d, x0 - 10, y + 27, pal.mut, 11, 'right');
-      L.text(c, v.toFixed(1) + ' nm', X(v) + 8, y + 17, pal.ink, 13, 'left', 700);
+      // el valor va dentro de la barra si no cabe a su derecha
+      if (X(v) + 70 < w) L.text(c, v.toFixed(1) + ' nm', X(v) + 8, y + 17, pal.ink, 13, 'left', 700); else L.text(c, v.toFixed(1) + ' nm', X(v) - 8, y + 17, '#fff', 13, 'right', 700, false);
     });
     L.text(c, 'longitud de compuerta mínima con buen control (≈ 5λ)', (x0 + x1) / 2, 30, pal.ink, 12, 'center', 600);
     L.$('#m2dr').innerHTML = `<div><span>λ del silicio</span><b>${lSi.toFixed(2)} nm</b></div><div><span>λ del MoS₂</span><b>${l2.toFixed(2)} nm</b></div><div><span>Movilidad del Si a ${F.tsi.toFixed(1)} nm (modelo ilustrativo)</span><b>≈ ${Math.round(muSi(F.tsi))} cm²/V·s</b></div>`;

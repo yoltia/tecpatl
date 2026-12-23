@@ -134,22 +134,24 @@
       const VM = 45, IM = 0.7, X = V => x0 + V / VM * (x1 - x0), Y = I => y0 - I / IM * (y0 - y1), PD = Math.max(0, (150 - S.T) / 200);
       axes(c, x0, x1, y0, y1, 'V_CE (V)', 'I_C (mA)', [0, 10, 20, 30, 40].map(v => [X(v), v]), [0, 0.2, 0.4, 0.6].map(i => [Y(i), (i * 1e3).toFixed(0)]));
       c.fillStyle = 'rgba(13,138,122,.08)'; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(0.6)); for (let V = PD / 0.6; V <= 40; V += 0.2) c.lineTo(X(V), Y(Math.min(0.6, PD / V))); c.lineTo(X(40), Y(0)); c.closePath(); c.fill();
-      L.line(c, X(0), Y(0.6), X(40), Y(0.6), pal.vb, 1.5, [5, 4]); L.text(c, 'I_C máx. 600 mA', X(40) - 4, Y(0.6) - 8, pal.vb, 11, 'right', 600);
+      L.line(c, X(0), Y(0.6), X(40), Y(0.6), pal.vb, 1.5, [5, 4]); L.text(c, 'I_C máx. 600 mA', X(22), Y(0.6) - 8, pal.vb, 11, 'center', 600);
       L.line(c, X(40), y1, X(40), y0, pal.vb, 1.5, [5, 4]); L.text(c, 'V_CEO', X(40) - 4, y1 + 10, pal.vb, 11, 'right', 600);
       c.beginPath(); for (let V = PD / 0.7; V <= 45; V += 0.2) { const y = Y(Math.min(IM, PD / V)); V === PD / 0.7 ? c.moveTo(X(V), y) : c.lineTo(X(V), y); } c.strokeStyle = pal.vb; c.lineWidth = 2; c.stroke();
       L.text(c, `P_D = ${(PD * 1e3).toFixed(0)} mW a ${S.T} °C`, X(PD / 0.25) + 6, Y(0.25), pal.vb, 11, 'left', 700);
-      [0.1, 0.25, 0.5, 1, 2].forEach(ib => { const IB = ib * 1e-3; c.beginPath(); for (let V = 0; V <= 45; V += 0.25) { const I = bjtIc(IB, V); V === 0 ? c.moveTo(X(V), Y(I)) : c.lineTo(X(V), Y(Math.min(I, IM))); } c.strokeStyle = pal.cb; c.lineWidth = 1.8; c.stroke(); L.text(c, `I_B = ${ib} mA`, X(44), Y(Math.min(IM, bjtIc(IB, 44))) - 8, pal.cb, 10, 'right'); });
+      const cl = []; [0.1, 0.25, 0.5, 1, 2].forEach(ib => { const IB = ib * 1e-3; c.beginPath(); for (let V = 0; V <= 45; V += 0.25) { const I = bjtIc(IB, V); V === 0 ? c.moveTo(X(V), Y(I)) : c.lineTo(X(V), Y(Math.min(I, IM))); } c.strokeStyle = pal.cb; c.lineWidth = 1.8; c.stroke(); cl.push([`I_B = ${ib} mA`, Y(Math.min(IM, bjtIc(IB, 44))) - 8]); });
+      L.spread(cl.map(q => q[1]), 13, y1 + 8, y0 - 6).forEach((y, i) => L.text(c, cl[i][0], X(44), y, pal.cb, 10, 'right'));
       const VCE = S.x * 44, IB = (0.02 + S.y * 2.0) * 1e-3, Ic = bjtIc(IB, VCE), P = VCE * Ic; L.dot(c, X(VCE), Y(Math.min(Ic, IM)), 7, '#f2b84b', pal.panel, 2);
       out.innerHTML = `<div><span>Punto de operación</span><b>${VCE.toFixed(1)} V, ${(Ic * 1e3).toFixed(0)} mA</b></div><div><span>β en este punto</span><b>${(Ic / IB).toFixed(0)}</b></div><div><span>Potencia</span><b class="${P > PD ? 'bad' : ''}">${(P * 1e3).toFixed(0)} mW de ${(PD * 1e3).toFixed(0)}</b></div><div><span>¿Dentro del área segura?</span><b class="${P > PD || Ic > 0.6 || VCE > 40 ? 'bad' : ''}">${P > PD || Ic > 0.6 || VCE > 40 ? 'No' : 'Sí'}</b></div>`;
     } else {
       const VM = 20, IM = 0.6, X = V => x0 + V / VM * (x1 - x0), Y = I => y0 - I / IM * (y0 - y1), PD = Math.max(0, 0.35 - 0.0028 * Math.max(0, S.T - 25));
       axes(c, x0, x1, y0, y1, 'V_DS (V)', 'I_D (mA)', [0, 5, 10, 15, 20].map(v => [X(v), v]), [0, 0.2, 0.4, 0.6].map(i => [Y(i), (i * 1e3).toFixed(0)]));
       c.fillStyle = 'rgba(13,138,122,.08)'; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(0.2)); for (let V = PD / 0.2; V <= VM; V += 0.1) c.lineTo(X(V), Y(Math.min(0.2, PD / V))); c.lineTo(X(VM), Y(0)); c.closePath(); c.fill();
-      L.line(c, X(0), Y(0.2), X(VM), Y(0.2), pal.vb, 1.5, [5, 4]); L.text(c, 'I_D continua máx. 200 mA', X(VM) - 4, Y(0.2) - 8, pal.vb, 11, 'right', 600);
-      L.line(c, X(0), Y(0.5), X(VM), Y(0.5), rgba(pal.vb, 0.5), 1, [2, 4]); L.text(c, 'pulsada 500 mA', X(VM) - 4, Y(0.5) - 8, pal.vb, 11, 'right');
+      L.line(c, X(0), Y(0.2), X(VM), Y(0.2), pal.vb, 1.5, [5, 4]); L.text(c, 'I_D continua máx. 200 mA', X(VM * 0.5), Y(0.2) - 8, pal.vb, 11, 'center', 600);
+      L.line(c, X(0), Y(0.5), X(VM), Y(0.5), rgba(pal.vb, 0.5), 1, [2, 4]); L.text(c, 'pulsada 500 mA', X(VM * 0.5), Y(0.5) - 8, pal.vb, 11, 'center');
       c.beginPath(); let f = true; for (let V = PD / IM; V <= VM; V += 0.1) { const y = Y(Math.min(IM, PD / V)); f ? c.moveTo(X(V), y) : c.lineTo(X(V), y); f = false; } c.strokeStyle = pal.vb; c.lineWidth = 2; c.stroke();
       L.text(c, `P_D = ${(PD * 1e3).toFixed(0)} mW`, X(PD / 0.1) + 6, Y(0.1) - 6, pal.vb, 11, 'left', 700);
-      [3, 3.5, 4, 4.5, 5].forEach(vg => { c.beginPath(); for (let V = 0; V <= VM; V += 0.1) { const I = mosId(vg, V, S.T); V === 0 ? c.moveTo(X(V), Y(Math.min(I, IM))) : c.lineTo(X(V), Y(Math.min(I, IM))); } c.strokeStyle = pal.cb; c.lineWidth = 1.8; c.stroke(); const Ie = Math.min(IM, mosId(vg, VM, S.T)); L.text(c, `V_GS = ${vg} V`, X(VM) - 4, Y(Ie) + 12, pal.cb, 10, 'right'); });
+      const cl = []; [3, 3.5, 4, 4.5, 5].forEach(vg => { c.beginPath(); for (let V = 0; V <= VM; V += 0.1) { const I = mosId(vg, V, S.T); V === 0 ? c.moveTo(X(V), Y(Math.min(I, IM))) : c.lineTo(X(V), Y(Math.min(I, IM))); } c.strokeStyle = pal.cb; c.lineWidth = 1.8; c.stroke(); const Ie = Math.min(IM, mosId(vg, VM, S.T)); cl.push([`V_GS = ${vg} V`, Y(Ie) + 12]); });
+      L.spread(cl.map(q => q[1]), 13, y1 + 8, y0 - 6).forEach((y, i) => L.text(c, cl[i][0], X(VM) - 4, y, pal.cb, 10, 'right'));
       const VDS = S.x * VM, VGS = 2 + S.y * 4, I = mosId(VGS, VDS, S.T), P = VDS * I; L.dot(c, X(VDS), Y(Math.min(I, IM)), 7, '#f2b84b', pal.panel, 2);
       out.innerHTML = `<div><span>Punto de operación</span><b>V<sub>GS</sub> = ${VGS.toFixed(2)} V, V<sub>DS</sub> = ${VDS.toFixed(1)} V, ${(I * 1e3).toFixed(0)} mA</b></div><div><span>V<sub>T</sub> típico a ${S.T} °C</span><b>${(2.1 - 0.003 * (S.T - 25)).toFixed(2)} V (hoja: 0.8 a 3.0)</b></div><div><span>Potencia</span><b class="${P > PD ? 'bad' : ''}">${(P * 1e3).toFixed(0)} mW de ${(PD * 1e3).toFixed(0)}</b></div><div><span>¿Dentro del área segura?</span><b class="${P > PD || I > 0.2 ? 'bad' : ''}">${P > PD || I > 0.2 ? 'No' : 'Sí'}</b></div>`;
     }

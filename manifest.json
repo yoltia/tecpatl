@@ -1,6 +1,6 @@
 {
-  "version": "2.7.0",
-  "title": "Laboratorio de Semiconductores",
+  "version": "1.0.0",
+  "title": "Tecpatl · Laboratorio virtual de semiconductores",
   "groups": [
     {
       "name": "Del átomo al cristal",

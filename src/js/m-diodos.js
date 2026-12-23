@@ -150,7 +150,7 @@
       g.beginPath(); let last = null; for (let i = 0; i <= 300; i++) { const V = -0.5 + 1.5 * i / 300, I = f(V); if (I > 20) break; const p = [X(V), Y(Math.max(-2, I))]; i ? g.lineTo(...p) : g.moveTo(...p); last = p; }
       g.strokeStyle = col; g.lineWidth = 2.5; g.stroke(); if (last) L.text(g, lab, last[0] - 6, last[1] + (k ? -10 : 14), col, 12, 'right', 700);
     });
-    L.text(g, 'I (mA), área 0.1 mm²', X(0) + 6, gy0 + 4, pal.mut, 12); L.text(g, 'V (V)', gx1, gy1 + 28, pal.mut, 12, 'right');
+    L.text(g, 'I (mA), área 0.1 mm²', X(0) - 6, gy0 + 4, pal.mut, 12, 'right'); L.text(g, 'V (V)', gx1, gy1 + 28, pal.mut, 12, 'right');
     const $ = L.$, Von = rect ? phiB + kT * Math.log(1e-3 / (A * 112 * 9e4)) : 0;
     $('#rd1').textContent = phis.toFixed(2) + ' eV'; $('#rd2').textContent = rect ? phiB.toFixed(2) + ' eV' : 'no hay';
     $('#rd3').textContent = rect ? Vbi.toFixed(2) + ' V' : '—'; $('#rd4').textContent = rect ? Wd.toFixed(3) + ' µm' : '—';
@@ -162,15 +162,17 @@
     c.fillStyle = pal.panel; c.fillRect(0, 0, w, h);
     const ND = 10 ** S.NDc, NA = 1e18, Vbi = kT * Math.log(NA * ND / ni / ni), Vj = Math.min(S.Vc, Vbi - 0.05), A = 1e-3;
     const W = Math.sqrt(2 * eps * (Vbi - Vj) / q * (1 / NA + 1 / ND)), Cj = eps * A / W * 1e12, f = 1 / (2 * Math.PI * Math.sqrt(10e-6 * Cj * 1e-12)) / 1e6;
-    const x0 = 30, x1 = w - 30, xj = w * 0.3, Wpx = Math.min(x1 - xj - 20, W * 1e4 * 60), yt = 50, yb = h - 70;
+    const x0 = 30, x1 = w - 30, xj = w * 0.3, Wpx = Math.min(x1 - xj - 20, W * 1e4 * 60), yt = 62, yb = h - 64;
     c.fillStyle = pal.vbf; c.fillRect(x0, yt, xj - x0, yb - yt); c.fillStyle = pal.cbf; c.fillRect(xj, yt, x1 - xj, yb - yt);
     c.fillStyle = rgba(pal.ink, 0.1); c.fillRect(xj - 6, yt, Wpx + 6, yb - yt);
     for (let y = yt + 14; y < yb; y += 22) { L.text(c, '−', xj - 3, y, pal.b, 16, 'center', 700); for (let x = xj + 14; x < xj + Wpx; x += 20) L.text(c, '+', x, y, pal.p, 14, 'center', 700); }
     L.line(c, xj - 6, yt - 10, xj - 6, yb + 10, pal.ink, 4); L.line(c, xj + Wpx, yt - 10, xj + Wpx, yb + 10, pal.ink, 4);
-    L.text(c, 'placa', xj - 6, yt - 20, pal.ink, 12, 'center', 600); L.text(c, 'placa', xj + Wpx, yt - 20, pal.ink, 12, 'center', 600);
+    // si la zona es angosta, una sola etiqueta para las dos placas
+    if (Wpx > 46) { L.text(c, 'placa', xj - 6, yt - 20, pal.ink, 12, 'center', 600); L.text(c, 'placa', xj + Wpx, yt - 20, pal.ink, 12, 'center', 600); }
+    else L.text(c, 'placas', xj + Wpx / 2 - 3, yt - 20, pal.ink, 12, 'center', 600);
     L.text(c, 'W = ' + (W * 1e4).toFixed(3) + ' µm', xj + Wpx / 2, yb + 22, pal.ink, 14, 'center', 700);
     L.text(c, 'p⁺', x0 + 20, yb + 22, pal.vb, 14, 'center', 700); L.text(c, 'n', x1 - 20, yb + 22, pal.cb, 14, 'center', 700);
-    L.text(c, 'la zona de agotamiento actúa como el dieléctrico de un capacitor', w / 2, 22, pal.mut, 13, 'center');
+    L.text(c, 'la zona de agotamiento actúa como el dieléctrico de un capacitor', w / 2, 16, pal.mut, 13, 'center');
     const W2 = cg.clientWidth, H2 = 260, g = L.fit(cg, H2).c, gx0 = 56, gx1 = W2 - 14, gy0 = 20, gy1 = H2 - 34;
     g.fillStyle = pal.panel; g.fillRect(0, 0, W2, H2);
     const Cof = V => eps * A / Math.sqrt(2 * eps * (Vbi - Math.min(V, Vbi - 0.05)) / q * (1 / NA + 1 / ND)) * 1e12, Cm = Cof(0.5) * 1.05;

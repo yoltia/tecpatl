@@ -46,6 +46,10 @@ python3 tools/validate_models.py     # compara mediciones reales con los modelos
 
 El menú, las tarjetas de inicio, la ruta, el conteo de avance y los números de la portada se generan solos.
 
+## Legibilidad de las gráficas
+
+`python3 tests/text_overlap.py` recorre todas las vistas, pestañas, modos y extremos de los deslizadores y reporta textos que se enciman entre sí, que caen sobre una gráfica o que se salen del canvas (`--ancho 390` revisa el tamaño de celular). Para etiquetas apiladas, como las de una familia de curvas, usa `L.spread(ys, separación, mín, máx)`, que las separa conservando su orden.
+
 ## Vistas en 3D
 
 `src/js/g3d.js` es un motor 3D mínimo sobre Canvas 2D (sin bibliotecas). Se arma una lista de primitivas y se dibuja:

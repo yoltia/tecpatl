@@ -96,11 +96,12 @@
       c.beginPath(); for (let q = 0; q <= 100; q++) { const x = q / 100; q ? c.lineTo(X(x), Hh(n0 * Math.exp(-x / Ld))) : c.moveTo(X(x), Hh(n0)); } c.strokeStyle = pal.ink; c.lineWidth = 2; c.stroke();
       L.line(c, x0, y0, x0 + half, y0, pal.mut, 1);
       L.text(c, 'distancia desde la cara iluminada', x0 + half, y0 + 20, pal.mut, 12, 'right');
-      L.text(c, 'perfil Δn(x) · curva: e^(−x/L_D)', x0, y1 + 4, pal.ink, 12, 'left', 600);
+      // en pantallas angostas el título se parte en dos renglones para no invadir el panel de la derecha
+      if (bx0 - x0 > 230) L.text(c, 'perfil Δn(x) · curva: e^(−x/L_D)', x0, y1 + 4, pal.ink, 12, 'left', 600); else { L.text(c, 'perfil Δn(x)', x0, y1 + 4, pal.ink, 12, 'left', 600); L.text(c, 'curva: e^(−x/L_D)', x0, y1 + 19, pal.mut, 11, 'left'); }
       const bx0 = x0 + half + 40, bx1 = x1, tm = Math.max(6, S.t), nm = Math.max(10, ...S.N.map(p => p[1])) * 1.1, T = t => bx0 + (t - Math.max(0, S.t - 12)) / 12 * (bx1 - bx0), Nn = n => y0 - n / nm * (y0 - y1);
       L.line(c, bx0, y0, bx1, y0, pal.mut, 1); L.line(c, bx0, y1, bx0, y0, pal.mut, 1);
       c.beginPath(); S.N.filter(p => p[0] > S.t - 12).forEach(([t, n], i) => i ? c.lineTo(T(t), Nn(n)) : c.moveTo(T(t), Nn(n))); c.strokeStyle = pal.vb; c.lineWidth = 2; c.stroke();
-      L.text(c, 'portadores en exceso contra tiempo', bx0 + 4, y1 + 4, pal.ink, 12, 'left', 600); L.text(c, 'últimos 12 s', bx1, y0 + 20, pal.mut, 12, 'right');
+      if (bx1 - bx0 > 220) L.text(c, 'portadores en exceso contra tiempo', bx0 + 4, y1 + 4, pal.ink, 12, 'left', 600); else { L.text(c, 'portadores en exceso', bx0 + 4, y1 + 4, pal.ink, 12, 'left', 600); L.text(c, 'contra tiempo', bx0 + 4, y1 + 19, pal.mut, 11, 'left'); } L.text(c, 'últimos 12 s', bx1, y0 + 20, pal.mut, 12, 'right');
       return;
     }
     if (S.mode === 'deriva') {

@@ -60,7 +60,7 @@
     L.text(c, 'potencia', x0 + 6, y1 + 4, pal.mut, 12);
     const curve = (o, col, dash) => { c.beginPath(); for (let V = 0; V <= o.Voc; V += 0.003) { const y = Y(Math.max(0, V * o.I(V))); V === 0 ? c.moveTo(X(V), y) : c.lineTo(X(V), y); } c.strokeStyle = col; c.lineWidth = 2.5; c.setLineDash(dash || []); c.stroke(); c.setLineDash([]); L.dot(c, X(o.Vm), Y(o.Pm), 5, col, pal.panel, 2); };
     curve(cool, rgba(pal.cb, 0.55), [6, 5]); curve(now, pal.vb);
-    L.text(c, 'celda a 25 °C', X(cool.Vm) - 8, Y(cool.Pm) - 12, pal.cb, 12, 'right', 600);
+    L.text(c, 'celda a 25 °C', X(cool.Vm) - 8, Math.max(12, Y(cool.Pm) - 12), pal.cb, 12, 'right', 600);
     L.text(c, `celda a ${Tc.toFixed(0)} °C`, X(now.Vm) - 8, Y(now.Pm) + 18, pal.vb, 12, 'right', 600);
     const loss = (1 - now.Pm / cool.Pm) * 100, coef = (now.Pm / cool.Pm - 1) / (Tc - 25) * 100;
     L.$('#cqs').innerHTML = `<div><span>Temperatura de la celda</span><b>${Tc.toFixed(0)} °C</b></div><div><span>Potencia perdida por el calor</span><b>${loss.toFixed(1)} %</b></div><div><span>Coeficiente de temperatura</span><b>${isFinite(coef) && Math.abs(Tc - 25) > 0.5 ? coef.toFixed(2) + ' %/°C' : '—'}</b></div><div><span>V<sub>oc</sub> a 25 °C → ahora</span><b>${cool.Voc.toFixed(3)} → ${now.Voc.toFixed(3)} V</b></div>`;

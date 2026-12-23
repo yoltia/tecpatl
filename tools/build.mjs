@@ -40,7 +40,10 @@ const SIDEBAR = '<div class="search" role="search"><svg viewBox="0 0 24 24" aria
   '<button type="button" class="lnk" id="progreset">Reiniciar avance</button></div></nav>';
 const CARDS = M.groups.map(g => `<div class="grp"><div class="gh"><b>${g.name}</b></div><div class="cards">` +
   g.stations.map(id => `<a class="card" href="#${id}">${icon(S[id].icon)}<b>${S[id].name}</b><span>${S[id].desc}</span></a>`).join('') + '</div></div>').join('\n');
-const ROUTE = inGroups.map(id => `<a class="rnode" href="#${id}" data-k="${id}">${icon(S[id].icon)}<span>${S[id].name}</span></a>`).join('');
+// ruta de aprendizaje como mapa: una etapa por grupo, estaciones numeradas en orden (sin desplazamiento horizontal)
+let rn = 0;
+const ROUTE = '<ol class="rmap">' + M.groups.map((g, gi) => `<li class="rstage"><div class="rsh"><i>${gi + 1}</i><span>Etapa ${gi + 1}</span><b>${g.name}</b></div><div class="rnodes">` +
+  g.stations.map(id => `<a class="rnode" href="#${id}" data-k="${id}">${icon(S[id].icon)}<span><em>${++rn}</em>${S[id].name}</span></a>`).join('') + '</div></li>').join('') + '</ol>';
 
 // --- conteos tomados del código, no escritos a mano ---
 const quiz = read('src/js/quiz.js'), exp = read('src/js/exp.js');

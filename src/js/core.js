@@ -32,6 +32,13 @@ window.LAB = (() => {
     return { c, w, h };
   }
   const font = (px, wt = 400) => `${wt} ${px}px 'Source Sans 3', system-ui, sans-serif`;
+  // separa posiciones verticales de etiquetas para que no se encimen: ys en píxeles, gap mínimo, límites lo y hi
+  function spread(ys, gap = 14, lo = -Infinity, hi = Infinity) {
+    const ix = ys.map((y, i) => i).sort((a, b) => ys[a] - ys[b]), out = ys.slice();
+    for (let k = 0; k < ix.length; k++) { const i = ix[k]; out[i] = Math.max(out[i], lo + 0, k ? out[ix[k - 1]] + gap : -Infinity); }
+    for (let k = ix.length - 1; k >= 0; k--) { const i = ix[k]; out[i] = Math.min(out[i], k < ix.length - 1 ? out[ix[k + 1]] - gap : hi); }
+    return out;
+  }
   function text(c, s, x, y, col, px = 13, align = 'left', wt = 400, halo = true) {
     s = String(s);
     if (s.includes('_')) {
@@ -46,6 +53,20 @@ window.LAB = (() => {
       return;
     }
     c.font = font(px, wt); c.textAlign = align; c.textBaseline = 'middle';
+    // que el texto quepa en el canvas: se recorre hacia adentro; si es más ancho que el canvas, se parte en dos renglones o se reduce
+    const W = c.canvas && c.canvas.clientWidth, tw = c.measureText(s).width;
+    const tf = c.getTransform();
+    if (W && tf.b === 0 && tf.c === 0 && tf.e === 0 && tf.f === 0) {
+      const avail = W - 8;
+      if (tw > avail) {
+        const sp = s.indexOf(' ', Math.floor(s.length / 2) - 4), cut = sp > 0 ? sp : s.lastIndexOf(' ', Math.floor(s.length / 2));
+        const Hc = c.canvas.clientHeight; if (Hc && y + px * 1.15 > Hc) y = Hc - px * 1.15;   // el segundo renglón no se sale por abajo
+        if (cut > 0 && px >= 11) { const a = s.slice(0, cut), b = s.slice(cut + 1); text(c, a, x, y - px * 0.58, col, px, align, wt, halo); text(c, b, x, y + px * 0.58, col, px, align, wt, halo); return; }
+        c.font = font(px = Math.max(9, Math.floor(px * avail / tw)), wt);
+      }
+      const w2 = c.measureText(s).width, left = align === 'center' ? x - w2 / 2 : align === 'right' ? x - w2 : x;
+      if (left < 4) x += 4 - left; else if (left + w2 > W - 4) x -= left + w2 - (W - 4);
+    }
     if (halo) { c.lineWidth = 4; c.strokeStyle = pal.panel; c.lineJoin = 'round'; c.strokeText(s, x, y); }
     c.fillStyle = col; c.fillText(s, x, y);
   }
@@ -201,5 +222,5 @@ window.LAB = (() => {
     requestAnimationFrame(tick);
     try { renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }] }); } catch (e) {}
   }
-  return { phys: {}, prog, $, $$, kB, pal, rgba, fit, font, text, tsub, line, dot, chips, range, MAT, Eg, NI, sci, pw, gauss, clamp, supn, wl2rgb, reg, init, get cur() { return cur; } };
+  return { phys: {}, prog, $, $$, kB, pal, rgba, fit, font, text, spread, tsub, line, dot, chips, range, MAT, Eg, NI, sci, pw, gauss, clamp, supn, wl2rgb, reg, init, get cur() { return cur; } };
 })();

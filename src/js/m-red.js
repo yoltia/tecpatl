@@ -181,6 +181,8 @@
       c.restore();
       if (opt.arrow && S.E) {
         const d = Math.sign(S.E), y = oy + 16, x = w / 2;
+        // placa de fondo: la flecha y su etiqueta no se pierden entre los átomos
+        c.fillStyle = rgba(pal.panel, 0.92); c.beginPath(); c.roundRect(x - 58, y - 12, 116, 44, 8); c.fill();
         L.line(c, x - 40 * d, y, x + 40 * d, y, pal.ink, 3);
         c.beginPath(); c.moveTo(x + 40 * d, y); c.lineTo(x + 30 * d, y - 7); c.lineTo(x + 30 * d, y + 7); c.fillStyle = pal.ink; c.fill();
         L.text(c, 'campo E', x, y + 16, pal.ink, 13, 'center', 600);

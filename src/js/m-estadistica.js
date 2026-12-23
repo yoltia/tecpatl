@@ -91,7 +91,8 @@
     if (th.mu !== null && th.mu > -0.5 && th.mu < NL - 0.5) { L.line(c, hx0, Y(th.mu), hx1, Y(th.mu), pal.vb, 1.5, [6, 4]); L.text(c, 'μ', hx1 - 4, Y(th.mu) - 10, pal.vb, 15, 'right', 700); }
     L.text(c, '0', hx0, y0 + 22, pal.mut, 13, 'center');
     L.text(c, S.type === 'F' ? '2' : nmax.toFixed(1), hx1, y0 + 22, pal.mut, 13, 'center');
-    L.text(c, 'ocupación promedio por nivel', (hx0 + hx1) / 2, y0 + 22, pal.mut, 13, 'center');
+    // el título del eje va un renglón abajo de los números, para que no choque con ellos en pantallas angostas
+    L.text(c, 'ocupación promedio por nivel', (hx0 + hx1) / 2, y0 + (hx1 - hx0 < 260 ? 33 : 22), pal.mut, 13, 'center');
     L.text(c, 'barras: simulación · curva: teoría', hx1, 12, pal.ink, 13, 'right', 600);
     return th;
   }

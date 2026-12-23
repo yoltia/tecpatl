@@ -1,5 +1,5 @@
 /*
-  Trazador de curvas I-V para el Laboratorio de Semiconductores.
+  Trazador de curvas I-V para Tecpatl, laboratorio virtual de semiconductores.
 
   El Arduino es solo un instrumento: fija dos voltajes (DAC A y DAC B) y mide cuatro canales.
   Toda la lógica de los barridos vive en Python (trazador.py).

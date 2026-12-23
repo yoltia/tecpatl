@@ -47,8 +47,9 @@
       built = { P, n, z: (d1 - d2) / 2 };
     } else { n = add(S.m, 0, S.R, ''); built = { P, n, z: 0 }; }
     // escala: barra de 1 nm sobre el borde
-    if (S.lbl) { const R = S.m === 'hetero' ? Math.min(S.R, 14) : S.R, y = -R - 2, z = S.m === 'hetero' ? -(3.1 + 1.565) * S.gap - 2 : -2.2; P.push(G().seg([-5, y, z], [5, y, z], pal.ink, 3), G().lab([0, y, z - 1.4], '1 nm', pal.ink, { px: 12 })); }
-    VS.tx = [0, 0, built.z]; VS.dirty = true; info();
+    if (S.lbl) { const R = S.m === 'hetero' ? Math.min(S.R, 14) : S.R, y = -R - 2, z = S.m === 'hetero' ? -(3.1 + 1.565) * S.gap - 2.4 : -2.2; P.push(G().seg([-5, y, z], [5, y, z], pal.ink, 3), G().lab([0, y, z - 1.4], '1 nm', pal.ink, { px: 12 })); }
+    // encuadre: la muestra completa y su barra de escala caben en el canvas para cualquier tamaño
+    VS.tx = [0, -1, built.z]; VS.scale = S.m === 'hetero' ? 1.5 * 11 / (Math.min(S.R, 14) + 3 * S.gap) : 1.5 * Math.min(1, 13 / (S.R + 2)); VS.dirty = true; info();
   }
   function info() {
     const r = L.$('#t2dr'); if (!r) return;
@@ -121,8 +122,6 @@
     const eK = Ek(key, K[0], K[1]), kx = X(K[0]), ky = Y(K[1]);
     P.push(g.seg([kx, ky, zf], [kx, ky, -Z(eK)], pal.mut, 1.2, { dash: [4, 4] }));
     if (eK > 0.05) P.push(g.seg([kx, ky, -Z(eK)], [kx, ky, Z(eK)], '#f2c81d', 3), g.lab([kx, ky, Z(eK) + 1.1], 'gap ' + (2 * eK).toFixed(2) + ' eV', pal.ink, { px: 12 }));
-    P.push(g.lab([X(c0[0]) - 11.5, Y(c0[1]), Z(Emax) * 0.9], 'banda de conducción', 'rgb(40,110,190)', { px: 12, align: 'left' }));
-    if (B.val) P.push(g.lab([X(c0[0]) - 11.5, Y(c0[1]), -Z(Emax) * 0.9], 'banda de valencia', 'rgb(190,60,70)', { px: 12, align: 'left' }));
     bandP = { P, quads, eK }; VB.dirty = true;
     const v = vF(key), r = L.$('#b2dr');
     if (r) r.innerHTML = `<div><span>Gap en K</span><b>${(2 * eK).toFixed(2)} eV</b></div><div><span>Ancho de banda (Γ)</span><b>${(2 * Math.sqrt(M.D * M.D + 9 * M.t * M.t)).toFixed(1)} eV</b></div><div><span>${M.D ? 'Velocidad de Dirac v' : 'Velocidad de Fermi'}</span><b>${L.sci(M.D ? 1.5 * M.t * M.acc * 1e-10 / HBAR : v, 3)} m/s</b></div><div><span>Polígonos</span><b>${quads}</b></div>`;
@@ -152,8 +151,11 @@
     },
     frame(dt = 0.016) {
       const g = G();
-      if (cvS && cvS.clientWidth && built && (g.tick(VS, dt) || cvS._w !== cvS.clientWidth)) { const w = cvS.clientWidth, h = Math.min(460, Math.max(320, w * 0.62)), { c } = L.fit(cvS, h); cvS._w = w; c.fillStyle = pal.panel; c.fillRect(0, 0, w, h); g.draw(c, w, h, VS, built.P); L.text(c, 'Arrastra para girar', 12, h - 14, pal.mut, 12, 'left'); }
-      if (cvB && cvB.clientWidth && bandP && (g.tick(VB, dt) || cvB._w !== cvB.clientWidth)) { const w = cvB.clientWidth, h = Math.min(460, Math.max(320, w * 0.62)), { c } = L.fit(cvB, h); cvB._w = w; c.fillStyle = pal.panel; c.fillRect(0, 0, w, h); g.draw(c, w, h, VB, bandP.P); L.text(c, 'E(k) en eV contra el vector de onda (kx, ky)', 12, h - 14, pal.mut, 12, 'left'); }
+      if (cvS && cvS.clientWidth && built && (g.tick(VS, dt) || cvS._w !== cvS.clientWidth)) { const w = cvS.clientWidth, h = Math.min(460, Math.max(320, w * 0.62)), { c } = L.fit(cvS, h); cvS._w = w; c.fillStyle = pal.panel; c.fillRect(0, 0, w, h); g.draw(c, w, h, VS, built.P); L.text(c, 'Arrastra para girar', w - 12, 14, pal.mut, 12, 'right'); }
+      if (cvB && cvB.clientWidth && bandP && (g.tick(VB, dt) || cvB._w !== cvB.clientWidth)) { const w = cvB.clientWidth, h = Math.min(460, Math.max(320, w * 0.62)), { c } = L.fit(cvB, h); cvB._w = w; c.fillStyle = pal.panel; c.fillRect(0, 0, w, h); g.draw(c, w, h, VB, bandP.P); L.text(c, 'E(k) en eV contra el vector de onda (kx, ky)', 12, h - 14, pal.mut, 12, 'left');
+        // leyenda fija en la esquina: no se enciman con las superficies al girar
+        c.fillStyle = 'rgb(90,162,230)'; c.fillRect(14, 14, 12, 12); L.text(c, 'banda de conducción', 32, 20, pal.ink, 12, 'left', 600);
+        if (B.val) { c.fillStyle = 'rgb(228,96,108)'; c.fillRect(14, 34, 12, 12); L.text(c, 'banda de valencia', 32, 40, pal.ink, 12, 'left', 600); } }
       if (L.matExtra && L.matExtra.draw2d) L.matExtra.draw2d();
     }
   });

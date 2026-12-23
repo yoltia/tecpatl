@@ -1,6 +1,6 @@
-# Laboratorio de Semiconductores
+# Tecpatl · laboratorio virtual de semiconductores
 
-Laboratorio virtual de física de semiconductores, del átomo al transistor y a la línea de prueba. Funciona en cualquier navegador, sin instalar nada y sin conexión a internet.
+Laboratorio virtual de física de semiconductores, del átomo al transistor y a la línea de prueba. *Tecpatl* es «pedernal» en náhuatl: sílice, la misma piedra que dio nombre al silicio (del latín *silex*). Funciona en cualquier navegador, sin instalar nada y sin conexión a internet.
 
 **Autor:** Luis Eduardo Sánchez González · Instituto Tecnológico de Saltillo, TecNM
 
@@ -59,26 +59,6 @@ Por definir.
 - [KaTeX](https://katex.org) (MIT) para las ecuaciones, prerenderizadas al construir.
 - Tipografías con licencia SIL Open Font License 1.1, incluidas en `src/vendor/fonts/`: STIX Two Text (títulos), Source Sans 3 (texto) e IBM Plex Mono (números).
 
-## Novedades de la versión 2.7
+## Versión
 
-- **Materiales 2D** como apartado propio: estructura atómica en 3D (grafeno, hBN, MoS₂, heteroestructura con separación ajustable), bandas en 3D sobre la zona de Brillouin con los conos de Dirac y el transistor 2D.
-- **Hojas de datos en 3D:** encapsulados DO-35 y TO-92 con sus dimensiones y terminales reales, corte con el chip, el marco y los hilos, y el chip por dentro (diodo planar, BJT planar y MOSFET vertical DMOS).
-- **Motor 3D propio** (`src/js/g3d.js`) en Canvas 2D: sin bibliotecas externas, con giro, acercamiento y pruebas automáticas.
-- **Tipografía científica** autoalojada (funciona sin internet) y **pie de página** nuevo.
-- **En construcción:** sección de prácticas con mediciones reales en el inicio y en la página de pruebas.
-- **Verificación:** 21 pruebas nuevas; las bandas del amarre fuerte se comparan con la diagonalización numérica en Python y sus parámetros viven en `constants.js`.
-
-## Novedades de la versión 2.6
-
-- **Hojas de datos interactivas** (1N4148, 2N2222A, 2N7000): límites máximos y características eléctricas tomados de las hojas de Vishay y onsemi, cada renglón explicado y ligado a su estación; curvas con el área de operación segura, potencia máxima reducida con la temperatura y punto de operación movible.
-- **Materiales como tabla periódica**: semiconductores, dopantes, compuestos III-V y II-VI, elementos del chip y de los materiales 2D; al elegir dos elementos aparece el compuesto que forman.
-- **¿Por qué silicio y no germanio?**: n<sub>i</sub> contra temperatura (Ge, Si, GaAs, SiC, GaN), óxido nativo, proceso planar y abundancia.
-- **Más allá del silicio**: materiales 2D (grafeno, MoS₂, hBN) con la longitud natural de escalamiento, GaN/SiC, Ga₂O₃, CFET, chiplets, fotónica y qubits de espín.
-- **Experimentos**: intervalos de confianza del 95 % (t de Student), comparación de modelos del diodo (ideal contra resistencia en serie), señalamiento de datos atípicos sin eliminarlos y reporte completo en HTML para imprimir o guardar como PDF.
-- **Producción**: rendimiento observado contra verdadero, C<sub>pk</sub> observado, aviso del modelo simplificado y lectura de CSV con encabezados.
-
-## Novedades de la versión 2.5
-
-- **Incertidumbres en los cinco experimentos**: cada parámetro se reporta como valor ± error estándar del ajuste, con residuales; la constante de Planck se compara con el valor exacto en desviaciones estándar. Regiones de operación del BJT, transconductancia del MOSFET, potencia máxima con ajuste parabólico y comparación con hojas de datos.
-- **Estación 13, «Prueba de producción»**: oblea con cientos de dados, límites de las hojas de datos del 1N4148 y del 2N7000, rendimiento, C<sub>pk</sub>, Pareto de fallas, escapes, sobre-rechazo y banda de guarda; se comparan con mediciones reales (modo lote del trazador).
-- **Buscador** (tecla /), **bitácora** del estudiante en la portada, **código de colores** del laboratorio y **bibliografía** consolidada en «Acerca de».
+1.0 (diciembre de 2026): primera versión pública.

@@ -37,7 +37,7 @@
     c.fillStyle = pal.ink; c.fillRect(sx0, sy0 - 10, sx1 - sx0, 10); c.fillRect(sx0, sy1, sx1 - sx0, 10);
     L.text(c, '+', sx1 + 10, sy0 - 5, pal.ink, 16, 'left', 700); L.text(c, '−', sx1 + 10, sy1 + 5, pal.ink, 16, 'left', 700);
     L.text(c, M.n + ', ' + TH + ' µm de espesor', (sx0 + sx1) / 2, sy1 + 28, pal.ink, 13, 'center', 600);
-    c.fillStyle = rgba(pal.ink, 0.12); c.fillRect(w - 26, sy0, 14, sy1 - sy0); L.text(c, 'pantalla', w - 19, sy0 - 14, pal.mut, 12, 'center');
+    c.fillStyle = rgba(pal.ink, 0.12); c.fillRect(w - 26, sy0, 14, sy1 - sy0); L.text(c, 'pantalla', w - 6, sy0 - 14, pal.mut, 12, 'right');
     // fotones
     if (Math.random() < dt * 14) S.ph.push({ x: lx + 18, y: ly + (Math.random() - 0.5) * 120, st: 0, dx: null });
     const dep = M.d(S.lam), v = 190;
@@ -181,7 +181,7 @@
     if (S.mode === 'det') {
       Object.entries(DET).forEach(([k, m]) => { const lc = CONST.hc / m.Eg, sel = k === S.dm; L.line(c, X(lc), y0 - 8, X(lc), y1 + 2, sel ? pal.ink : rgba(pal.ink, 0.4), sel ? 3 : 1.5); L.text(c, m.n, L.clamp(X(lc), x0 + 28, x1 - 30), y0 - 16, sel ? pal.ink : pal.mut, 12, 'center', sel ? 700 : 400); });
       c.beginPath(); c.moveTo(X(S.lam), y1 + 2); c.lineTo(X(S.lam) - 7, y1 + 14); c.lineTo(X(S.lam) + 7, y1 + 14); c.fillStyle = pal.vb; c.fill();
-      L.text(c, 'toca el espectro para elegir λ', x0, 12, pal.mut, 12, 'left');
+      L.text(c, 'toca el espectro para elegir λ', x0, h - 10, pal.mut, 12, 'left');
     } else {
       const lam = CONST.hc / LED[S.lm].Eg, sig = CONST.VT * 1.8 * lam * lam / CONST.hc;
       c.beginPath(); for (let l = l0; l <= l1; l += 2) { const v = Math.exp(-((l - lam) ** 2) / (2 * sig * sig)); c.lineTo(X(l), y0 - v * 28); } c.strokeStyle = pal.ink; c.lineWidth = 2; c.stroke();

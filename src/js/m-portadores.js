@@ -29,7 +29,8 @@
       L.line(c, px, 12, px, h - 40, pal.mut, 1);
     });
     L.line(c, x0, Y(EF), w - 10, Y(EF), pal.ink, 2, [7, 5]);
-    L.tsub(c, 'E', 'C', x0 - 6, Y(g), pal.cb, 14, 'right'); L.tsub(c, 'E', 'V', x0 - 6, Y(0), pal.vb, 14, 'right'); L.tsub(c, 'E', 'F', x0 - 6, Y(EF), pal.ink, 14, 'right', 700);
+    // E_C, E_F y E_V a la izquierda: se separan si el nivel de Fermi se acerca a una banda
+    { const [yc, yf, yv] = L.spread([Y(g), Y(EF), Y(0)], 15, 10, h - 44); L.tsub(c, 'E', 'C', x0 - 6, yc, pal.cb, 14, 'right'); L.tsub(c, 'E', 'V', x0 - 6, yv, pal.vb, 14, 'right'); L.tsub(c, 'E', 'F', x0 - 6, yf, pal.ink, 14, 'right', 700); }
     const curve = (px, fn, col, fill) => {
       c.beginPath(); c.moveTo(px, Y(lo));
       for (let q = 0; q <= 300; q++) { const E = lo + (hi - lo) * q / 300; c.lineTo(px + L.clamp(fn(E), 0, 1) * pw, Y(E)); }
@@ -45,7 +46,8 @@
     curve(P[2], E => gv(E) * (1 - f(E)) * A, pal.vb, rgba(pal.vb, 0.3));
     c.restore();
     const lab = ['densidad de estados g(E)', 'probabilidad f(E)', 'n(E) y p(E) × 10' + L.supn(S.z)];
-    lab.forEach((t, q) => L.text(c, t, P[q] + pw / 2, h - 22, pal.mut, 13, 'center', 600));
+    // cada título cabe en el ancho de su panel (en celular se reduce)
+    lab.forEach((t, q) => { c.font = L.font(13, 600); const px = Math.max(9, Math.min(13, Math.floor(13 * (pw - 6) / c.measureText(t).width))); L.text(c, t, P[q] + pw / 2, h - 22, pal.mut, px, 'center', 600); });
     L.text(c, '0', P[1], h - 36, pal.mut, 12, 'center'); L.text(c, '1', P[1] + pw, h - 36, pal.mut, 12, 'center');
     L.text(c, 'electrones n', P[2] + pw - 6, Y(g) - 14, pal.cb, 13, 'right', 700);
     L.text(c, 'huecos p', P[2] + pw - 6, Y(0) + 14, pal.vb, 13, 'right', 700);
