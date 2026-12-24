@@ -140,10 +140,14 @@ window.LAB = (() => {
 
   /* registro y animación */
   function reg(name, m) { mods[name] = m; }
+  // complementos de una página existente (otra pestaña, otra vista): reciben init y frame junto con el módulo de la página
+  const subs = {};
+  function sub(view, m) { (subs[view] = subs[view] || []).push(m); }
   function tick(t) {
     const dt = Math.min(0.05, (t - last) / 1000 || 0.016) * speed; last = t;
     const m = mods[cur];
     if (m && m.frame) { try { m.frame(dt); } catch (e) { console.error(e); } }
+    (subs[cur] || []).forEach(x => { if (x.frame) { try { x.frame(dt); } catch (e) { console.error(e); } } });
     if (mods.hero && cur === 'inicio') { try { mods.hero.frame(dt); } catch (e) { console.error(e); } }
     requestAnimationFrame(tick);
   }
@@ -185,13 +189,26 @@ window.LAB = (() => {
     $$('.rnode').forEach(n => { const p = PR[n.dataset.k]; n.classList.toggle('done', !!p && p.n >= p.t); });
     $$('.prog-bar i').forEach(e => e.style.width = (done / total * 100) + '%');
   }
-  function prog(k, ok, n, t) {
-    if (!n) return;
-    const p = PR[k]; if (p && p.n >= p.t && n < t) return;
-    if (!p || n > p.n || ok > p.ok || n === t) PR[k] = { ok, n, t };
+  // avance de las preguntas: refleja las respuestas guardadas de la estación; reset = el alumno pidió reintentar
+  function prog(k, ok, n, t, reset) {
+    if (reset) delete PR[k]; else if (!n) return; else PR[k] = { ok, n, t };
     try { localStorage.setItem('lab-prog', JSON.stringify(PR)); } catch (e) {}
     paint();
   }
+  // si el navegador no deja guardar (algunas vistas previas o modos privados), se avisa una vez en el inicio
+  setTimeout(() => { let ok = true; try { localStorage.setItem('lab-t', '1'); ok = localStorage.getItem('lab-t') === '1'; localStorage.removeItem('lab-t'); } catch (e) { ok = false; }
+    const h = $('#v-inicio'); if (!ok && h && !$('.storewarn')) h.insertAdjacentHTML('afterbegin', '<p class="storewarn"><b>Tu avance no se guarda en este navegador.</b> Aquí no se permite el almacenamiento local, así que tus respuestas y mediciones se perderán al cerrar. Usa «Guardar mi sesión», en el menú lateral, para descargarlas, o abre el laboratorio desde su propia dirección.</p>'); }, 0);
+  /* La simulación no se pierde al bajar a los controles: la figura se queda fija arriba si cabe en la pantalla
+     (en computadora junto al panel; en celular arriba, con los controles y lecturas pasando por debajo). */
+  function stickFigs() {
+    const mob = innerWidth <= 880;
+    $$('.lab>figure, .lab>.stack').forEach(f => {
+      const cvs = [...f.querySelectorAll('canvas')], hc = cvs.length ? cvs.reduce((t, c) => t + c.offsetHeight, 0) : f.offsetHeight;
+      f.classList.toggle('stick', mob ? hc > 0 && hc < innerHeight * 0.62 : f.offsetHeight > 0 && f.offsetHeight < innerHeight - 84);
+    });
+  }
+  addEventListener('resize', stickFigs); addEventListener('hashchange', () => setTimeout(stickFigs, 60));
+  if (window.ResizeObserver) { const ro = new ResizeObserver(() => stickFigs()); setTimeout(() => $$('.lab>figure, .lab>.stack').forEach(f => ro.observe(f)), 0); }
   /* Panel de control uniforme: ordena los hijos directos de cada panel lateral siempre igual */
   function tidyPanels() {
     const rank = e => {
@@ -215,6 +232,7 @@ window.LAB = (() => {
     const sc = $('#scrim'); if (sc) sc.addEventListener('click', () => document.body.classList.remove('nav-open'));
     const rs = $('#progreset'); if (rs) rs.addEventListener('click', () => { PR = {}; try { localStorage.removeItem('lab-prog'); } catch (e) {} paint(); });
     for (const k in mods) if (mods[k].init) { try { mods[k].init(); } catch (e) { console.error(k, e); } }
+    for (const k in subs) subs[k].forEach(x => { if (x.init) { try { x.init(); } catch (e) { console.error(k, e); } } });
     window.addEventListener('hashchange', () => { show(); window.scrollTo(0, 0); });
     const ro = new ResizeObserver(() => { const m = mods[cur]; if (m && m.resize) m.resize(); if (cur === 'inicio' && mods.hero && mods.hero.resize) mods.hero.resize(); });
     ro.observe(document.body);
@@ -222,5 +240,5 @@ window.LAB = (() => {
     requestAnimationFrame(tick);
     try { renderMathInElement(document.body, { delimiters: [{ left: '\\[', right: '\\]', display: true }, { left: '\\(', right: '\\)', display: false }] }); } catch (e) {}
   }
-  return { phys: {}, prog, $, $$, kB, pal, rgba, fit, font, text, spread, tsub, line, dot, chips, range, MAT, Eg, NI, sci, pw, gauss, clamp, supn, wl2rgb, reg, init, get cur() { return cur; } };
+  return { phys: {}, prog, $, $$, kB, pal, rgba, fit, font, text, spread, tsub, line, dot, chips, range, MAT, Eg, NI, sci, pw, gauss, clamp, supn, wl2rgb, reg, sub, init, get cur() { return cur; } };
 })();

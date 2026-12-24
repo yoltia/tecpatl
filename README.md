@@ -8,13 +8,13 @@ Laboratorio virtual de física de semiconductores, del átomo al transistor y a 
 
 | | |
 |---|---|
-| **13 estaciones** | Fundamentos cuánticos, cristal, bandas, red y dopado, estadísticas, nivel de Fermi, transporte, unión PN, diodos, luz, BJT, JFET y MOSFET, y prueba de producción. Cada una con simulación, preguntas, problemas con datos aleatorios y teoría con sus límites. |
+| **14 estaciones** | Fundamentos cuánticos, cristal, bandas, red y dopado, estadísticas, nivel de Fermi, transporte, unión PN, diodos, luz, BJT, JFET y MOSFET, del transistor a la computadora (inversor CMOS, compuertas, sumador) y producción (prueba, rendimiento y costo, el camino de una oblea). Cada una con simulación, preguntas, problemas con datos aleatorios y teoría con sus límites. |
 | **5 experimentos guiados** | Diodo, LED (constante de Planck), celda solar, BJT y MOSFET: predicción, medición, ajuste con incertidumbres e intervalos de confianza, comparación de modelos y reporte para imprimir. |
-| **Materiales** | Tabla periódica de los semiconductores, comparador con fuentes, ¿por qué silicio y no germanio? y qué viene después. |
+| **Materiales** | Tabla periódica de los semiconductores con cada elemento y compuesto en 3D (diamante, blenda de zinc, wurtzita, metales, dopantes, el átomo y sus capas), comparador con fuentes, ¿por qué silicio y no germanio? y qué viene después. |
 | **Materiales 2D en 3D** | Grafeno, hBN, MoS₂ y una heteroestructura de van der Waals, átomo por átomo; bandas en 3D con los conos de Dirac. |
-| **Hojas de datos** | 1N4148, 2N2222A y 2N7000 con valores reales del fabricante, área de operación segura, y el dispositivo en 3D: encapsulado, corte y chip por dentro. |
-| **Industria y región** | Cómo se fabrica un chip (transistores en 3D, del wafer al átomo, el límite cuántico) y semiconductores en Coahuila. |
-| **Verificación** | Página de pruebas que corre en el navegador: 136 revisiones, 67 de ellas contra cálculos independientes en Python. |
+| **Hojas de datos** | 1N4148, 2N2222A, 2N7000 e IRF540N con valores reales del fabricante, área de operación segura, y el dispositivo en 3D: encapsulado, corte y corte del chip con sus uniones y zonas de agotamiento. |
+| **Industria y región** | Cómo se fabrica un chip: fotolitografía con óptica de Abbe, transistores en 3D, viaje en 3D de la oblea al átomo, el límite cuántico; y semiconductores en Coahuila. |
+| **Verificación** | Página de pruebas que corre en el navegador: 148 revisiones, 67 de ellas contra cálculos independientes en Python. |
 | **Cuadernos de Python** | Un cuaderno por experimento para repetir el análisis en Colab o Jupyter. |
 
 ## Usarlo
@@ -40,7 +40,7 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 ## Verificación y validación
 
-- **Verificación:** 136 pruebas automáticas, incluidas 67 comparaciones con implementaciones independientes en Python (bisección, Poisson integrado, matriz de transferencia, diagonalización).
+- **Verificación:** 148 pruebas automáticas, incluidas 67 comparaciones con implementaciones independientes en Python (bisección, Poisson integrado, matriz de transferencia, diagonalización).
 - **Validación física (en construcción):** protocolo de medición, trazador de curvas con Arduino (`hardware/trazador/`), plantillas y script de comparación listos. Las prácticas con mediciones reales se están desarrollando en el laboratorio antes de llevarlas al aula.
 - **Validación didáctica:** propuesta de estudio pre/post.
 

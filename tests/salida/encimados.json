@@ -1,176 +1,73 @@
 [
  {
-  "cv": "blev",
-  "k": "fuera",
-  "a": "Energía (eV)",
-  "b": "",
-  "ov": 0,
-  "vista": "bandas",
-  "estado": "sim"
- },
- {
-  "cv": "blev",
+  "cv": "dgc3",
   "k": "grafica",
-  "a": "llenos",
+  "a": "sumador completo",
   "b": "",
-  "ov": 0.27,
+  "ov": 0.41,
   "halo": true,
-  "vista": "bandas",
-  "estado": "sim"
+  "vista": "digital",
+  "estado": "sum"
  },
  {
-  "cv": "blev",
+  "cv": "dgc2",
   "k": "grafica",
-  "a": "vacíos",
-  "b": "",
-  "ov": 0.21,
-  "halo": true,
-  "vista": "bandas",
-  "estado": "sim #bmat[2]"
- },
- {
-  "cv": "bch",
-  "k": "texto",
-  "a": "banda de valencia, estado 1 de 8: 0 nodos",
-  "b": "banda de valencia, estado 1 de 1: 0 nodos",
-  "ov": 1,
-  "vista": "bandas",
-  "estado": "sim #bn=min"
- },
- {
-  "cv": "blev",
-  "k": "texto",
-  "a": "8 átomos",
-  "b": "1 átomo",
-  "ov": 1,
-  "vista": "bandas",
-  "estado": "sim #bn=min"
- },
- {
-  "cv": "blev",
-  "k": "texto",
-  "a": "gap 1.53 eV",
-  "b": "gap 8.00 eV",
-  "ov": 1,
-  "vista": "bandas",
-  "estado": "sim #bn=min"
- },
- {
-  "cv": "cqdc",
-  "k": "fuera",
-  "a": "ideal (mΩ·cm², escala logarítmica)",
-  "b": "",
-  "ov": 0,
-  "vista": "coahuila",
-  "estado": "sim"
- },
- {
-  "cv": "cqdc",
-  "k": "grafica",
-  "a": "1154 mΩ·cm²",
+  "a": "pMOS",
   "b": "",
   "ov": 0.36,
   "halo": true,
-  "vista": "coahuila",
-  "estado": "sim #cqvb=max"
+  "vista": "digital",
+  "estado": "gat #dggate[0]"
  },
  {
-  "cv": "qc",
+  "cv": "dgc2",
   "k": "grafica",
-  "a": "ψ (azul) y |ψ|² (rojo)",
+  "a": "nMOS",
   "b": "",
-  "ov": 0.22,
+  "ov": 0.36,
   "halo": true,
-  "vista": "cuantica",
-  "estado": "sim #qmode[2]"
+  "vista": "digital",
+  "estado": "gat #dggate[0]"
  },
  {
-  "cv": "dc",
+  "cv": "dgc",
   "k": "grafica",
-  "a": " = 0.55 eV",
+  "a": "pMOS",
   "b": "",
-  "ov": 0.3,
+  "ov": 0.32,
   "halo": true,
-  "vista": "diodos",
-  "estado": "sim #dmode[2]"
+  "vista": "digital",
+  "estado": "sim"
  },
  {
-  "cv": "dc",
+  "cv": "dgc",
   "k": "grafica",
-  "a": "la pequeña corriente de saturación",
+  "a": "nMOS",
   "b": "",
-  "ov": 0.28,
+  "ov": 0.32,
   "halo": true,
-  "vista": "diodos",
-  "estado": "sim #dmode[1]"
+  "vista": "digital",
+  "estado": "sim"
  },
  {
-  "cv": "dc",
+  "cv": "dgc3",
   "k": "grafica",
-  "a": "contacto rectificante (Schottky)",
+  "a": "c4 = 0",
   "b": "",
-  "ov": 0.23,
+  "ov": 0.27,
   "halo": true,
-  "vista": "diodos",
-  "estado": "sim #dmode[2]"
+  "vista": "digital",
+  "estado": "sum"
  },
  {
-  "cv": "dg",
+  "cv": "dgc3",
   "k": "grafica",
-  "a": "I (mA)",
+  "a": "28 transistores",
   "b": "",
   "ov": 0.21,
   "halo": true,
-  "vista": "diodos",
-  "estado": "sim #dmode[1]"
- },
- {
-  "cv": "dg",
-  "k": "texto",
-  "a": "Schottky",
-  "b": "I (mA), área 0.1 mm²",
-  "ov": 0.03,
-  "vista": "diodos",
-  "estado": "sim #dmode[2]"
- },
- {
-  "cv": "stl",
-  "k": "texto",
-  "a": "1",
-  "b": "5",
-  "ov": 0.27,
-  "vista": "estadistica",
-  "estado": "sim #stype[2]"
- },
- {
-  "cv": "ds3c",
-  "k": "grafica",
-  "a": "óxido SiO₂",
-  "b": "",
-  "ov": 0.33,
-  "halo": true,
-  "vista": "hojas",
-  "estado": " #ds3m[2]"
- },
- {
-  "cv": "dsc",
-  "k": "grafica",
-  "a": "75 °C",
-  "b": "",
-  "ov": 0.26,
-  "halo": true,
-  "vista": "hojas",
-  "estado": "inicio"
- },
- {
-  "cv": "ds3c",
-  "k": "grafica",
-  "a": "ánodo (metal)",
-  "b": "",
-  "ov": 0.23,
-  "halo": true,
-  "vista": "hojas",
-  "estado": " #ds3m[2]"
+  "vista": "digital",
+  "estado": "sum"
  },
  {
   "cv": "qoxc",
@@ -189,6 +86,16 @@
   "ov": 0,
   "vista": "industria",
   "estado": "moore"
+ },
+ {
+  "cv": "z3c",
+  "k": "grafica",
+  "a": "compuertas (azul) y contactos (cobre)",
+  "b": "",
+  "ov": 0.82,
+  "halo": true,
+  "vista": "industria",
+  "estado": "zoom #z3lv[3]"
  },
  {
   "cv": "t3d",
@@ -211,14 +118,14 @@
   "estado": "t3"
  },
  {
-  "cv": "zoom",
+  "cv": "z3c",
   "k": "grafica",
-  "a": "caché",
+  "a": "compuerta metálica",
   "b": "",
-  "ov": 0.68,
-  "halo": null,
+  "ov": 0.69,
+  "halo": true,
   "vista": "industria",
-  "estado": "zoom"
+  "estado": "zoom #z3lv[4]"
  },
  {
   "cv": "t3d",
@@ -231,16 +138,6 @@
   "estado": "t3 #t3m[0]"
  },
  {
-  "cv": "zoom",
-  "k": "grafica",
-  "a": "E/S",
-  "b": "",
-  "ov": 0.65,
-  "halo": null,
-  "vista": "industria",
-  "estado": "zoom"
- },
- {
   "cv": "t3d",
   "k": "grafica",
   "a": "canal",
@@ -249,6 +146,16 @@
   "halo": true,
   "vista": "industria",
   "estado": "t3 #t3m[0]"
+ },
+ {
+  "cv": "z3c",
+  "k": "grafica",
+  "a": "aislante high-k",
+  "b": "",
+  "ov": 0.61,
+  "halo": true,
+  "vista": "industria",
+  "estado": "zoom #z3lv[4]"
  },
  {
   "cv": "t3d",
@@ -311,26 +218,6 @@
   "estado": "t3 #t3m[2]"
  },
  {
-  "cv": "zoom",
-  "k": "grafica",
-  "a": "núcleo",
-  "b": "",
-  "ov": 0.47,
-  "halo": null,
-  "vista": "industria",
-  "estado": "zoom"
- },
- {
-  "cv": "zoom",
-  "k": "grafica",
-  "a": "Átomos de silicio (≈ 1 nm)",
-  "b": "",
-  "ov": 0.44,
-  "halo": null,
-  "vista": "industria",
-  "estado": "zoom #zsl=max"
- },
- {
   "cv": "qoxc",
   "k": "grafica",
   "a": "SiO₂ en los últimos nodos planos",
@@ -339,6 +226,26 @@
   "halo": true,
   "vista": "industria",
   "estado": "moore"
+ },
+ {
+  "cv": "lic2",
+  "k": "grafica",
+  "a": "umbral del resist",
+  "b": "",
+  "ov": 0.41,
+  "halo": true,
+  "vista": "industria",
+  "estado": "lito"
+ },
+ {
+  "cv": "z3c",
+  "k": "grafica",
+  "a": "conexiones al exterior",
+  "b": "",
+  "ov": 0.41,
+  "halo": true,
+  "vista": "industria",
+  "estado": "zoom #z3lv[1]"
  },
  {
   "cv": "t3d",
@@ -351,6 +258,16 @@
   "estado": "t3"
  },
  {
+  "cv": "lic1",
+  "k": "grafica",
+  "a": "-1",
+  "b": "",
+  "ov": 0.37,
+  "halo": true,
+  "vista": "industria",
+  "estado": "lito #litool[5]"
+ },
+ {
   "cv": "t3d",
   "k": "grafica",
   "a": "óxido",
@@ -361,14 +278,24 @@
   "estado": "t3 #t3ex=max"
  },
  {
-  "cv": "zoom",
+  "cv": "z3c",
   "k": "grafica",
-  "a": "ancho de la vista ≈ 1 nm",
+  "a": "nanohoja de silicio",
   "b": "",
-  "ov": 0.31,
-  "halo": null,
+  "ov": 0.33,
+  "halo": true,
   "vista": "industria",
-  "estado": "zoom #zsl=max"
+  "estado": "zoom #z3lv[4]"
+ },
+ {
+  "cv": "lic1",
+  "k": "grafica",
+  "a": "+1",
+  "b": "",
+  "ov": 0.24,
+  "halo": true,
+  "vista": "industria",
+  "estado": "lito #litool[4]"
  },
  {
   "cv": "t3d",
@@ -381,179 +308,12 @@
   "estado": "t3 #t3ex=max"
  },
  {
-  "cv": "hero",
-  "k": "grafica",
-  "a": "● electrones",
-  "b": "",
-  "ov": 0.51,
-  "halo": null,
-  "vista": "inicio",
-  "estado": "inicio"
- },
- {
-  "cv": "hero",
-  "k": "grafica",
-  "a": "Arrastra para girar",
-  "b": "",
-  "ov": 0.43,
-  "halo": null,
-  "vista": "inicio",
-  "estado": "inicio"
- },
- {
-  "cv": "lz",
-  "k": "grafica",
-  "a": "Irradiancia 1000 W/m²",
-  "b": "",
-  "ov": 0.76,
-  "halo": true,
-  "vista": "luz",
-  "estado": "sim #lzmode[2]"
- },
- {
-  "cv": "lz",
-  "k": "grafica",
-  "a": "fuente",
-  "b": "",
-  "ov": 0.64,
-  "halo": true,
-  "vista": "luz",
-  "estado": "sim"
- },
- {
-  "cv": "b2dc",
-  "k": "grafica",
-  "a": "gap 5.96 eV",
-  "b": "",
-  "ov": 0.41,
-  "halo": true,
-  "vista": "mat2d",
-  "estado": "ban #b2dm[1]"
- },
- {
-  "cv": "b2dc",
-  "k": "grafica",
-  "a": "gap 1.66 eV",
-  "b": "",
-  "ov": 0.4,
-  "halo": true,
-  "vista": "mat2d",
-  "estado": "ban #b2dm[2]"
- },
- {
-  "cv": "m2dc",
-  "k": "grafica",
-  "a": "MoS₂ monocapa: ≈ 30 a 150, sin depender del grosor",
-  "b": "",
-  "ov": 0.23,
-  "halo": true,
-  "vista": "mat2d",
-  "estado": "fet"
- },
- {
-  "cv": "pg",
+  "cv": "lic1",
   "k": "texto",
-  "a": "n(E) y p(E) × 10¹⁰",
-  "b": "n(E) y p(E) × 10⁰",
+  "a": "lente: apertura NA = 0.40",
+  "b": "lente: apertura NA = 0.20",
   "ov": 1,
-  "vista": "portadores",
-  "estado": "sim #pz=min"
- },
- {
-  "cv": "lat",
-  "k": "grafica",
-  "a": "campo E",
-  "b": "",
-  "ov": 0.21,
-  "halo": true,
-  "vista": "red",
-  "estado": "sim #lE=min"
- },
- {
-  "cv": "tr",
-  "k": "grafica",
-  "a": "luz",
-  "b": "",
-  "ov": 0.56,
-  "halo": true,
-  "vista": "transporte",
-  "estado": "sim #tmode[3]"
- },
- {
-  "cv": "tr",
-  "k": "grafica",
-  "a": "detector",
-  "b": "",
-  "ov": 0.3,
-  "halo": true,
-  "vista": "transporte",
-  "estado": "sim #tmode[2]"
- },
- {
-  "cv": "tr",
-  "k": "grafica",
-  "a": "campo E ←",
-  "b": "",
-  "ov": 0.24,
-  "halo": true,
-  "vista": "transporte",
-  "estado": "sim #ttau=min"
- },
- {
-  "cv": "trp",
-  "k": "texto",
-  "a": ")",
-  "b": "portadores en exceso contra tiempo",
-  "ov": 1,
-  "vista": "transporte",
-  "estado": "sim #tmode[3]"
- },
- {
-  "cv": "trp",
-  "k": "texto",
-  "a": "D",
-  "b": "portadores en exceso contra tiempo",
-  "ov": 0.9,
-  "vista": "transporte",
-  "estado": "sim #tmode[3]"
- },
- {
-  "cv": "trp",
-  "k": "texto",
-  "a": "perfil Δn(x) · curva: e^(−x/L",
-  "b": "portadores en exceso contra tiempo",
-  "ov": 0.18,
-  "vista": "transporte",
-  "estado": "sim #tmode[3]"
- },
- {
-  "cv": "pnb",
-  "k": "grafica",
-  "a": "barrera 0.57 eV",
-  "b": "",
-  "ov": 0.31,
-  "halo": true,
-  "vista": "union",
-  "estado": "sim #paNA=min"
- },
- {
-  "cv": "pnb",
-  "k": "grafica",
-  "a": "barrera 0.03 eV",
-  "b": "",
-  "ov": 0.31,
-  "halo": true,
-  "vista": "union",
-  "estado": "sim #paV=max"
- },
- {
-  "cv": "pnb",
-  "k": "grafica",
-  "a": "barrera 0.81 eV",
-  "b": "",
-  "ov": 0.21,
-  "halo": true,
-  "vista": "union",
-  "estado": "sim #paNA=max"
+  "vista": "industria",
+  "estado": "lito #liNA=min"
  }
 ]

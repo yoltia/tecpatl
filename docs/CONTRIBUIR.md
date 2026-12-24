@@ -50,6 +50,14 @@ El menú, las tarjetas de inicio, la ruta, el conteo de avance y los números de
 
 `python3 tests/text_overlap.py` recorre todas las vistas, pestañas, modos y extremos de los deslizadores y reporta textos que se enciman entre sí, que caen sobre una gráfica o que se salen del canvas (`--ancho 390` revisa el tamaño de celular). Para etiquetas apiladas, como las de una familia de curvas, usa `L.spread(ys, separación, mín, máx)`, que las separa conservando su orden.
 
+## Controles que sí hacen algo
+
+`python3 tests/controls_check.py` mueve cada deslizador, grupo de opciones y casilla de cada vista y confirma que cambia algún canvas o alguna lectura. Hay excepciones esperadas: la casilla de residuos de un experimento sin mediciones, el filtro de la tabla periódica (cambia botones, no un canvas) y el avance automático de «Fabrica un MOSFET».
+
+## Páginas complementarias
+
+Para agregar una pestaña nueva a una página que ya tiene módulo, usa `L.sub('pagina', { init, frame })`: recibe `init` y `frame` junto con el módulo de la página (ejemplos: `m-lito.js`, `m-zoom3d.js`, `m-yield.js`, `m-mat3d.js`).
+
 ## Vistas en 3D
 
 `src/js/g3d.js` es un motor 3D mínimo sobre Canvas 2D (sin bibliotecas). Se arma una lista de primitivas y se dibuja:

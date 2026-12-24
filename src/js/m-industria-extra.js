@@ -241,7 +241,6 @@
       c3.addEventListener('pointermove', e => { if (!V.drag) return; V.yaw += (e.clientX - V.drag[0]) * 0.01; V.pitch = L.clamp(V.pitch + (e.clientY - V.drag[1]) * 0.01, 0.05, 1.3); V.drag = [e.clientX, e.clientY]; V.idle = 0; });
       c3.addEventListener('pointerup', () => V.drag = null);
       c3.style.touchAction = 'none';
-      L.range('#zsl', v => 'aumento ×' + L.pw(v * (ST[0].lv - ST[ST.length - 1].lv)), v => Z.v = ST[0].lv + v * (ST[ST.length - 1].lv - ST[0].lv));
       L.range('#qtox', v => v.toFixed(1) + ' nm', v => Q.tox = v);
       L.range('#qlg', v => v + ' nm', v => Q.Lg = v);
       L.range('#qphi', v => v.toFixed(2) + ' eV', v => Q.phi = v);

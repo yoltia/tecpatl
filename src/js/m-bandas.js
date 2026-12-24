@@ -111,7 +111,8 @@
         S.hit.forEach(p => { const dd = S.view === 'lev' ? (x > cvB._w * 0.55 ? Math.abs(p.y - y) : 99) : Math.hypot(p.x - x, p.y - y); if (dd < d) { d = dd; best = p; } });
         if (best) { S.sel = { b: best.b, j: best.j }; all(); }
       });
-      L.$$('#bsel button').forEach(b => b.addEventListener('click', () => { const [band, pos] = b.dataset.k.split('-'); S.sel = { b: band, j: pos === 'lo' ? 1 : S.N }; all(); }));
+      // el botón elegido se marca como los demás grupos de opciones
+      L.$$('#bsel button').forEach(b => b.addEventListener('click', () => { const [band, pos] = b.dataset.k.split('-'); S.sel = { b: band, j: pos === 'lo' ? 1 : S.N }; L.$$('#bsel button').forEach(x => x.setAttribute('aria-pressed', x === b)); all(); }));
     },
     start: all, resize: all
   });

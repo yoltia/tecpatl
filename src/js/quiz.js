@@ -163,6 +163,13 @@
       { t: 'Explica', q: 'En la región activa, ¿cómo están polarizadas las uniones?', o: ['Ambas en directa', 'Base-emisor en directa y base-colector en inversa', 'Ambas en inversa', 'Base-emisor en inversa y base-colector en directa'], a: 1, e: 'La unión de emisor inyecta electrones a la base; la de colector, en inversa, tiene un campo que los recoge.' },
       { t: 'Explica', q: 'Si β = 100 e I_B = 50 µA en la región activa, ¿cuánto vale I_E?', o: ['5 mA', '5.05 mA', '50 µA', '4.95 mA'], a: 1, e: 'I_C = β I_B = 5 mA e I_E = I_C + I_B = 5.05 mA.' }
     ],
+    digital: [
+      { t: 'Predice', q: 'Con la entrada quieta en 0 V, ¿cuánta corriente toma el inversor CMOS de la fuente?', o: ['La máxima', 'Prácticamente ninguna', 'La mitad de la máxima', 'Depende de la salida'], a: 1, e: 'Con 0 V el nMOS está apagado: no hay camino de V_DD a tierra. En reposo, CMOS casi no consume.' },
+      { t: 'Observa', q: '¿En qué tramo de la entrada conducen el pMOS y el nMOS a la vez?', o: ['Cerca de 0 V', 'Cerca de 1 V', 'Entre V_T y V_DD − V_T, alrededor de la mitad', 'Nunca'], a: 2, e: 'Entre 0.35 y 0.65 V los dos están encendidos: ahí aparece la corriente de corto circuito, el pico sombreado.' },
+      { t: 'Observa', q: 'En la compuerta NAND, ¿con qué entradas la salida es 0?', o: ['A = 0 y B = 0', 'Solo con A = 1 y B = 1', 'Con A = 1 o con B = 1', 'Nunca'], a: 1, e: 'Los nMOS están en serie: solo conectan la salida a tierra si los dos conducen.' },
+      { t: 'Explica', q: 'Si V_DD baja de 1.2 V a 0.8 V con la misma frecuencia y capacitancia, la potencia dinámica…', o: ['Baja a 2/3', 'Baja a menos de la mitad (≈ 44 %)', 'No cambia', 'Sube'], a: 1, e: 'P ∝ V_DD²: (0.8/1.2)² = 0.44.' },
+      { t: 'Explica', q: '¿Por qué un sumador de acarreo en cascada se vuelve lento con muchos bits?', o: ['Porque usa más voltaje', 'Porque cada bit espera el acarreo del anterior', 'Porque los transistores se calientan', 'Porque la suma binaria es inexacta'], a: 1, e: 'El acarreo atraviesa todos los bloques en secuencia; el tiempo crece con el número de bits.' }
+    ],
     fet: [
       { t: 'Predice', q: 'Un MOSFET de enriquecimiento con V_GS = 0. ¿Conduce?', o: ['Sí, al máximo', 'No: todavía no hay canal', 'Solo si V_DS es negativo', 'Conduce la mitad'], a: 1, e: 'Entre fuente y drenaje solo hay sustrato p: dos uniones espalda con espalda. El canal se crea al superar V_T.' },
       { t: 'Observa', q: 'Con V_GS fijo arriba de V_T, aumentas V_DS. ¿Qué hace I_D?', o: ['Crece sin límite', 'Crece y luego casi se estabiliza', 'Disminuye', 'Es siempre cero'], a: 1, e: 'Al principio el canal es una resistencia. Cuando V_DS alcanza V_GS − V_T el canal se estrangula junto al drenaje y la corriente se satura.' },
@@ -198,6 +205,12 @@
         return { q: `Emisor común: V_CC = ${VCC} V, R_C = ${RC} kΩ, β = ${b}, I_B = ${ib} µA. Calcula V_CE (supón región activa).`, u: 'V', ans, hint: 'V_CE = V_CC − I_C R_C, con I_C = βI_B. Si sale menor que 0.2 V, el transistor estaría saturado.', sol: `I_C = ${ic.toFixed(2)} mA; V_CE = ${VCC} − ${ic.toFixed(2)} × ${RC} = ${ans.toFixed(2)} V` }; },
       () => { const ic = pick([0.5, 1, 2, 5]), ans = ic / kT;
         return { q: `Un BJT opera con I_C = ${ic} mA a 300 K. ¿Cuál es su transconductancia?`, u: 'mA/V', ans, hint: 'g_m = I_C/V_T, con V_T = 25.85 mV.', sol: `g_m = ${ic} mA / 0.02585 V = ${ans.toFixed(1)} mA/V` }; }
+    ],
+    digital: [
+      () => { const C = pick([1, 2, 5]), V = pick([0.7, 0.8, 1.0]), f = pick([1, 2, 3]), al = pick([0.1, 0.15, 0.2]), ans = al * C * 1e-9 * V * V * f * 1e9;
+        return { q: `Un chip tiene una capacitancia conmutada total de ${C} nF, V_DD = ${V} V, reloj de ${f} GHz y factor de actividad α = ${al}. Calcula la potencia dinámica.`, u: 'W', ans, hint: 'P = α C V_DD² f.', sol: `P = ${al} × ${C}×10⁻⁹ × ${V}² × ${f}×10⁹ = ${ans.toFixed(3)} W` }; },
+      () => { const n = pick([8, 16, 32, 64]), t = pick([10, 15, 20]), ans = n * 2 * t;
+        return { q: `En un sumador de acarreo en cascada de ${n} bits, el acarreo tarda 2 retardos de compuerta en cruzar cada sumador completo, y cada retardo es de ${t} ps. ¿Cuánto tarda, en el peor caso, en estar lista la suma?`, u: 'ps', ans, hint: 'El peor caso es cuando el acarreo atraviesa todos los bits.', sol: `t = ${n} × 2 × ${t} ps = ${ans} ps` }; }
     ],
     fet: [
       () => { const idss = pick([8, 10, 12]), vp = pick([-3, -4, -5]), vgs = -pick([0.5, 1, 1.5, 2]), ans = idss * (1 - vgs / vp) ** 2;
@@ -235,19 +248,25 @@
     const list = Q[k];
     el.innerHTML = list.map((x, i) => `<div class="q" data-i="${i}"><p><b>${x.t}.</b> ${F(x.q)}</p><div class="opts">${x.o.map((o, j) => `<button type="button" data-j="${j}">${F(o)}</button>`).join('')}</div><div class="fb" hidden></div></div>`).join('') +
       `<div class="score"><span></span><button type="button" class="btn">Reintentar</button></div>`;
-    const sc = el.querySelector('.score span'), done = {};
+    // respuestas guardadas: al volver a la estación se ven contestadas, igual que las cuenta la bitácora
+    const KEY = 'lab-quiz-' + k, saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } })();
+    const sc = el.querySelector('.score span'), done = {}, picks = {};
     const upd = () => { const n = Object.keys(done).length, ok = Object.values(done).filter(Boolean).length; L.prog && L.prog(k, ok, n, list.length); sc.textContent = n ? `${ok} de ${n} correctas` + (n === list.length ? (ok === n ? '. ¡Excelente!' : '. Revisa las explicaciones y vuelve a intentar.') : '') : `${list.length} preguntas`; };
-    el.addEventListener('click', ev => {
+    el.onclick = ev => {   // se reemplaza (no se acumula) al reintentar
       const b = ev.target.closest('.opts button');
       if (b) {
         const qd = b.closest('.q'), i = +qd.dataset.i; if (i in done) return;
-        const j = +b.dataset.j, x = list[i], ok = j === x.a; done[i] = ok;
+        answer(qd, i, +b.dataset.j); try { localStorage.setItem(KEY, JSON.stringify(picks)); } catch (e) { } upd(); return;
+      }
+      if (ev.target.closest('.score button')) { try { localStorage.removeItem(KEY); } catch (e) { } L.prog && L.prog(k, 0, 0, list.length, true); quiz(k); }
+    };
+    function answer(qd, i, j) {
+        const x = list[i], ok = j === x.a; done[i] = ok; picks[i] = j;
         qd.querySelectorAll('.opts button').forEach((bb, jj) => { bb.disabled = true; if (jj === x.a) bb.className = 'ok'; else if (jj === j) bb.className = 'no'; });
         const fb = qd.querySelector('.fb'); fb.hidden = false; fb.className = 'fb ' + (ok ? 'ok' : 'no');
-        fb.innerHTML = `<b>${ok ? 'Correcto.' : 'No exactamente.'}</b> ${F(x.e)}`; upd(); return;
-      }
-      if (ev.target.closest('.score button')) { quiz(k); }
-    });
+        fb.innerHTML = `<b>${ok ? 'Correcto.' : 'No exactamente.'}</b> ${F(x.e)}`;
+    }
+    Object.entries(saved).forEach(([i, j]) => { const qd = el.querySelector(`.q[data-i="${i}"]`); if (qd && list[+i] && +j < list[+i].o.length) answer(qd, +i, +j); });
     upd();
   }
   function probs(k) {
@@ -273,10 +292,13 @@
       if (isNaN(v)) { fb.className = 'fb no'; fb.innerHTML = 'Escribe un número, por ejemplo 2.5e15.'; return; }
       const ok = x.tolA ? Math.abs(v - x.ans) <= x.tolA : Math.abs(v - x.ans) <= Math.abs(x.ans) * (x.tol || 0.03);
       const mag = !ok && x.ans > 0 && v > 0 && Math.abs(Math.log10(v / x.ans)) > 0.9 ? ' Revisa el orden de magnitud y las unidades.' : '';
+      if (ok) L.probSolved && L.probSolved(k, +d.dataset.i, P[k].length);
       fb.className = 'fb ' + (ok ? 'ok' : 'no');
       fb.innerHTML = ok ? '<b>Correcto.</b> ' + F(x.sol) : '<b>Todavía no.</b> Revisa tus cuentas.' + mag + ' Puedes pedir una pista.';
     }
   });
   document.addEventListener('keydown', ev => { if (ev.key === 'Enter' && ev.target.matches('.prob input')) ev.target.closest('.prob').querySelector('[data-a=chk]').click(); });
+  // problemas resueltos: cuántos distintos de cada estación se han contestado bien (los datos cambian, el problema es el mismo)
+  L.probSolved = (k, i, t) => { try { const all = JSON.parse(localStorage.getItem('lab-probs') || '{}'), r = all[k] || { s: [], t }; if (!r.s.includes(i)) r.s.push(i); r.t = t; all[k] = r; localStorage.setItem('lab-probs', JSON.stringify(all)); } catch (e) { } };
   L.reg('quiz', { init() { Object.keys(Q).forEach(k => { quiz(k); probs(k); }); } });
 })();

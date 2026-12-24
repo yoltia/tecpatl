@@ -20,7 +20,13 @@
     if (ov <= 0) return 1e-9 * Math.exp(ov / 0.09);
     return (VDS < ov ? K * (2 * ov * VDS - VDS * VDS) : K * ov * ov) * (1 + 0.01 * VDS);
   }
-  L.phys.ds = { diodeV, IR, beta, bjtIc, mosId };
+  // IRF540N: misma ley cuadrática a escala de potencia: V_T típico 3.0 V (hoja: 2 a 4 V), K = 2 A/V² ⇒ r_DS(on) ≈ 1/(2K·ov) ≈ 36 mΩ a 10 V
+  function powId(VGS, VDS, Tc) {
+    const VT = 3.0 - 0.004 * (Tc - 25), K = 2.0 * ((Tc + 273.15) / 298.15) ** -1.5, ov = VGS - VT;
+    if (ov <= 0) return 1e-7 * Math.exp(ov / 0.09);
+    return (VDS < ov ? K * (2 * ov * VDS - VDS * VDS) : K * ov * ov) * (1 + 0.005 * VDS);
+  }
+  L.phys.ds = { diodeV, IR, beta, bjtIc, mosId, powId };
 
   /* ---------- datos de las hojas (valores del fabricante) ---------- */
   const DEV = {
@@ -46,7 +52,7 @@
         ['C_D', 'Capacitancia del diodo', '', '', '4', 'pF', 'V_R = 0 V, f = 1 MHz', 'La zona de agotamiento es un capacitor de placas separadas por W; si W crece con V_R, C_D baja.', 'diodos'],
         ['t_rr', 'Tiempo de recuperación inversa', '', '', '8', 'ns', 'I_F = I_R = 10 mA, i_R = 1 mA', 'Tiempo para retirar los portadores minoritarios almacenados al pasar de directa a inversa. Es lo que lo hace "rápido".', 'transporte']
       ],
-      src: 'Vishay 1N4148, documento 81857.'
+      pdf: 'https://www.vishay.com/docs/81857/1n4148.pdf', src: 'Vishay 1N4148, documento 81857.'
     },
     '2N2222A': {
       t: 'Transistor bipolar NPN de propósito general', mk: 'onsemi (P2N2222A)', pkg: 'TO-92', st: 'bjt',
@@ -67,7 +73,7 @@
         ['V_BE(sat)', 'Saturación base-emisor', '0.6', '', '1.2', 'V', 'I_C = 150 mA, I_B = 15 mA', 'Es el voltaje de una unión PN en directa, más la caída en la resistencia de la base.', 'union'],
         ['f_T', 'Frecuencia de transición', '300', '', '', 'MHz', 'I_C = 20 mA, V_CE = 20 V, f = 100 MHz', 'Frecuencia a la que la ganancia cae a 1: depende del tiempo que tardan los electrones en cruzar la base.', 'transporte']
       ],
-      src: 'onsemi P2N2222A/D; f_T de la hoja de datos de Fairchild 2N2222.'
+      pdf: 'https://www.onsemi.com/pdf/datasheet/p2n2222a-d.pdf', src: 'onsemi P2N2222A/D; f_T de la hoja de datos de Fairchild 2N2222.'
     },
     '2N7000': {
       t: 'MOSFET de canal n, enriquecimiento', mk: 'onsemi', pkg: 'TO-92', st: 'fet',
@@ -90,7 +96,30 @@
         ['C_iss', 'Capacitancia de entrada', '', '', '60', 'pF', 'V_DS = 25 V, V_GS = 0, f = 1 MHz', 'La compuerta y el canal forman un capacitor a través del óxido: hay que cargarlo para encender.', 'fet'],
         ['t_on', 'Tiempo de encendido', '', '', '10', 'ns', 'V_DD = 15 V, I_D = 500 mA, R_G = 25 Ω', 'Lo que tarda en cargarse la capacitancia de compuerta.', null]
       ],
-      src: 'onsemi 2N7000/D.'
+      src: 'onsemi 2N7000/D.', doc: 'Busca el documento 2N7000/D en onsemi.com.'
+    },
+    'IRF540N': {
+      t: 'MOSFET de potencia de canal n (HEXFET)', mk: 'Infineon (antes International Rectifier)', pkg: 'TO-220AB', st: 'fet',
+      max: [
+        ['V_DSS', 'Voltaje drenaje-fuente', '100', 'V', '', 'Lo aguanta la capa n⁻ gruesa del chip vertical: mira «El chip por dentro».', 'fet'],
+        ['V_GS', 'Voltaje compuerta-fuente', '±20', 'V', '', 'Igual que en el 2N7000: el óxido de compuerta se perfora si se excede.', 'industria'],
+        ['I_D', 'Corriente de drenaje continua', '33', 'A', 'T_C = 25 °C, V_GS = 10 V', 'Con la carcasa a 25 °C, lo que exige un buen disipador. Sin disipador el límite real es mucho menor.', 'fet'],
+        ['I_D', 'Corriente de drenaje continua', '23', 'A', 'T_C = 100 °C', 'Al calentarse sube la resistencia del canal y baja la corriente permitida.', null],
+        ['I_DM', 'Corriente pulsada', '110', 'A', '', 'Pulsos breves, limitados por la temperatura de la unión.', null],
+        ['P_D', 'Disipación', '130', 'W', 'T_C = 25 °C; baja 0.87 W por °C', 'Solo con la carcasa a 25 °C. La resistencia térmica unión-carcasa es 1.15 °C/W; sin disipador, unión-ambiente es 62 °C/W: unos 2 W bastan para llegar al límite.', null],
+        ['T_J', 'Temperatura de la unión', '−55 a 175', '°C', '', '', null]
+      ],
+      el: [
+        ['V_(BR)DSS', 'Ruptura drenaje-fuente', '100', '', '', 'V', 'V_GS = 0, I_D = 250 µA', 'Avalancha en la unión del cuerpo p con la capa de deriva n⁻.', 'union'],
+        ['r_DS(on)', 'Resistencia de encendido', '', '', '44', 'mΩ', 'V_GS = 10 V, I_D = 16 A', 'Cien veces menor que la del 2N7000: el chip tiene miles de celdas en paralelo (la «hexagonal» de HEXFET).', 'fet'],
+        ['V_GS(th)', 'Voltaje umbral', '2.0', '', '4.0', 'V', 'V_DS = V_GS, I_D = 250 µA', 'Necesita unos 10 V para encender por completo: un microcontrolador de 3.3 V no basta (para eso existen las versiones «nivel lógico»).', 'fet'],
+        ['g_fs', 'Transconductancia', '21', '', '', 'S', 'V_DS = 50 V, I_D = 16 A', 'Cada volt extra en la compuerta suma unos 20 A.', 'fet'],
+        ['I_DSS', 'Fuga de drenaje', '', '', '25', 'µA', 'V_DS = 100 V, V_GS = 0', 'Corriente inversa de la unión cuerpo-deriva, mucho mayor que en el 2N7000 porque el área es enorme.', 'union'],
+        ['I_GSS', 'Fuga de compuerta', '', '', '100', 'nA', 'V_GS = 20 V', 'El óxido sigue aislando: nanoamperes aun con 33 A en el canal.', 'industria'],
+        ['Q_g', 'Carga total de compuerta', '', '', '71', 'nC', 'I_D = 16 A, V_DS = 80 V, V_GS = 10 V', 'La compuerta es un capacitor grande: para conmutar rápido hay que meterle y sacarle esta carga, por eso se usan manejadores de compuerta.', 'fet'],
+        ['t_d(on)', 'Retardo de encendido', '', '11', '', 'ns', 'V_DD = 50 V, I_D = 16 A, R_G = 5.1 Ω', 'Lo que tarda la compuerta en llegar al umbral.', null]
+      ],
+      src: 'International Rectifier/Infineon IRF540N, PD-91341B.', doc: 'Busca IRF540NPBF en infineon.com.'
     }
   };
   const S = { dev: '1N4148', T: 25, x: 0.5, y: 0.3, row: null };
@@ -98,7 +127,7 @@
   let cv;
   function tables() {
     const d = DEV[S.dev], row = (r, i, kind) => `<tr data-r="${kind}${i}" class="${S.row === kind + i ? 'on' : ''}"><td><b>${sub(r[0])}</b></td><td>${r[1]}</td>`;
-    L.$('#dshead').innerHTML = `<div><small>${d.mk}</small><h3>${S.dev}</h3><p>${d.t} · encapsulado ${d.pkg}</p></div><a class="btn" href="#${d.st}">Estación relacionada</a>`;
+    L.$('#dshead').innerHTML = `<div><small>${d.mk}</small><h3>${S.dev}</h3><p>${d.t} · encapsulado ${d.pkg}</p></div><div class="row" style="gap:8px">${d.pdf ? `<a class="btn" href="${d.pdf}" target="_blank" rel="noopener">Hoja oficial (PDF)</a>` : `<span class="note">${d.doc || ''}</span>`}<a class="btn" href="#${d.st}">Estación relacionada</a></div>`;
     L.$('#dsmax').innerHTML = '<thead><tr><th>Símbolo</th><th>Parámetro</th><th>Valor</th><th>Condición</th></tr></thead><tbody>' + d.max.map((r, i) => row(r, i, 'm') + `<td class="num">${r[2]} ${r[3]}</td><td class="cond">${sub(r[4])}</td></tr>`).join('') + '</tbody>';
     L.$('#dsel').innerHTML = '<thead><tr><th>Símbolo</th><th>Parámetro</th><th>Mín.</th><th>Típ.</th><th>Máx.</th><th>Unidad</th><th>Condición de prueba</th></tr></thead><tbody>' + d.el.map((r, i) => row(r, i, 'e') + `<td class="num">${r[2] || '—'}</td><td class="num">${r[3] || '—'}</td><td class="num">${r[4] || '—'}</td><td>${r[5]}</td><td class="cond">${sub(r[6])}</td></tr>`).join('') + '</tbody>';
     L.$('#dssrc').textContent = 'Fuente: ' + d.src + ' Las curvas de arriba son típicas, calculadas con los modelos del laboratorio; los valores de las tablas son los garantizados por el fabricante.';
@@ -142,6 +171,17 @@
       L.spread(cl.map(q => q[1]), 13, y1 + 8, y0 - 6).forEach((y, i) => L.text(c, cl[i][0], X(44), y, pal.cb, 10, 'right'));
       const VCE = S.x * 44, IB = (0.02 + S.y * 2.0) * 1e-3, Ic = bjtIc(IB, VCE), P = VCE * Ic; L.dot(c, X(VCE), Y(Math.min(Ic, IM)), 7, '#f2b84b', pal.panel, 2);
       out.innerHTML = `<div><span>Punto de operación</span><b>${VCE.toFixed(1)} V, ${(Ic * 1e3).toFixed(0)} mA</b></div><div><span>β en este punto</span><b>${(Ic / IB).toFixed(0)}</b></div><div><span>Potencia</span><b class="${P > PD ? 'bad' : ''}">${(P * 1e3).toFixed(0)} mW de ${(PD * 1e3).toFixed(0)}</b></div><div><span>¿Dentro del área segura?</span><b class="${P > PD || Ic > 0.6 || VCE > 40 ? 'bad' : ''}">${P > PD || Ic > 0.6 || VCE > 40 ? 'No' : 'Sí'}</b></div>`;
+    } else if (S.dev === 'IRF540N') {
+      const VM = 20, IM = 60, X = V => x0 + V / VM * (x1 - x0), Y = I => y0 - I / IM * (y0 - y1), PD = Math.max(0, 130 - 0.87 * Math.max(0, S.T - 25)), IDM = Math.max(0, 33 - (33 - 23) * Math.max(0, S.T - 25) / 75);
+      axes(c, x0, x1, y0, y1, 'V_DS (V)', 'I_D (A)', [0, 5, 10, 15, 20].map(v => [X(v), v]), [0, 20, 40, 60].map(i => [Y(i), i]));
+      c.fillStyle = 'rgba(13,138,122,.08)'; c.beginPath(); c.moveTo(X(0), Y(0)); c.lineTo(X(0), Y(IDM)); for (let V = PD / IDM; V <= VM; V += 0.1) c.lineTo(X(V), Y(Math.min(IDM, PD / V))); c.lineTo(X(VM), Y(0)); c.closePath(); c.fill();
+      L.line(c, X(0), Y(IDM), X(VM), Y(IDM), pal.vb, 1.5, [5, 4]); L.text(c, `I_D máx. ${IDM.toFixed(0)} A (T_C = ${S.T} °C)`, X(VM * 0.5), Y(IDM) - 8, pal.vb, 11, 'center', 600);
+      c.beginPath(); let f = true; for (let V = PD / IM; V <= VM; V += 0.1) { const y = Y(Math.min(IM, PD / V)); f ? c.moveTo(X(V), y) : c.lineTo(X(V), y); f = false; } c.strokeStyle = pal.vb; c.lineWidth = 2; c.stroke();
+      L.text(c, `P_D = ${PD.toFixed(0)} W con disipador`, X(Math.min(VM - 2, PD / 12)) + 6, Y(12) - 8, pal.vb, 11, 'left', 700);
+      const cl = []; [4, 4.5, 5, 5.5, 6].forEach(vg => { c.beginPath(); for (let V = 0; V <= VM; V += 0.05) { const I = powId(vg, V, S.T); V === 0 ? c.moveTo(X(V), Y(Math.min(I, IM))) : c.lineTo(X(V), Y(Math.min(I, IM))); } c.strokeStyle = pal.cb; c.lineWidth = 1.8; c.stroke(); cl.push([`V_GS = ${vg} V`, Y(Math.min(IM, powId(vg, VM, S.T))) + 12]); });
+      L.spread(cl.map(q => q[1]), 13, y1 + 8, y0 - 6).forEach((y, i) => L.text(c, cl[i][0], X(VM) - 4, y, pal.cb, 10, 'right'));
+      const VDS = S.x * VM, VGS = 3 + S.y * 4, I = powId(VGS, VDS, S.T), P = VDS * I, Ron = 1 / (2 * 2.0 * ((S.T + 273.15) / 298.15) ** -1.5 * (10 - (3.0 - 0.004 * (S.T - 25)))); L.dot(c, X(VDS), Y(Math.min(I, IM)), 7, '#f2b84b', pal.panel, 2);
+      out.innerHTML = `<div><span>Punto de operación</span><b>V<sub>GS</sub> = ${VGS.toFixed(2)} V, V<sub>DS</sub> = ${VDS.toFixed(1)} V, ${I.toFixed(1)} A</b></div><div><span>r<sub>DS(on)</sub> típico a 10 V</span><b>${(Ron * 1e3).toFixed(0)} mΩ (hoja: ≤ 44)</b></div><div><span>Potencia</span><b class="${P > PD ? 'bad' : ''}">${P.toFixed(1)} W de ${PD.toFixed(0)}</b></div><div><span>T de la unión (carcasa a ${S.T} °C)</span><b class="${S.T + P * 1.15 > 175 ? 'bad' : ''}">${(S.T + P * 1.15).toFixed(0)} °C</b></div>`;
     } else {
       const VM = 20, IM = 0.6, X = V => x0 + V / VM * (x1 - x0), Y = I => y0 - I / IM * (y0 - y1), PD = Math.max(0, 0.35 - 0.0028 * Math.max(0, S.T - 25));
       axes(c, x0, x1, y0, y1, 'V_DS (V)', 'I_D (mA)', [0, 5, 10, 15, 20].map(v => [X(v), v]), [0, 0.2, 0.4, 0.6].map(i => [Y(i), (i * 1e3).toFixed(0)]));
@@ -157,13 +197,13 @@
     }
   }
   function labels() {
-    const L1 = { '1N4148': ['Corriente directa', 'Fuga inversa (sin uso)'], '2N2222A': ['V_CE', 'I_B'], '2N7000': ['V_DS', 'V_GS'] }[S.dev];
+    const L1 = { '1N4148': ['Corriente directa', 'Fuga inversa (sin uso)'], '2N2222A': ['V_CE', 'I_B'], '2N7000': ['V_DS', 'V_GS'], 'IRF540N': ['V_DS', 'V_GS'] }[S.dev];
     L.$('#dsxl').innerHTML = sub(L1[0]); L.$('#dsyl').innerHTML = sub(L1[1]); L.$('#dsyc').hidden = S.dev === '1N4148';
   }
   L.reg('hojas', {
     init() {
       cv = L.$('#dsc');
-      const defaults = { '1N4148': [0.5, 0.3], '2N2222A': [0.12, 0.15], '2N7000': [0.15, 0.25] };
+      const defaults = { '1N4148': [0.5, 0.3], '2N2222A': [0.12, 0.15], '2N7000': [0.15, 0.25], 'IRF540N': [0.1, 0.3] };
       const setDef = () => { const [x, y] = defaults[S.dev]; [['#dsx', x], ['#dsy', y]].forEach(([id, v]) => { const r = L.$(id); r.value = v; r.dispatchEvent(new Event('input')); }); };
       L.chips('#dsdev', Object.keys(DEV).map(k => [k, k]), S.dev, v => { S.dev = v; S.row = null; tables(); labels(); setDef(); if (L.ds3d) L.ds3d.set(v); });
       if (L.ds3d) { L.ds3d.init(); L.ds3d.set(S.dev); }

@@ -80,6 +80,7 @@
     ROWS.forEach((r, p) => r.split(',').forEach((s, g) => { if (!s) return; h += cell(s, p + 1, g + 1); }));
     FROWS.forEach((r, k) => r.split(',').forEach((s, i) => { h += cell(s, 9 + k, 4 + i); }));
     box.innerHTML = h;
+    if (L.mat3d) L.mat3d.set(T.sel);
   }
   function cell(s, row, col) {
     if (s === '*' || s === '**') return `<div class="pte star" style="grid-row:${row};grid-column:${col}">${s === '*' ? '57–71' : '89–103'}</div>`;
@@ -91,7 +92,7 @@
     const box = L.$('#ptcard'); if (!box) return;
     const [a, b] = T.sel;
     const one = s => { const inf = INFO[s], v = valence(s); return `<div class="ptel"><div class="ptbig"><small>${Z[s]}</small><b>${s}</b></div><div><h3>${inf ? inf[0] : 'Elemento ' + s}</h3>${v ? `<p class="note">${v} electrones de valencia</p>` : ''}${inf ? '<p>' + inf[1].map(k => `<span class="ptag" style="--c:${CAT[k][1]}">${CAT[k][0]}</span>`).join(' ') + '</p><p>' + inf[2] + '</p>' + (inf[3] ? `<p><a href="#${inf[3]}">Ver en el laboratorio</a></p>` : '') : '<p class="note">Sin un papel destacado en este laboratorio.</p>'}</div></div>`; };
-    if (!a) { box.innerHTML = '<p class="note">Toca un elemento para ver su papel en los semiconductores. Toca dos (por ejemplo, Ga y As) para formar un compuesto.</p>'; return; }
+    if (!a) { box.innerHTML = '<p class="note">Toca un elemento para ver su papel en los semiconductores. Toca dos (por ejemplo, Ga y As) para formar un compuesto.</p>'; if (L.mat3d) L.mat3d.set([]); return; }
     let h = one(a);
     if (b) {
       h += one(b);

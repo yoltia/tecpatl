@@ -1,6 +1,6 @@
 <section class="mod" id="v-produccion">
 <div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="17"/><path d="M13 20h22M11 27h26M13 34h22M19 10v32M29 10v32" opacity=".5"/><path d="M24 2v14" stroke-width="3"/></svg></div><div><small>De la física a la industria</small><h2>Prueba eléctrica de producción</h2><p class="lead">Una fábrica no mide un diodo: mide millones. En la etapa de prueba, un probador toca cada dado de la oblea, mide sus parámetros y decide en milisegundos si pasa. Aquí manejas esa línea: el proceso, la contaminación, los defectos, el instrumento y los límites de prueba.</p><p class="guide"><b>Pregunta guía.</b> ¿Cómo se garantiza que un componente cumple su hoja de datos, si cada uno sale un poco distinto?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Leer los límites eléctricos de una hoja de datos y convertirlos en un programa de prueba.</li><li>Calcular el rendimiento, el índice de capacidad C<sub>pk</sub> y el rendimiento por defectos de Poisson.</li><li>Explicar con física de semiconductores de dónde sale la variación de V<sub>F</sub>, I<sub>R</sub> y V<sub>BR</sub>.</li><li>Elegir una banda de guarda que equilibre escapes y sobre-rechazo.</li></ul></details></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Línea de prueba</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
+<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Línea de prueba</button><button type="button" role="tab" data-t="yld" aria-selected="false">Rendimiento y costo</button><button type="button" role="tab" data-t="flujo" aria-selected="false">El camino de una oblea</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
 
 <div class="pane" data-p="sim">
 <div class="lab"><figure><canvas id="prw" aria-label="Mapa de la oblea: cada cuadro es un dado, coloreado según el resultado de la prueba"></canvas><figcaption><span class="binleg"><i style="background:#0d8a7a"></i>Pasa <i style="background:#2b2f36"></i>Abierto o corto <i style="background:#c9822b"></i>Bin 3 <i style="background:#a8327f"></i>Bin 4 <i style="background:#c1121f"></i>Bin 5</span></figcaption></figure>
@@ -30,9 +30,54 @@
 </div>
 </div>
 
+<div class="pane" data-p="yld" hidden>
+<div class="theory lito-intro"><p>Antes de la prueba que viste en «Línea de prueba» hay una pregunta más básica: ¿cuántos chips salen de una oblea y cuántos sirven? Durante la fabricación caen partículas y defectos al azar; un solo defecto en el lugar equivocado inutiliza el chip completo. Por eso los chips grandes son caros dos veces: caben menos en la oblea <i>y</i> es más probable que les toque un defecto.</p></div>
+<div class="lab"><figure><canvas id="ylc" aria-label="Oblea con chips buenos y defectuosos"></canvas><figcaption>Cada punto negro es un defecto puesto al azar (proceso de Poisson). Un chip con al menos un defecto se descarta. Los chips de la orilla que no caben completos no se cuentan.</figcaption></figure>
+<div class="side">
+<div class="ctl"><label><span>Diámetro de la oblea</span></label><div class="chips" id="ylD"></div></div>
+<div class="ctl"><label for="ylA"><span>Área de cada chip</span> <output id="ylAo"></output></label><input type="range" id="ylA" min="1" max="2.9" step="0.01" value="2"></div>
+<div class="ctl"><label for="ylD0"><span>Densidad de defectos D₀</span> <output id="ylD0o"></output></label><input type="range" id="ylD0" min="0.01" max="1" step="0.01" value="0.1"></div>
+<div class="ctl"><label for="ylC"><span>Costo de la oblea procesada</span> <output id="ylCo"></output></label><input type="range" id="ylC" min="2000" max="20000" step="500" value="10000"></div>
+<div class="ctl"><label><span>Diseño</span></label><div class="chips" id="ylK"></div></div>
+<div class="row"><button type="button" class="btn" id="ylnew">Otra oblea</button></div>
+<div class="read" id="ylr"></div><div class="verdict" id="ylv"></div>
+<p class="hint">Sube el área del chip a unos 600 mm², del tamaño de un procesador gráfico grande, y mira cómo se desploma el rendimiento. Luego pártelo en 4 chiplets: así es como se fabrican hoy muchos procesadores de servidor.</p>
+</div></div>
+<div class="theory">
+<h3>¿Por qué cae tan rápido el rendimiento?</h3>
+<p>Si los defectos caen al azar con densidad D₀ (defectos por cm²), un chip de área A recibe en promedio λ = A·D₀ defectos. La probabilidad de que no reciba ninguno es la del cero en una distribución de Poisson:</p>
+<p>\[ Y = e^{-A D_0} \]</p>
+<p>Duplicar el área no reduce el rendimiento a la mitad: lo eleva al cuadrado. Con D₀ = 0.1 /cm², un chip de 1 cm² sale bien el 90 % de las veces; uno de 6 cm², solo el 55 %. En la realidad los defectos no se reparten parejos (se agrupan), y el modelo de Murphy, \(Y = [(1-e^{-AD_0})/(AD_0)]^2\), predice algo más de rendimiento para chips grandes. Un proceso maduro y bien controlado llega a D₀ ≈ 0.05 a 0.1 /cm²; uno nuevo empieza bastante más arriba.</p>
+<h3>Cuántos caben</h3>
+<p>Un chip cuadrado de área A en una oblea de diámetro d deja huecos en la orilla. Una aproximación muy usada es \(N \approx \pi (d/2)^2/A - \pi d/\sqrt{2A}\): el primer término es el área de la oblea entre la del chip; el segundo descuenta los que la orilla corta. La simulación cuenta los que caben completos en la rejilla, que es lo que se hace en la práctica.</p>
+<h3>Chiplets</h3>
+<p>Si un chip grande se divide en piezas que se prueban antes de armarse (<i>known good die</i>), un defecto solo cuesta una pieza pequeña. El silicio sale más barato, a cambio de un encapsulado avanzado que las conecte con miles de conexiones finas. Es una de las razones por las que el encapsulado se volvió parte central de la industria.</p>
+<div class="limits"><h3>Modelo y límites</h3><p>Defectos puntuales independientes y uniformes; todos matan el chip donde caen (en realidad solo una fracción cae en zonas críticas, y la memoria se repara con filas de repuesto). No incluye fallas paramétricas, que son las que detecta la «Línea de prueba», ni el rendimiento del encapsulado. El costo de la oblea es ilustrativo: va de unos miles de dólares en nodos maduros a cerca de veinte mil en los más avanzados.</p><p class="refs">C. H. Stapper, «Fact and fiction in yield modeling», Microelectron. J. 20, 129 (1989); B. T. Murphy, Proc. IEEE 52, 1537 (1964); J. D. Plummer, M. D. Deal y P. B. Griffin, <i>Silicon VLSI Technology</i> (Prentice Hall, 2000).</p></div>
+</div>
+</div>
+<div class="pane" data-p="flujo" hidden>
+<div class="theory">
+<h3>De la arena al chip encapsulado</h3>
+<p>Un procesador moderno pasa por más de mil pasos de fabricación y unas doce semanas dentro de la fábrica, sin contar el encapsulado. Este es el camino completo, en orden. Cada etapa tiene su propia industria, y en varias de ellas México ya participa o puede hacerlo.</p>
+<ol class="flow">
+<li><b>Silicio ultrapuro</b><span>El cuarzo se reduce a silicio metalúrgico y se purifica hasta tener menos de un átomo extraño por cada mil millones (nueve nueves). Del silicio fundido se jala un lingote monocristalino de 300 mm de diámetro (método de Czochralski), con el dopado de fondo ya incluido.</span><em>semanas</em></li>
+<li><b>Obleas</b><span>El lingote se corta en discos de 0.775 mm con sierras de hilo, se pule hasta quedar plano a nivel atómico y se limpia. Para algunos dispositivos se crece encima una capa epitaxial.</span><em>días</em></li>
+<li><b>Transistores (FEOL)</b><span>Ciclos de oxidación o depósito, <a href="#industria">fotolitografía</a>, grabado, implantación de dopantes y recocido. Aquí se forman los pozos, las aletas o nanohojas, las compuertas y las fuentes y drenadores. Es la parte con las capas más finas y caras.</span><em>≈ 5 semanas</em></li>
+<li><b>Contactos (MOL)</b><span>Pequeños tapones de tungsteno o cobalto unen los transistores con la primera capa de metal.</span><em>≈ 1 semana</em></li>
+<li><b>Interconexiones (BEOL)</b><span>Más de diez niveles de pistas de cobre aisladas con dieléctricos de baja permitividad, hechas por el proceso damasceno: se graba la zanja, se llena de cobre y se pule el excedente.</span><em>≈ 5 semanas</em></li>
+<li><b>Prueba en oblea</b><span>Una tarjeta de agujas toca cada chip y lo mide: la <a href="#produccion">línea de prueba</a> de esta estación. Los malos se marcan; el mapa de buenos y malos se ve como en «Rendimiento y costo».</span><em>horas</em></li>
+<li><b>Corte y encapsulado</b><span>La oblea se adelgaza y se corta en chips. Cada uno se pega a un sustrato, se conecta con hilos o con microesferas de soldadura y se encapsula. En encapsulado avanzado se apilan o se ponen lado a lado varios chiplets.</span><em>días</em></li>
+<li><b>Prueba final</b><span>El chip encapsulado se vuelve a probar, a veces a alta temperatura durante horas (burn-in) para eliminar los que fallarían pronto, y se clasifica por velocidad y consumo.</span><em>horas a días</em></li>
+</ol>
+<p>Las etapas 7 y 8, encapsulado y prueba, son las de mano de obra más especializada fuera de la fábrica de obleas. Son el punto de entrada natural para regiones con industria manufacturera fuerte, como el norte de México: ver <a href="#coahuila">Semiconductores en Coahuila</a>.</p>
+<p class="refs">J. D. Plummer, M. D. Deal y P. B. Griffin, <i>Silicon VLSI Technology</i> (Prentice Hall, 2000); SIA y BCG, «Strengthening the Global Semiconductor Supply Chain» (2021).</p>
+</div>
+</div>
 <div class="pane" data-p="preg" hidden><p class="hint">Responde con la línea de prueba a la mano: cuando una pregunta diga "Observa", cambia a esa pestaña, compruébalo y regresa.</p><div class="quiz" id="q-produccion"></div></div>
 <div class="pane" data-p="prob" hidden><div class="probs" id="p-produccion"></div></div>
 <div class="pane" data-p="teo" hidden><div class="theory">
+<div class="nutshell"><small>En pocas palabras</small><h3>Miles de chips, ninguno igual</h3><p>Los chips de una misma oblea salen ligeramente distintos: el dopado, los grosores y las dimensiones varían un poco de un lugar a otro. Por eso cada chip se mide y se compara con los límites de la hoja de datos antes de venderse. La estadística (promedio, desviación estándar y el índice C<sub>pk</sub>) dice qué tan lejos está el proceso de producir piezas fuera de especificación. Fabricar bien no es lograr un chip perfecto, sino lograr millones casi iguales.</p><p class="ncav"><b>Ojo:</b> El simulador conoce el valor verdadero de cada chip; en la fábrica solo se conoce lo que mide la prueba, que también tiene error.</p></div>
+
 <h3>De la hoja de datos al programa de prueba</h3>
 <p>La hoja de datos es una promesa: cada pieza vendida cumple sus límites. El fabricante la cumple midiendo cada dado. Para el 1N4148 (Vishay) se garantiza \(V_F \le 1\ \text{V}\) a 10 mA, \(I_R \le 25\ \text{nA}\) a 20 V y \(V_{BR} \ge 100\ \text{V}\); para el 2N7000 (onsemi), \(0.8 \le V_{GS(th)} \le 3.0\ \text{V}\) a 1 mA, \(R_{DS(on)} \le 5\ \Omega\) e \(I_{GSS} \le 10\ \text{nA}\).</p>
 <h3>De dónde sale la variación: física que ya conoces</h3>

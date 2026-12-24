@@ -35,6 +35,12 @@
       ]
     },
     {
+      "name": "Del transistor a la computadora",
+      "stations": [
+        "digital"
+      ]
+    },
+    {
       "name": "De la física a la industria",
       "stations": [
         "produccion"
@@ -127,6 +133,12 @@
       "experiments": true
     },
     {
+      "id": "digital",
+      "name": "Del transistor a la computadora",
+      "desc": "Inversor CMOS, compuertas lógicas con transistores y un sumador binario.",
+      "icon": "<path d=\"M6 10h10l8 14-8 14H6Z\"/><circle cx=\"27\" cy=\"24\" r=\"3\"/><path d=\"M30 24h8M2 18h4M2 30h4\"/>"
+    },
+    {
       "id": "produccion",
       "name": "Prueba de producción",
       "desc": "Prueba una oblea con cientos de dados: rendimiento, Cpk, escapes y banda de guarda.",
@@ -202,15 +214,20 @@
     "m-luz.js",
     "m-bjt.js",
     "m-fet.js",
+    "m-digital.js",
     "m-materiales.js",
     "m-materiales-extra.js",
+    "m-mat3d.js",
     "m-2d.js",
     "m-hojas3d.js",
     "m-hojas.js",
     "m-industria.js",
     "m-industria-extra.js",
+    "m-lito.js",
+    "m-zoom3d.js",
     "m-coahuila.js",
     "m-produccion.js",
+    "m-yield.js",
     "exp.js",
     "quiz.js",
     "session.js",

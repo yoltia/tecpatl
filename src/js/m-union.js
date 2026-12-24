@@ -91,8 +91,10 @@
     if (S.joined && W) { c.fillStyle = rgba(pal.ink, 0.08); c.fillRect(X(W[0]), Y(0) - 6, X(W[1]) - X(W[0]), Y(1) - Y(0) + 12); L.text(c, 'zona de agotamiento', (X(W[0]) + X(W[1])) / 2, h - 10, pal.ink, 13, 'center', 600); }
     c.font = L.font(13, 700); c.textAlign = 'center'; c.textBaseline = 'middle';
     S.ions.forEach(o => { c.fillStyle = rgba(o.q < 0 ? pal.b : pal.p, 0.75); c.fillText(o.q < 0 ? '−' : '+', X(o.x), Y(o.y)); });
-    S.h.forEach(p => L.dot(c, X(p.x), Y(p.y), 3.4, null, pal.vb, 1.6));
-    S.e.forEach(p => L.dot(c, X(p.x), Y(p.y), 3.2, pal.cb));
+    // se dibuja una posición suavizada: la física (difusión con ruido) no cambia, pero el temblor térmico no marea
+    const sm = q => { if (q.sx === undefined) { q.sx = q.x; q.sy = q.y; } q.sx += (q.x - q.sx) * 0.18; q.sy += (q.y - q.sy) * 0.18; };
+    S.h.forEach(p => { sm(p); L.dot(c, X(p.sx), Y(p.sy), 3.6, null, pal.vb, 1.7); });
+    S.e.forEach(p => { sm(p); L.dot(c, X(p.sx), Y(p.sy), 3.4, pal.cb); });
     S.fx.forEach(f => L.dot(c, X(f.x), Y(f.y), 4 + f.t * 20, null, rgba('rgb(224,168,0)', 1 - f.t / 0.5), 2));
     L.text(c, 'lado p (boro)', X(0) + 4, 13, pal.vb, 14, 'left', 700);
     L.text(c, 'lado n (fósforo)', X(1) - 4, 13, pal.cb, 14, 'right', 700);
@@ -177,10 +179,12 @@
     $('#ra-e').textContent = (J.Em / 1e3).toFixed(1) + ' kV/cm';
     $('#ra-i').innerHTML = (I < 0 ? '−' : '') + (Ab >= 1e-3 ? (Ab * 1e3).toPrecision(3) + ' mA' : Ab >= 1e-6 ? (Ab * 1e6).toPrecision(3) + ' µA' : L.sci(Ab) + ' A');
   }
-  const SIMS = { sym: [400, 400], pn: [640, 220], np: [220, 640] };
+  // menos portadores que antes (se aprecia cada uno y la zona de agotamiento sale más ancha); el modelo es el mismo para cualquier número
+  let rate = 1, paused = false;
+  const SIMS = { sym: [220, 220], pn: [340, 120], np: [120, 340] };
   L.reg('union', {
     init() {
-      pn = makePN(); pn.setup(400, 400);
+      pn = makePN(); pn.setup(...SIMS.sym);
       c1 = L.$('#pnsim'); c2 = L.$('#pnfld'); c3 = L.$('#pniv'); c4 = L.$('#pnb');
       const join = L.$('#pnjoin');
       join.addEventListener('click', () => { if (pn.S.joined) { pn.setup(pn.S.NA, pn.S.ND); join.textContent = 'Unir las piezas'; } else { pn.S.joined = true; join.textContent = 'Separar y reiniciar'; } });
@@ -188,6 +192,8 @@
       vSet = L.range('#pnV', v => (v > 0 ? '+' : '') + v.toFixed(2) + ' V' + (v > 0 ? ' (directa)' : v < 0 ? ' (inversa)' : ''), v => pn.S.V = v);
       L.$('#pnrec').addEventListener('click', () => { if (pn.S.joined) { pts = pts.filter(p => Math.abs(p[0] - pn.S.V) > 0.005); pts.push([pn.S.V, pn.S.I]); } });
       L.$('#pnclr').addEventListener('click', () => pts = []);
+      L.chips('#pnrate', [['0.35', 'Lento'], ['1', 'Normal'], ['2.5', 'Rápido']], '1', v => rate = +v);
+      L.$('#pnpause').addEventListener('click', e => { paused = !paused; e.target.textContent = paused ? 'Continuar' : 'Pausa'; });
       L.range('#paNA', v => L.pw(v) + ' cm⁻³', v => { A.NA = v; drawBands(); });
       L.range('#paND', v => L.pw(v) + ' cm⁻³', v => { A.ND = v; drawBands(); });
       L.range('#paV', v => (v > 0 ? '+' : '') + v.toFixed(2) + ' V', v => { A.V = v; drawBands(); });
@@ -195,7 +201,7 @@
     start() { drawBands(); },
     resize() { drawBands(); },
     frame(dt) {
-      const n = 3; for (let k = 0; k < n; k++) pn.step(Math.min(dt, 0.03) / n * 2);
+      const n = 3, r = paused ? 0 : rate; if (r) for (let k = 0; k < n; k++) pn.step(Math.min(dt, 0.03) / n * 1.2 * r);
       drawSim(); drawFields(); drawIV();
       const W = pn.width(), $ = L.$;
       $('#rn-i').textContent = pn.S.joined ? pn.S.I.toFixed(1) + ' /s' : '—';

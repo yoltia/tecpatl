@@ -1,0 +1,48 @@
+<section class="mod" id="v-digital">
+<div class="shead"><div class="sic"></div><div><small>Del transistor a la computadora</small><h2>Del transistor a la computadora</h2><p class="lead">Un MOSFET es un interruptor que se abre y se cierra con un voltaje. Con dos de ellos, uno de canal n y uno de canal p, se hace un inversor; con cuatro, una compuerta lógica; con unos cuantos miles, un circuito que suma; con decenas de miles de millones, un procesador. Esta estación recorre ese camino.</p><p class="guide"><b>Pregunta guía.</b> ¿Cómo se pasa de un transistor que conduce o no conduce a una máquina que calcula?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Explicar por qué el inversor CMOS casi no consume energía en reposo.</li><li>Leer la curva de transferencia de un inversor y su umbral de conmutación.</li><li>Construir NOT, NAND y NOR con transistores y obtener su tabla de verdad.</li><li>Sumar números binarios con sumadores completos y entender el acarreo.</li></ul></details></div></div>
+<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Inversor CMOS</button><button type="button" role="tab" data-t="gat" aria-selected="false">Compuertas</button><button type="button" role="tab" data-t="sum" aria-selected="false">Sumador</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
+<div class="pane" data-p="sim">
+<div class="lab"><figure><canvas id="dgc" aria-label="Inversor CMOS y su curva de transferencia"></canvas><figcaption>Izquierda: el inversor, un pMOS arriba y un nMOS abajo con las compuertas unidas. Derecha: la curva de transferencia (salida contra entrada) y, sombreada, la corriente que toma de la fuente.</figcaption></figure>
+<div class="side">
+<div class="ctl"><label for="dgvin"><span>Voltaje de entrada</span> <output id="dgvino"></output></label><input type="range" id="dgvin" min="0" max="1" step="0.005" value="0.2"></div>
+<div class="read" id="dgr"></div><div class="verdict" id="dgv"></div>
+<p class="hint">Mueve la entrada de 0 a 1 V despacio. ¿En qué tramo conducen los dos transistores a la vez? ¿Cuánta corriente pasa cuando la entrada está quieta en 0 o en 1?</p>
+</div></div>
+</div>
+<div class="pane" data-p="gat" hidden>
+<div class="lab"><figure><canvas id="dgc2" aria-label="Compuerta lógica a nivel de transistores con su tabla de verdad"></canvas><figcaption>Arriba, la red de pMOS conecta la salida a V<sub>DD</sub>; abajo, la red de nMOS la conecta a tierra. Siempre conduce una de las dos, nunca ambas. En color, los transistores encendidos.</figcaption></figure>
+<div class="side">
+<div class="ctl"><label><span>Compuerta</span></label><div class="chips" id="dggate"></div></div>
+<div class="ctl"><label><span>Entradas</span></label><div class="row" style="gap:8px"><button type="button" class="btn" id="dgA"></button><span id="dgBw"><button type="button" class="btn" id="dgB"></button></span></div></div>
+<div class="read" id="dgr2"></div>
+<p class="hint">En la NAND, los nMOS están en serie: la salida solo baja a 0 si los dos conducen (A = 1 y B = 1). Los pMOS están en paralelo: basta uno para subirla a 1. La NOR es al revés. Con NAND, o solo con NOR, se puede construir cualquier otro circuito digital.</p>
+</div></div>
+</div>
+<div class="pane" data-p="sum" hidden>
+<div class="lab"><figure><canvas id="dgc3" aria-label="Sumador de 4 bits con acarreo en cascada"></canvas><figcaption>Cuatro sumadores completos en fila. Cada uno suma dos bits más el acarreo que le llega de la derecha y pasa su propio acarreo (c, en naranja si vale 1) a la izquierda, igual que al sumar a mano.</figcaption></figure>
+<div class="side">
+<div class="ctl"><label><span>Número A</span></label><div class="row bits" id="dga"></div></div>
+<div class="ctl"><label><span>Número B</span></label><div class="row bits" id="dgb"></div></div>
+<div class="read" id="dgr3"></div>
+<p class="hint">Prueba 0111 + 0001: el acarreo tiene que cruzar los cuatro bloques antes de que la suma esté lista. En un procesador real se usan sumadores que adelantan el acarreo para no esperar.</p>
+</div></div>
+</div>
+<div class="pane" data-p="preg" hidden><p class="hint">Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña correspondiente, compruébalo y regresa.</p><div class="quiz" id="q-digital"></div></div>
+<div class="pane" data-p="prob" hidden><div class="probs" id="p-digital"></div></div>
+<div class="pane" data-p="teo" hidden><div class="theory">
+<h3>Un interruptor controlado por voltaje</h3>
+<p>Para la lógica digital no importa toda la curva del MOSFET, solo dos estados: apagado (V<sub>GS</sub> por debajo del umbral, no hay canal) y encendido (hay canal y conduce). Un nMOS se enciende con un 1 en la compuerta; un pMOS, con un 0. Representamos el 1 con V<sub>DD</sub> (hoy menos de 1 V) y el 0 con tierra.</p>
+<h3>El inversor CMOS</h3>
+<p>Si la entrada es 0, el pMOS conduce y el nMOS no: la salida queda unida a V<sub>DD</sub> y vale 1. Si la entrada es 1, ocurre lo contrario y la salida vale 0. En ninguno de los dos estados hay un camino de V<sub>DD</sub> a tierra, así que en reposo la corriente es prácticamente cero. Esa es la razón por la que CMOS (MOS complementario) desplazó a todas las demás tecnologías: miles de millones de compuertas pueden estar encendidas sin calentar el chip.</p>
+<p>La energía se gasta al cambiar de estado: hay que cargar y descargar la capacitancia C de lo que la salida conecta, y por un instante conducen los dos transistores. La potencia dinámica es</p>
+<p>\[ P = \alpha\, C\, V_{DD}^2\, f \]</p>
+<p>con f la frecuencia del reloj y α la fracción de compuertas que cambian en cada ciclo. Por eso bajar V<sub>DD</sub> fue tan importante: la potencia baja con su cuadrado.</p>
+<h3>Compuertas</h3>
+<p>Poniendo transistores en serie y en paralelo se obtienen las demás funciones. En una NAND los nMOS van en serie (la salida baja solo si A <i>y</i> B son 1) y los pMOS en paralelo. Su salida es la negación de A·B. NAND y NOR son <b>universales</b>: con cualquiera de las dos se puede construir todo lo demás. Por ejemplo, AND = NAND seguida de NOT.</p>
+<h3>Sumar en binario</h3>
+<p>Sumar dos bits da un bit de suma (el O exclusivo, XOR) y un acarreo (el AND). Un <b>sumador completo</b> suma además el acarreo que viene de la columna anterior; en CMOS se hace con 28 transistores. Encadenando n de ellos se suman números de n bits, como en la escuela, columna por columna. El precio es el tiempo: el acarreo debe recorrer todos los bloques, por eso los procesadores usan sumadores con adelanto de acarreo.</p>
+<h3>De aquí a una computadora</h3>
+<p>Con compuertas se hacen también memorias: una celda SRAM usa 6 transistores cruzados que se sostienen uno al otro; la DRAM guarda cada bit como carga en un capacitor, y la memoria flash, en una compuerta flotante aislada. Un procesador es, en el fondo, una unidad que suma y compara (ALU), registros para guardar datos y un reloj que marca el ritmo. Un núcleo moderno tiene cientos de millones de transistores, y el chip completo, decenas de miles de millones: todos hechos con el mismo interruptor de la estación anterior.</p>
+<div class="limits"><h3>Modelo y límites</h3><p>MOSFET de ley cuadrática con modulación del largo del canal, V<sub>DD</sub> = 1 V, |V<sub>T</sub>| = 0.35 V y transistores n y p de la misma fuerza; la corriente se da en unidades relativas. No incluye la corriente de subumbral ni las fugas por la compuerta, que en los nodos actuales son una parte importante del consumo en reposo. Las compuertas se muestran en su lógica estática; no se simulan los retardos.</p><p class="refs">N. H. E. Weste y D. M. Harris, <i>CMOS VLSI Design</i>, 4.ª ed. (Addison-Wesley, 2011); J. M. Rabaey, A. Chandrakasan y B. Nikolić, <i>Digital Integrated Circuits</i>, 2.ª ed. (Prentice Hall, 2003).</p></div>
+</div></div>
+</section>
