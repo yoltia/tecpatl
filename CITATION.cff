@@ -12,6 +12,7 @@ date-released: "2026-12-28"
 license: MIT
 repository-code: "https://github.com/yoltia/tecpatl"
 url: "https://yoltia.github.io/tecpatl/"
+doi: "https://doi.org/10.5281/zenodo.25730213"
 abstract: >-
   Laboratorio virtual de física de semiconductores, del átomo al transistor:
   catorce estaciones con simulaciones interactivas, preguntas de predicción,
