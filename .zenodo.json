@@ -1,0 +1,17 @@
+{
+  "upload_type": "software",
+  "title": "Tecpatl: laboratorio virtual de física de semiconductores",
+  "description": "<p>Laboratorio virtual de física de semiconductores, del átomo al transistor: catorce estaciones con simulaciones interactivas, preguntas de predicción, problemas, experimentos guiados con ajuste de datos e incertidumbres, teoría con sus límites de validez, evaluación diagnóstica antes y después, y pruebas automáticas de verificación de los modelos. Incluye cuadernos de Python y un trazador de curvas con Arduino.</p><p>Código bajo licencia MIT; textos, preguntas, problemas, figuras y documentación bajo CC BY 4.0.</p>",
+  "creators": [
+    {
+      "name": "Sánchez González, Luis Eduardo",
+      "affiliation": "Instituto Tecnológico de Saltillo, Tecnológico Nacional de México"
+    }
+  ],
+  "license": "MIT",
+  "language": "spa",
+  "keywords": ["física de semiconductores", "educación en física", "simulación interactiva", "laboratorio virtual", "unión PN", "transistor", "ETF-1017"],
+  "related_identifiers": [
+    { "identifier": "https://luis2501.github.io/tecpatl/", "relation": "isDocumentedBy", "resource_type": "other" }
+  ]
+}

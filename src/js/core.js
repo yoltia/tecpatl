@@ -164,8 +164,9 @@ window.LAB = (() => {
     if (v === 'inicio' && mods.hero && mods.hero.start) mods.hero.start();
   }
   function speedUI() {
-    const el = $('#speed'); if (!el) return;
-    const set = chips('#speed', [['0.3', 'Lenta'], ['0.6', 'Normal'], ['1', 'Rápida']], String(speed), k => { speed = +k; try { localStorage.setItem('lab-speed', k); } catch (e) {} });
+    const bs = $$('.top .spd button'); if (!bs.length) return;
+    const set = k => bs.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === k)));
+    bs.forEach(b => b.onclick = () => { speed = +b.dataset.v; set(b.dataset.v); try { localStorage.setItem('lab-speed', b.dataset.v); } catch (e) {} });
     set(String(speed));
   }
   function tabs() {
