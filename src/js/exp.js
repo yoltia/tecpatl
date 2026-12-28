@@ -657,9 +657,11 @@
         return y0 - ((v - ymin) / (ymax - ymin || 1)) * (y0 - y1);
       };
     ui.map = { X, Y, x0, x1, y0, y1, xmin, xmax, ymin, ymax, logy };
-    for (let k = 0; k <= 5; k++) {
-      const v = ymin + ((ymax - ymin) * k) / 5,
-        y = y0 - ((y0 - y1) * k) / 5;
+    // en escala logarítmica las marcas van en décadas enteras, para que la etiqueta coincida con su posición
+    const pasoY = logy ? Math.max(1, Math.ceil((ymax - ymin) / 8)) : (ymax - ymin) / 5;
+    for (let k = 0; k * pasoY <= ymax - ymin + 1e-9 * pasoY; k++) {
+      const v = ymin + k * pasoY,
+        y = y0 - ((y0 - y1) * (v - ymin)) / (ymax - ymin || 1);
       L.line(c, x0, y, x1, y, pal.line, 1);
       L.text(c, logy ? '10' + L.supn(Math.round(v)) : fmt(v, 2), x0 - 6, y, pal.mut, 11, 'right');
     }
