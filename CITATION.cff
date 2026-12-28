@@ -10,8 +10,8 @@ authors:
 version: "1.0.0"
 date-released: "2026-12-28"
 license: MIT
-repository-code: "https://github.com/luis2501/tecpatl"
-url: "https://luis2501.github.io/tecpatl/"
+repository-code: "https://github.com/yoltia/tecpatl"
+url: "https://yoltia.github.io/tecpatl/"
 abstract: >-
   Laboratorio virtual de física de semiconductores, del átomo al transistor:
   catorce estaciones con simulaciones interactivas, preguntas de predicción,

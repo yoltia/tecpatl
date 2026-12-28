@@ -98,7 +98,9 @@ const valStrip = id => {
   return `<div class="vstate"><b>Estado del modelo</b><span><i class="ok"></i>Verificación numérica: ${a} prueba${a === 1 ? '' : 's'} automática${a === 1 ? '' : 's'}${b ? ` y ${b} comparaci${b === 1 ? 'ón' : 'ones'} con Python` : ''} · <a href="#pruebas">ver pruebas</a></span><span><i class="${st}"></i>Validación experimental: ${ex.replace(/^([^:]+): (.*)$/, '$1 ($2)')}</span></div>`;
 };
 for (const id of stationIds) if (!VAL[id]) fail(`Falta el estado de validación de la estación «${id}» en build.mjs (VAL)`);
-const page = id => { let t = read(`src/pages/${id}.html`); if (VAL[id]) { const k = t.indexOf('<h3>Modelo y límites</h3>'); if (k < 0) fail(`La estación «${id}» no tiene recuadro «Modelo y límites»`); else t = t.slice(0, k + 25) + valStrip(id) + t.slice(k + 25); } return t; };
+const DOI = (M.doi || '').trim(), CITE_REF = DOI ? 'https://doi.org/' + DOI : (M.repo || '');
+const PVARS = { REPO: M.repo || '', SITE: M.site || '', CITE_REF, DOI_BIB: DOI ? `  doi       = {${DOI}},\n` : '', DOI_NOTE: DOI ? `Esta versión está archivada en Zenodo con el DOI <a href="https://doi.org/${DOI}">${DOI}</a>.` : 'Cuando la versión tenga DOI de Zenodo, la cita usará ese DOI en lugar de la dirección del repositorio.' };
+const page = id => { let t = read(`src/pages/${id}.html`).replace(/\{\{(REPO|SITE|CITE_REF|DOI_BIB|DOI_NOTE)\}\}/g, (m, k) => PVARS[k]); if (VAL[id]) { const k = t.indexOf('<h3>Modelo y límites</h3>'); if (k < 0) fail(`La estación «${id}» no tiene recuadro «Modelo y límites»`); else t = t.slice(0, k + 25) + valStrip(id) + t.slice(k + 25); } return t; };
 const PAGES = [...stationIds, ...pageIds].map(page).join('\n');
 const MANIFEST = { version: M.version, goatcounter: (M.goatcounter || '').trim(), stations: M.stations.map(({ id, name, experiments }) => ({ id, name, experiments })), pages: M.pages.map(g => ({ group: g.group, items: g.items.map(({ id, name }) => ({ id, name })) })) };
 const SCRIPTS = `<script>window.MANIFEST = ${JSON.stringify(MANIFEST)};</script>\n` + M.scripts.map(f => `<script src="js/${f}"></script>`).join('\n');

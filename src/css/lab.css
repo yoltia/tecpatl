@@ -526,3 +526,5 @@ footer.foot{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 18px
 .dexp{margin:6px 8px 4px;font-size:14.5px;color:var(--mut)}
 .diag details{margin-top:18px}.diag details summary{cursor:pointer}
 .lic .cite,.about .cite{color:var(--ink);font-size:inherit}.lic .cite h3,.about .cite h3{font-size:19px;margin:0 0 6px}
+.contrib{margin:4px 0 22px}.contrib h3{font-size:19px;margin:0 0 6px}.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:10px}
+.cgrid a{display:block;border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--ink);text-decoration:none}.cgrid a:hover{border-color:var(--cb);background:var(--panel)}.cgrid b{display:block;margin-bottom:4px;color:var(--cb)}.cgrid span{font-size:14.5px;line-height:1.45;color:var(--mut)}

@@ -8,7 +8,7 @@ Puedes copiar, redistribuir, adaptar y usar este material para cualquier fin, in
 
 Atribución sugerida:
 
-> Sánchez González, L. E. (2026). *Tecpatl: laboratorio virtual de física de semiconductores* (versión 1.0). https://github.com/luis2501/tecpatl. Licencia CC BY 4.0.
+> Sánchez González, L. E. (2026). *Tecpatl: laboratorio virtual de física de semiconductores* (versión 1.0). https://github.com/yoltia/tecpatl. Licencia CC BY 4.0.
 
 Texto legal completo: https://creativecommons.org/licenses/by/4.0/legalcode.es
 

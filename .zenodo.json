@@ -12,6 +12,6 @@
   "language": "spa",
   "keywords": ["física de semiconductores", "educación en física", "simulación interactiva", "laboratorio virtual", "unión PN", "transistor", "ETF-1017"],
   "related_identifiers": [
-    { "identifier": "https://luis2501.github.io/tecpatl/", "relation": "isDocumentedBy", "resource_type": "other" }
+    { "identifier": "https://yoltia.github.io/tecpatl/", "relation": "isDocumentedBy", "resource_type": "other" }
   ]
 }

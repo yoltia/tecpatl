@@ -35,7 +35,7 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 ## Publicarlo en GitHub Pages
 
-1. Crea un repositorio en GitHub y sube esta carpeta.
+1. Crea un repositorio en GitHub y sube esta carpeta. Si cambias de cuenta u organización, actualiza la dirección en `manifest.json` (`"repo"` y `"site"`), `CITATION.cff`, `.zenodo.json` y `LICENSE-CONTENIDO.md`.
 2. En *Settings → Pages*, elige *Source: GitHub Actions*.
 3. Cada vez que subas cambios a `main`, el flujo `.github/workflows/ci.yml` construye el sitio, corre todas las pruebas y, solo si pasan, lo publica.
 
@@ -45,7 +45,7 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 
 1. Entra a [zenodo.org](https://zenodo.org) con tu cuenta de GitHub y, en *GitHub*, activa el repositorio `tecpatl`.
 2. En GitHub, crea un *Release* desde la etiqueta `v1.0.0`. Zenodo lo archiva solo y le asigna un DOI, con los datos de `.zenodo.json`.
-3. Copia el DOI a `CITATION.cff` (campo `doi`) y a la página «Licencia y cómo citar». Cada versión nueva recibe su propio DOI; el DOI «concepto» siempre apunta a la más reciente.
+3. Escribe el DOI en `manifest.json` (campo `"doi"`, por ejemplo `10.5281/zenodo.1234567`) y en `CITATION.cff` (agrega una línea `doi: 10.5281/zenodo.1234567`). Al construir, la página «Licencia, cita y contribuir» cambia sola la cita para usar el DOI. Cada versión recibe su propio DOI; el DOI «concepto» siempre apunta a la más reciente y es el que conviene poner.
 
 ## Verificación y validación
 
@@ -59,6 +59,10 @@ Detalles en [docs/VALIDACION.md](docs/VALIDACION.md).
 
 Todas viven en `src/js/constants.js`. Los materiales de las estaciones usan la tabla clásica de los libros de texto (Si: n_i = 1.5×10¹⁰, N_C = 2.8×10¹⁹, N_V = 1.04×10¹⁹ cm⁻³ a 300 K); el explorador de materiales indica la fuente de cada valor.
 
+## Contribuir
+
+Reportes de errores, preguntas, mediciones y estaciones nuevas son bienvenidos: ver [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## Licencia y cita
 
 - **Código** (JavaScript, CSS, estructura HTML, herramientas, pruebas, firmware): [MIT](LICENSE).
@@ -66,7 +70,7 @@ Todas viven en `src/js/constants.js`. Los materiales de las estaciones usan la t
 
 Si usas Tecpatl en un curso o en una publicación, cítalo así (o usa el botón «Cite this repository», que lee [CITATION.cff](CITATION.cff)):
 
-> Sánchez González, L. E. (2026). *Tecpatl: laboratorio virtual de física de semiconductores* (versión 1.0) [Software y recurso educativo]. Instituto Tecnológico de Saltillo, TecNM. https://github.com/luis2501/tecpatl
+> Sánchez González, L. E. (2026). *Tecpatl: laboratorio virtual de física de semiconductores* (versión 1.0) [Software y recurso educativo]. Instituto Tecnológico de Saltillo, TecNM. https://github.com/yoltia/tecpatl
 
 ## Créditos de terceros
 

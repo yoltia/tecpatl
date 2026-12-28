@@ -1,7 +1,9 @@
 {
   "version": "1.0.0",
   "title": "Tecpatl · Laboratorio virtual de semiconductores",
-  "repo": "https://github.com/luis2501/tecpatl",
+  "repo": "https://github.com/yoltia/tecpatl",
+  "site": "https://yoltia.github.io/tecpatl/",
+  "doi": "",
   "goatcounter": "",
   "groups": [
     {
@@ -204,7 +206,7 @@
         },
         {
           "id": "licencia",
-          "name": "Licencia y cómo citar",
+          "name": "Licencia, cita y contribuir",
           "icon": "<path d=\"M12 4h18l8 8v32H12Z\"/><path d=\"M30 4v8h8\"/><circle cx=\"25\" cy=\"28\" r=\"6\"/>"
         }
       ]
