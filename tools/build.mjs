@@ -119,7 +119,7 @@ if (errors.length) { console.error('La construcción falló:\n- ' + errors.join(
 fs.rmSync(DIST, { recursive: true, force: true });
 fs.mkdirSync(DIST, { recursive: true });
 fs.writeFileSync(path.join(DIST, 'index.html'), html);
-for (const d of ['js', 'css', 'vendor']) fs.cpSync(path.join(SRC, d), path.join(DIST, d), { recursive: true });
+for (const d of ['js', 'css', 'vendor', 'icons']) fs.cpSync(path.join(SRC, d), path.join(DIST, d), { recursive: true });
 fs.cpSync(path.join(ROOT, 'notebooks'), path.join(DIST, 'notebooks'), { recursive: true });
 fs.writeFileSync(path.join(DIST, '.nojekyll'), '');
 console.log(`dist/ listo: ${N.N_STATIONS} estaciones, ${N.N_EXPERIMENTS} experimentos, ${N.N_QUESTIONS} preguntas, ${N.N_PROBLEMS} problemas, ${nTex} ecuaciones, ${(html.length / 1024).toFixed(0)} KB de HTML.`);
