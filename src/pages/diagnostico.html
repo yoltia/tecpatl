@@ -1,0 +1,17 @@
+<section class="mod" id="v-diagnostico">
+<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 6h28v36H10Z"/><path d="M16 15l3 3 5-6M16 27l3 3 5-6M28 16h6M28 28h6M16 38h18"/></svg></div><div><small>Recursos</small><h2>Evaluación diagnóstica</h2><p class="lead">Diez preguntas conceptuales para medir lo que sabes antes de empezar el curso y lo que aprendiste al terminarlo. No cuenta para la calificación: sirve para que tú y tu profesor vean qué ideas cambiaron.</p></div></div>
+<div class="diag">
+<div class="dhead">
+<div class="chips" id="dgfase" role="group" aria-label="Fase de la evaluación"></div>
+<label class="dcode">Código <input id="dgcode" maxlength="24" autocomplete="off" placeholder="el que te dio tu profesor"></label>
+</div>
+<div id="dgout" class="dout" role="status"></div>
+<div id="dgq"></div>
+<div class="row"><button class="btn main" id="dgsend">Enviar respuestas</button><button class="btn" id="dgdl">Descargar mis resultados</button><button class="btn" id="dgreset">Borrar esta fase</button></div>
+<details class="callout"><summary><b>Para el docente</b></summary>
+<p>Aplica la fase «Antes» en la primera semana y la fase «Después» al terminar la última unidad, sin avisar que se repetirán las mismas preguntas. Da a cada alumno un código anónimo (por ejemplo, las últimas cuatro cifras de su número de control más una letra) y pídele que use el mismo en las dos fases. Cada alumno descarga un archivo JSON con sus respuestas de ambas fases; el archivo trae el código, la fecha, la respuesta elegida en cada reactivo y el número del instrumento, para que los resultados de distintos grupos se puedan juntar.</p>
+<p>En la fase «Antes» no se muestran las respuestas correctas, para no enseñar el examen. Al terminar «Después» se muestran con su explicación y se calcula la ganancia normalizada de Hake, g = (después − antes)/(100 − antes), la medida más usada en investigación educativa en física para comparar grupos con distinto punto de partida.</p>
+<p>Los distractores están construidos a partir de ideas previas frecuentes: que calentar siempre reduce la conductividad, que un material dopado tiene carga neta, que el hueco es un protón, que en equilibrio los portadores dejan de moverse o que el color de un LED depende del voltaje. Es la versión 1.0 del instrumento: conviene pilotearla con un grupo y revisar la dificultad y la discriminación de cada reactivo antes de usarla en un estudio formal. La metodología está en <code>docs/FUNDAMENTOS.md</code>.</p>
+</details>
+</div>
+</section>

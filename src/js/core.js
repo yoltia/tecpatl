@@ -209,6 +209,33 @@ window.LAB = (() => {
   }
   addEventListener('resize', stickFigs); addEventListener('hashchange', () => setTimeout(stickFigs, 60));
   if (window.ResizeObserver) { const ro = new ResizeObserver(() => stickFigs()); setTimeout(() => $$('.lab>figure, .lab>.stack').forEach(f => ro.observe(f)), 0); }
+  /* Botones «Copiar» genéricos: <button data-copy="id-del-elemento"> */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-copy]'); if (!b) return;
+    const src = document.getElementById(b.dataset.copy), m = b.parentElement.querySelector('.msg');
+    const say = t => { if (m) { m.textContent = t; setTimeout(() => { m.textContent = ''; }, 2500); } };
+    try { navigator.clipboard.writeText(src.textContent).then(() => say('Copiado.'), () => say('No se pudo copiar; selecciona el texto.')); } catch (err) { say('No se pudo copiar; selecciona el texto.'); }
+  });
+  /* Accesibilidad: cada canvas se anuncia como imagen con una descripción (su pie de figura o el título de la vista) */
+  function labelCanvases() {
+    $$('canvas').forEach(c => {
+      if (c.hasAttribute('aria-label')) { c.setAttribute('role', 'img'); return; }
+      const fig = c.closest('figure'), cap = fig && fig.querySelector('figcaption'), sec = c.closest('section.mod'), h = sec && sec.querySelector('h2');
+      const t = (cap ? cap.textContent : (h ? 'Simulación: ' + h.textContent : 'Simulación')).replace(/\s+/g, ' ').trim();
+      c.setAttribute('role', 'img'); c.setAttribute('aria-label', t.slice(0, 220) + '. Los controles de la vista permiten cambiarla y las lecturas dan sus valores.');
+    });
+  }
+  setTimeout(labelCanvases, 0);
+  /* Contador de visitas (opcional): se activa poniendo el código de GoatCounter en manifest.json → "goatcounter" */
+  (() => {
+    const gc = (window.MANIFEST || {}).goatcounter; if (!gc || /^(localhost|127\.|0\.0\.0\.0|\[::1\])/.test(location.hostname) || location.protocol === 'file:') return;
+    const base = 'https://' + gc + '.goatcounter.com';
+    const s = document.createElement('script'); s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = base + '/count'; document.head.appendChild(s);
+    fetch(base + '/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
+      const box = document.getElementById('visits'); if (!d || !box || d.count == null) return;
+      box.querySelector('b').textContent = String(d.count).replace(/[,.\s]/g, '').replace(/\B(?=(\d{3})+(?!\d))/g, '\u2009'); box.hidden = false;
+    }).catch(() => {});
+  })();
   /* Panel de control uniforme: ordena los hijos directos de cada panel lateral siempre igual */
   function tidyPanels() {
     const rank = e => {

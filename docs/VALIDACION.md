@@ -20,6 +20,8 @@ El laboratorio se revisa en tres niveles que responden preguntas distintas:
 
 Además, `npm run build` falla si un texto (problemas, formulario, teoría) cita una constante distinta de la de `src/js/constants.js`, si una ecuación no se puede renderizar o si el manifiesto menciona una página o un script que no existe.
 
+Las pruebas que usan números aleatorios (Monte Carlo, transporte, producción) corren con una semilla fija, de modo que el resultado es reproducible y una prueba no puede fallar por azar.
+
 GitHub Actions corre todo esto en cada cambio (`.github/workflows/ci.yml`).
 
 **Lo que ya encontró.** Al introducir la comparación con Python apareció que la capacitancia del varactor usaba la aproximación de unión de un solo lado (sin el término 1/N_A). Con N_A = 10¹⁸ y N_D = 10¹⁶ la diferencia era de 0.5 %. Se corrigió para usar el ancho completo.

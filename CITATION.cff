@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Si usas Tecpatl en clase, en un curso o en una publicación, por favor cítalo así."
+title: "Tecpatl: laboratorio virtual de física de semiconductores"
+type: software
+authors:
+  - family-names: "Sánchez González"
+    given-names: "Luis Eduardo"
+    email: "luis.sg@saltillo.tecnm.mx"
+    affiliation: "Instituto Tecnológico de Saltillo, Tecnológico Nacional de México"
+version: "1.0.0"
+date-released: "2026-12-28"
+license: MIT
+repository-code: "https://github.com/luis2501/tecpatl"
+url: "https://luis2501.github.io/tecpatl/"
+abstract: >-
+  Laboratorio virtual de física de semiconductores, del átomo al transistor:
+  catorce estaciones con simulaciones interactivas, preguntas de predicción,
+  problemas, experimentos guiados con ajuste de datos, teoría con sus límites
+  de validez y pruebas automáticas de verificación de los modelos.
+keywords:
+  - física de semiconductores
+  - educación en física
+  - simulación interactiva
+  - unión PN
+  - transistor
+  - laboratorio virtual

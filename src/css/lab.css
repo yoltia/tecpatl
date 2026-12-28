@@ -492,3 +492,31 @@ footer.foot{margin-top:64px;border-top:1px solid var(--line);padding:30px 0 18px
 .nutshell h3{margin:4px 0 8px;font-size:22px}
 .nutshell p{margin:0 0 8px;font-size:16.5px;line-height:1.65}
 .nutshell .ncav{margin:0;font-size:14.5px;color:var(--mut)}
+/* licencia y cita */
+.licgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:6px 0 18px}
+.liccard{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.liccard h3{margin:6px 0 6px;font-size:18px}.liccard p{margin:0 0 8px;font-size:15px;line-height:1.5}
+.lictag{display:inline-block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--cb);font-weight:600}
+.licf{color:var(--mut);font-size:13px!important}
+.citebox{white-space:pre-wrap;word-break:break-word;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font:13px/1.5 'IBM Plex Mono',ui-monospace,monospace;margin:0 0 10px}
+.lic .msg{margin-left:8px;color:var(--mut);font-size:13px}
+/* estado del modelo en «Modelo y límites» */
+.vstate{display:flex;flex-direction:column;gap:3px;margin:8px 0 12px;padding:9px 12px;border-radius:8px;background:var(--panel);font-size:14.5px;line-height:1.45}
+.vstate b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--mut)}
+.vstate i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;vertical-align:1px;background:var(--mut)}
+.vstate i.ok{background:#1a9e5a}.vstate i.pend{background:#d08a00}.vstate i.na{background:var(--mut)}
+/* evaluación diagnóstica */
+.diag{max-width:860px}
+.dhead{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:4px 0 12px}
+.dcode{display:flex;align-items:center;gap:8px;font-size:15px}.dcode input{border:1px solid var(--line);border-radius:8px;padding:6px 10px;width:220px;background:var(--bg)}
+.dout{margin:0 0 10px}.dout .bad{color:var(--vb)}
+.dq{border:1px solid var(--line);border-radius:12px;padding:12px 16px 10px;margin:0 0 12px}
+.dqh{font-size:16.5px;line-height:1.45;margin:4px 0 8px}
+.dqn{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--cb);color:#fff;font-size:13px;margin-right:8px;font-weight:600}
+.dqt{display:flex;align-items:center;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.dopt{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;cursor:pointer;font-size:15.5px;line-height:1.4}
+.dopt:hover{background:var(--panel)}.dopt input{margin-top:4px;flex:none}
+.dopt.good{background:light-dark(#e3f4ea,#12321f)}.dopt.bad{background:var(--vbf)}
+.dexp{margin:6px 8px 4px;font-size:14.5px;color:var(--mut)}
+.diag details{margin-top:18px}.diag details summary{cursor:pointer}
+.lic .cite,.about .cite{color:var(--ink);font-size:inherit}.lic .cite h3,.about .cite h3{font-size:19px;margin:0 0 6px}

@@ -42,7 +42,8 @@ python3 tools/validate_models.py     # compara mediciones reales con los modelos
 3. Crea `src/js/m-<id>.js` que llame `L.reg('<id>', { init, start, stop, frame, resize })`, y agrégalo a `scripts` en el manifiesto.
 4. Expón las funciones físicas en `L.phys.<algo>` y agrega pruebas en `tests.js` y, si se puede, un caso independiente en `tools/make_reference.py`.
 5. Agrega preguntas y problemas en `quiz.js` (`Q.<id>` y `P.<id>`).
-6. `npm test`.
+6. En `tools/build.mjs`, agrega la estación a `VAL`: qué grupos de pruebas la verifican y su estado de validación experimental. La construcción falla si falta, y con eso se genera la franja «Estado del modelo» de su teoría (que debe tener un recuadro «Modelo y límites»).
+7. `npm test`.
 
 El menú, las tarjetas de inicio, la ruta, el conteo de avance y los números de la portada se generan solos.
 

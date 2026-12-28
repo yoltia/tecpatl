@@ -1,6 +1,7 @@
 {
   "version": "1.0.0",
   "title": "Tecpatl · Laboratorio virtual de semiconductores",
+  "goatcounter": "",
   "groups": [
     {
       "name": "Del átomo al cristal",
@@ -174,6 +175,11 @@
           "id": "formulario",
           "name": "Formulario y glosario",
           "icon": "<path d=\"M10 8h28v32H10Z\"/><path d=\"M16 16h16M16 24h16M16 32h10\"/>"
+        },
+        {
+          "id": "diagnostico",
+          "name": "Evaluación diagnóstica",
+          "icon": "<path d=\"M10 6h28v36H10Z\"/><path d=\"M16 15l3 3 5-6M16 27l3 3 5-6M28 16h6M28 28h6\"/>"
         }
       ]
     },
@@ -194,6 +200,11 @@
           "id": "acerca",
           "name": "Acerca de",
           "icon": "<circle cx=\"24\" cy=\"24\" r=\"18\"/><path d=\"M24 22v12M24 15v1\"/>"
+        },
+        {
+          "id": "licencia",
+          "name": "Licencia y cómo citar",
+          "icon": "<path d=\"M12 4h18l8 8v32H12Z\"/><path d=\"M30 4v8h8\"/><circle cx=\"25\" cy=\"28\" r=\"6\"/>"
         }
       ]
     }
@@ -229,6 +240,7 @@
     "m-produccion.js",
     "m-yield.js",
     "exp.js",
+    "m-diag.js",
     "quiz.js",
     "session.js",
     "reference.js",

@@ -9,7 +9,7 @@ Un instrumento barato (≈ 25 USD además del Arduino) para medir las curvas de 
 | Exactitud por punto | Mejor (0.1 a 0.5 %) | 0.1 a 0.3 % **después de calibrar con el multímetro** |
 | Puntos por curva | 10 a 20 | 100 a 300 |
 | Tiempo por curva | 10 a 20 min | Segundos (BJT: un par de minutos) |
-| Autocalentamiento | Sí: el dispositivo se calienta mientras anotas | Mínimo: cada punto dura milisegundos |
+| Autocalentamiento | Sí: el dispositivo se calienta mientras anotas | Menor, pero no nulo: arriba de unos 10 mA la unión sí se calienta durante el barrido (ver «Cuidados») |
 | Corrientes de µA | Difícil | Sí (resolución ≈ 0.1 µA con R_s = 100 Ω) |
 
 La idea es usar **los dos**: el multímetro calibra el trazador en tres puntos y el trazador mide la curva.
@@ -23,10 +23,14 @@ La idea es usar **los dos**: el multímetro calibra el trazador en tres puntos y
 | Arduino Uno o Nano | Controla todo por I²C y USB | |
 | ADS1115 (módulo) | ADC de 16 bits, 4 canales, con amplificador programable | Dirección 0x48 (ADDR a GND) |
 | 2 × MCP4725 (módulo) | DAC de 12 bits: fuentes A y B | Uno en 0x60 y otro en 0x61 (A0 a VCC). Algunos módulos vienen en 0x62/0x63: cámbialo en `trazador.ino` |
-| LM358 o TL072 | Dos seguidores de voltaje | Alimentado con 12 V |
+| LM358 o TL072 | Dos seguidores de voltaje | Alimentado con el eliminador (15 V recomendado) |
 | TIP31 o BD139 | Refuerzo de corriente de la fuente A | Dentro del lazo del op-amp |
-| Eliminador de 12 V, 1 A | Alimentación de la fuente A | |
-| R_s: 100 Ω 1 % (y 1 Ω 1 W para la celda) | Resistencia de sensado de corriente | Mídela con el multímetro |
+| Eliminador de 15 V, 1 A (sirve uno de 12 V) | Alimentación de la fuente A | Con 12 V la fuente A llega a unos 9.5 V, no a 10 V |
+| R_s: 100 Ω 1 %, ½ W (y 10 Ω ½ W; 1 Ω 1 W para la celda) | Resistencia de sensado de corriente | Mídela con el multímetro |
+| R_lim: 150 Ω, ½ W | Limita la corriente si el dispositivo está en corto o mal conectado | Entre el emisor del TIP31 y TP_A |
+| 4 × 1 kΩ y 2 × BAT54S (o 8 diodos Schottky 1N5819) | Protección de las cuatro entradas del ADS1115 | Cada entrada: 1 kΩ en serie y diodos a GND y a 5 V |
+| Fusible reajustable (PTC) de 100 mA | Protege la fuente A y el eliminador | En serie con la salida del eliminador hacia el colector del TIP31 |
+| Disipador pequeño para el TIP31 | | Necesario si usas 15 V |
 | R_B: 100 kΩ 1 % | Corriente de base del BJT | Mídela |
 | Divisor: 20 kΩ y 10 kΩ 1 % | Baja hasta 10 V al rango del ADS1115 | |
 | 2 × 10 kΩ | Ganancia 2 de la fuente A | |
@@ -37,9 +41,9 @@ La idea es usar **los dos**: el multímetro calibra el trazador en tres puntos y
 ```
             Fuente A (0 a 10 V)                              Fuente B (0 a 5 V)
  MCP4725 A ──(+)LM358─┬─ base TIP31                MCP4725 B ──(+)LM358──┬── TP_B ──[R_B 100 kΩ]── nodo B
-              (−)─────┤   colector a 12 V                      (−)───────┘                (BJT: base;
-              10 kΩ   └── emisor TIP31 = TP_A                                              MOSFET: compuerta,
-              a TP_A,                                                                      con un puente en R_B)
+              (−)─────┤   colector: PTC 100 mA → eliminador     (−)───────┘                (BJT: base;
+              10 kΩ   └── emisor TIP31 ──[R_lim 150 Ω]── TP_A                              MOSFET: compuerta,
+              al emisor,                                                                   con un puente en R_B)
               10 kΩ a GND  (ganancia 2)
 
    TP_A ──┬── DISPOSITIVO (lado alto: ánodo, colector o drenaje)
@@ -50,6 +54,12 @@ La idea es usar **los dos**: el multímetro calibra el trazador en tres puntos y
           │
          GND
    ADS A1 = nodo S        ADS A2 = TP_B        ADS A3 = nodo B
+   Cada entrada del ADS1115 (A0 a A3) pasa por 1 kΩ en serie y tiene un diodo Schottky a GND y otro a 5 V:
+
+       nodo ──[1 kΩ]──┬── ADS Ax
+                      ├──|◄── 5 V      (cátodo a 5 V)
+                      └──►|── GND      (ánodo a GND)
+
    Todas las tierras juntas: Arduino, ADS1115, MCP4725, LM358, eliminador.
 ```
 
@@ -92,9 +102,21 @@ Para el diodo a otra temperatura: mételo en una bolsa delgada dentro de agua ti
 
 Sin hardware, `--simular` recorre todo el flujo con modelos simples. Sirve para probar la instalación y para mostrar en clase qué hace cada barrido.
 
+## Antes de conectar un dispositivo
+
+El modo simulado prueba el programa, no el circuito. Antes de la primera medición real:
+
+1. Sin dispositivo, barre la fuente A y mide TP_A con el multímetro: debe subir de 0 hasta unos 9.5 V (12 V de alimentación) o 10 V (15 V). Si se queda corta, revisa la alimentación del LM358.
+2. Pon una resistencia de 1 kΩ en lugar del dispositivo y mide su curva: debe salir una recta con pendiente 1/1000 dentro del 1 %. Es la mejor prueba de que la calibración y las cuentas están bien.
+3. Pon un puente (corto) en lugar del dispositivo y lleva la fuente A al máximo: la corriente debe quedarse en unos 40 mA, y con el multímetro ningún pin del ADS1115 debe pasar de 5 V.
+
 ## Cuidados
 
-- La corriente se limita por software a `--imax` (20 mA por omisión). Para LED no subas de 20 mA; para el 1N4148 puedes llegar a 100 mA, pero entonces el voltaje en R_s de 100 Ω se sale del rango: usa 10 Ω.
+- **Por qué R_lim y las protecciones.** El límite `--imax` es de software: si el dispositivo está en corto, mal conectado o al revés, el programa no alcanza a reaccionar. Sin R_lim, un corto pondría los 10 V completos sobre R_s y sobre la entrada A1, que se dañaría (el máximo absoluto del ADS1115 es su alimentación más 0.3 V, es decir 5.3 V). Con R_lim de 150 Ω la corriente de corto queda en unos 40 mA (4 V en R_s), y la resistencia de 1 kΩ con los diodos Schottky protege cada entrada aunque falle todo lo demás. R_lim queda fuera del lazo del op-amp, así que la corriente baja el voltaje que llega al dispositivo; no importa, porque el programa mide el voltaje real en TP_A y en el nodo S.
+- **Margen de la fuente A.** El LM358 no llega a su alimentación (le faltan unos 1.5 V) y el TIP31 resta otros 0.7 a 1 V. Con 12 V, la fuente A llega a unos 9.5 V; con 15 V, a los 10 V completos. A eso hay que restarle la caída en R_lim y en R_s cuando circula corriente: con 20 mA son unos 5 V. Para un BJT con V_CE alto o un LED azul a 20 mA, usa el eliminador de 15 V.
+- **Autocalentamiento.** El 1N4148 tiene una resistencia térmica de unión a ambiente de unos 350 K/W. A 100 mA disipa unos 0.1 W y la unión se calienta unos 35 °C; como el voltaje del diodo baja unos 2 mV por grado, la curva se corre unos 70 mV y el factor de idealidad que ajustas sale mal. **Para ajustar n e I_s, no pases de 10 mA** (unos 2 °C). Si de todas formas quieres la parte de alta corriente, cambia R_s a 10 Ω y trátala como una medición aparte, sabiendo que está caliente.
+- La corriente se limita por software a `--imax` (20 mA por omisión). Para LED no subas de 20 mA.
 - El divisor protege la entrada A0 hasta 10 V. **Ningún canal del ADS1115 debe pasar de 5.3 V.**
+
 - En el BJT, la caída en R_s del emisor cambia I_B al subir I_C; el programa reajusta la base en cada punto para mantener I_B constante (por eso tarda más). En una prueba con el simulador, sin ese reajuste V_A salía 20 % alto.
 - La celda solar: usa una lámpara fija a distancia constante y mide la irradiancia con un luxómetro (con luz solar, unos 100 a 120 lux por cada W/m²; con lámparas el factor cambia, así que úsalo solo como referencia relativa).

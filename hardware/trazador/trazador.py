@@ -26,6 +26,7 @@ CAL0 = {
     'gainA': 2.0,    # ganancia del seguidor de la fuente A
     'K0': 3.0,       # factor del divisor del canal A0 (20 kΩ + 10 kΩ -> 3)
     'Rs': 100.0,     # Ω, resistencia de sensado (mídela con el multímetro)
+    'Rlim': 150.0,   # Ω, limitadora de la fuente A (solo la usa el modo simulado; las mediciones reales leen TP_A)
     'RB': 100e3,     # Ω, resistencia de base del BJT (mídela)
 }
 COLS = {
@@ -108,7 +109,7 @@ class Simulado:
         c = self.c
         VA = self.mv['A'] / 1000 * c['gainA']
         VB = self.mv['B'] / 1000
-        Rs = c['Rs']
+        Rs, Rl = c['Rs'], c.get('Rlim', 150.0)
         e = self.exp
         mos_lote = e == 'lote' and (self.a.tipo == 'mosfet')
         if e in ('diodo', 'led') or (e == 'lote' and not mos_lote):
@@ -118,32 +119,32 @@ class Simulado:
                 Vd = lambda I: 1.752 * self.VTT * math.log(I / Is + 1) + 0.568 * I
             else:
                 Vd = lambda I: 2 * self.VT * math.log(I / self.led_Is + 1) + 15 * I
-            I = self._bis(lambda I: Vd(I) + I * Rs - VA, 0, VA / Rs + 1e-12) if VA > 0 else 0
-            m = [VA / c['K0'], I * Rs, VB, VB]
+            I = self._bis(lambda I: Vd(I) + I * (Rs + Rl) - VA, 0, VA / (Rs + Rl) + 1e-12) if VA > 0 else 0
+            m = [(VA - I * Rl) / c['K0'], I * Rs, VB, VB]
         elif mos_lote:   # compuerta unida al drenaje: V_GS = V_DS
             Vt, K = 2.1 + self.var['Vt'], 0.11
             Id = lambda v: K * max(v - Vt, 0) ** 2
-            I = self._bis(lambda I: I - Id(VA - I * Rs), 0, VA / Rs + 1e-12) if VA > 0 else 0
-            m = [VA / c['K0'], I * Rs, VB, VB]
+            I = self._bis(lambda I: I - Id(VA - I * (Rs + Rl)), 0, VA / (Rs + Rl) + 1e-12) if VA > 0 else 0
+            m = [(VA - I * Rl) / c['K0'], I * Rs, VB, VB]
         elif e == 'mosfet':
             Vt, K, lam = 2.1, 0.11, 0.02    # A/V², típico de un 2N7000 pequeño
             def Id(vgs, vds):
                 ov = vgs - Vt
                 if ov <= 0: return 1e-9 * math.exp(ov / 0.08)
                 return K * (2 * ov * vds - vds * vds) * (1 + lam * vds) if vds < ov else K * ov * ov * (1 + lam * vds)
-            I = self._bis(lambda I: I - Id(VB - I * Rs, VA - I * Rs), 0, VA / Rs + 1e-12) if VA > 0 else 0
-            m = [VA / c['K0'], I * Rs, VB, VB]
+            I = self._bis(lambda I: I - Id(VB - I * Rs, VA - I * (Rs + Rl)), 0, VA / (Rs + Rl) + 1e-12) if VA > 0 else 0
+            m = [(VA - I * Rl) / c['K0'], I * Rs, VB, VB]
         elif e == 'bjt':
             Isb, beta, VAe = 1e-16, 180, 75
             Ib = Ic = 0
             for _ in range(80):   # base y colector acoplados por la caída en R_s del emisor
                 Ie = Ic + Ib
                 Ib = self._bis(lambda x: VB - self.VT * math.log(x / Isb + 1) - x * c['RB'] - (Ic + x) * Rs, 0, VB / c['RB'] + 1e-15) if VB > 0 else 0
-                Vce = max(VA - (Ic + Ib) * Rs, 0)
+                Vce = max(VA - Ic * Rl - (Ic + Ib) * Rs, 0)
                 Ic = 0.5 * Ic + 0.5 * beta * Ib * (1 + Vce / VAe) * (1 - math.exp(-Vce / 0.08))
             Vbe = self.VT * math.log(Ib / Isb + 1) if Ib > 0 else 0
             Ie = Ic + Ib
-            m = [VA / c['K0'], Ie * Rs, VB, Vbe + Ie * Rs]
+            m = [(VA - Ic * Rl) / c['K0'], Ie * Rs, VB, Vbe + Ie * Rs]
         elif e == 'solar':
             IL = 0.08 * (getattr(self.a, 'G', 1000) or 1000) / 1000
             I0, nV, Vt, K = 1e-9, 8 * 1.3 * self.VT, 2.1, 0.11    # minipanel de 8 celdas

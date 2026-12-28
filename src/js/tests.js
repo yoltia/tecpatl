@@ -27,6 +27,13 @@
     return a.map((r, i) => r[i]).sort((x, y) => x - y);
   }
 
+  /* generador reproducible (mulberry32): las pruebas de Monte Carlo usan siempre la misma secuencia,
+     así una prueba no falla al azar y cualquier resultado se puede repetir */
+  const seeded = (seed, fn) => {
+    const r0 = Math.random; let s = seed >>> 0;
+    Math.random = () => { s = (s + 0x6D2B79F5) >>> 0; let t = s; t = Math.imul(t ^ t >>> 15, t | 1); t ^= t + Math.imul(t ^ t >>> 7, t | 61); return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    try { return fn(); } finally { Math.random = r0; }
+  };
   const T = [];
   const add = (st, name, fn) => T.push({ st, name, fn });
   const chk = (got, exp, tol, extra = '') => ({ got, exp, ok: rel(got, exp) <= tol, tol: '±' + (tol * 100).toFixed(tol < 0.01 ? 2 : 0) + ' %', extra });
@@ -66,7 +73,7 @@
   /* ---------- estadística ---------- */
   [['F', 10, 0.6], ['F', 10, 1.5], ['B', 10, 0.8], ['B', 10, 2]].forEach(([ty, N, kT]) =>
     add('Estadísticas cuánticas', `Metropolis contra ensamble canónico exacto: ${ty === 'F' ? 'fermiones' : 'bosones'}, N = ${N}, kT = ${kT}Δ`, () => {
-      const m = L.phys.mc(ty, N, kT, ty === 'B' ? 120000 : 30000), e = exactCanon(ty, N, kT, L.phys.NL);
+      const m = seeded(20261228 + N * 7 + kT * 100, () => L.phys.mc(ty, N, kT, ty === 'B' ? 120000 : 30000)), e = exactCanon(ty, N, kT, L.phys.NL);
       return abs(Math.max(...m.map((v, j) => Math.abs(v - e[j]))), 0, 0.05, 'error máximo en la ocupación de un nivel');
     }));
 
@@ -205,7 +212,7 @@
     const next = () => {
       if (i >= T.length) { sum.textContent = `${ok} de ${T.length} pruebas pasan.`; sum.className = 'verdict ' + (ok === T.length ? 'ok' : 'no'); return; }
       const t = T[i++]; let r;
-      try { r = t.fn(); } catch (e) { r = { got: 'error', exp: String(e), ok: false, tol: '' }; }
+      try { r = seeded(1000 + i, t.fn); } catch (e) { r = { got: 'error', exp: String(e), ok: false, tol: '' }; }
       if (r.ok) ok++;
       const row = document.createElement('div'); row.className = 'trow ' + (r.ok ? 'ok' : 'no');
       const cell = (cls, txt) => { const d = document.createElement('div'); d.className = cls; d.innerHTML = String(txt).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/([A-Za-zα-ωφ])_([A-Za-z0-9]+)/g, '$1<sub>$2</sub>'); return d; };

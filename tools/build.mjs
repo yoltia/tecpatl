@@ -71,8 +71,36 @@ for (const [re, want, what] of quoted) for (const m of allText.matchAll(re)) if 
 
 const fill = (t, vars) => t.replace(/\{\{([A-Z_]+)\}\}/g, (m, k) => { if (!(k in vars)) { fail('Marcador sin valor: ' + m); return m; } return vars[k]; });
 const inicio = fill(read('src/pages/inicio.html'), { ...N, ROUTE, CARDS });
-const PAGES = [...stationIds, ...pageIds].map(id => read(`src/pages/${id}.html`)).join('\n');
-const MANIFEST = { version: M.version, stations: M.stations.map(({ id, name, experiments }) => ({ id, name, experiments })), pages: M.pages.map(g => ({ group: g.group, items: g.items.map(({ id, name }) => ({ id, name })) })) };
+// --- estado de validación de cada estación: se cuenta a partir de las pruebas reales ---
+const testsSrc = read('src/js/tests.js'), refSrc = read('src/js/reference.js');
+const count = (src, re) => { const c = {}; for (const m of src.matchAll(re)) c[m[1]] = (c[m[1]] || 0) + 1; return c; };
+const nT = count(testsSrc, /add\('([^']+)'/g), nP = count(refSrc, /"grupo": "([^"]+)"/g);
+const VAL = {
+  cuantica: [['Fundamentos cuánticos'], ['Fundamentos cuánticos'], 'contra datos tabulados: líneas del hidrógeno'],
+  cristal: [['El cristal'], [], 'no aplica: geometría del cristal'],
+  bandas: [['Bandas'], ['Bandas'], 'no aplica: modelo conceptual de enlace fuerte'],
+  red: [['Red y dopado'], [], 'no aplica: animación cualitativa'],
+  estadistica: [['Estadísticas cuánticas'], [], 'no aplica: comparación con la solución exacta'],
+  portadores: [['Nivel de Fermi', 'Constantes'], ['Portadores'], 'contra tablas de referencia (Neamen; Sze y Ng)'],
+  transporte: [['Transporte'], [], 'pendiente: sin práctica de medición todavía'],
+  union: [['Unión PN'], ['Unión PN'], 'pendiente: curva I-V del 1N4148 con el trazador'],
+  diodos: [['Diodos'], ['Diodos'], 'pendiente: curva I-V del 1N4148 con el trazador'],
+  luz: [['Luz y semiconductores'], ['Luz'], 'pendiente: LED y celda solar con el trazador'],
+  bjt: [['Transistor BJT'], ['Transistor BJT'], 'pendiente: curvas del 2N2222 con el trazador'],
+  fet: [['JFET y MOSFET'], [], 'pendiente: curvas del 2N7000 con el trazador'],
+  digital: [['Digital'], [], 'no aplica: modelo de ley cuadrática ideal'],
+  produccion: [['Prueba de producción', 'Rendimiento'], [], 'no aplica: estadística de producción con datos sintéticos']
+};
+const valStrip = id => {
+  const v = VAL[id]; if (!v) return '';
+  const a = v[0].reduce((t, k) => t + (nT[k] || 0), 0), b = v[1].reduce((t, k) => t + (nP['Contra Python · ' + k] || nP[k] || 0), 0);
+  const ex = v[2], st = ex.startsWith('pendiente') ? 'pend' : ex.startsWith('contra') ? 'ok' : 'na';
+  return `<div class="vstate"><b>Estado del modelo</b><span><i class="ok"></i>Verificación numérica: ${a} prueba${a === 1 ? '' : 's'} automática${a === 1 ? '' : 's'}${b ? ` y ${b} comparaci${b === 1 ? 'ón' : 'ones'} con Python` : ''} · <a href="#pruebas">ver pruebas</a></span><span><i class="${st}"></i>Validación experimental: ${ex.replace(/^([^:]+): (.*)$/, '$1 ($2)')}</span></div>`;
+};
+for (const id of stationIds) if (!VAL[id]) fail(`Falta el estado de validación de la estación «${id}» en build.mjs (VAL)`);
+const page = id => { let t = read(`src/pages/${id}.html`); if (VAL[id]) { const k = t.indexOf('<h3>Modelo y límites</h3>'); if (k < 0) fail(`La estación «${id}» no tiene recuadro «Modelo y límites»`); else t = t.slice(0, k + 25) + valStrip(id) + t.slice(k + 25); } return t; };
+const PAGES = [...stationIds, ...pageIds].map(page).join('\n');
+const MANIFEST = { version: M.version, goatcounter: (M.goatcounter || '').trim(), stations: M.stations.map(({ id, name, experiments }) => ({ id, name, experiments })), pages: M.pages.map(g => ({ group: g.group, items: g.items.map(({ id, name }) => ({ id, name })) })) };
 const SCRIPTS = `<script>window.MANIFEST = ${JSON.stringify(MANIFEST)};</script>\n` + M.scripts.map(f => `<script src="js/${f}"></script>`).join('\n');
 let html = fill(read('src/shell.html'), { TITLE: M.title, SIDEBAR, INICIO: inicio, PAGES, SCRIPTS, VERSION: M.version.replace(/\.0$/, '') });
 
