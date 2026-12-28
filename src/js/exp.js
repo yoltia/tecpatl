@@ -2,7 +2,8 @@
   const L = LAB,
     { pal, rgba } = L;
   const kB = CONST.kB,
-    COLS = ['#0b4f8a', '#c1121f', '#0d8a7a', '#a8327f', '#c9822b', '#6d5bd0', '#2f7d32'];
+    COLS = ['#0b4f8a', '#c1121f', '#0d8a7a', '#a8327f', '#c9822b', '#6d5bd0', '#2f7d32'],
+    COLS_OSC = ['#5aa2e6', '#ff5a64', '#2fc4ae', '#e46bbd', '#e5a04f', '#a596f5', '#6fc274']; // las mismas series, legibles sobre fondo oscuro
   const noise = (x, r = 0.01) => x * (1 + r * L.gauss());
   const esc = s =>
     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -673,8 +674,10 @@
     L.text(c, E.yl, x0 + 6, y1 + 2, pal.mut, 12, 'left');
     const series = [...new Set(rows.map(E.ser))];
     ui.series = series;
+    const oscuro = (pal.bg.match(/[\d.]+/g) || [255]).slice(0, 3).every(v => +v < 128),
+      cols = oscuro ? COLS_OSC : COLS;
     const col = s =>
-      s.includes('lab') ? pal.vb : COLS[series.filter(z => !z.includes('lab')).indexOf(s) % COLS.length];
+      s.includes('lab') ? pal.vb : cols[series.filter(z => !z.includes('lab')).indexOf(s) % cols.length];
     c.save();
     c.beginPath();
     c.rect(x0, y1, x1 - x0, y0 - y1);

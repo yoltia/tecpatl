@@ -554,7 +554,7 @@
       const ds = () => {
         const pr = PRODUCTS[S.prod];
         L.$('#v-produccion .binleg').innerHTML = pr.bins
-          .map((b, k) => `<i style="background:${BINCOL[k]}"></i>${sub(b)}`)
+          .map((b, k) => `<span><i style="background:${BINCOL[k]}"></i>${sub(b)}</span>`)
           .join(' ');
         L.$('#prds').innerHTML =
           `<b>Límites de la hoja de datos</b> (${pr.ds}): ` +

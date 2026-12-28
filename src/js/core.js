@@ -32,6 +32,11 @@ window.LAB = (() => {
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
   } catch (e) {}
   const rgba = (c, a) => {
+    // acepta también #rrggbb: antes se leían mal sus dígitos y el color salía casi negro
+    if (c[0] === '#' && c.length === 7) {
+      const n = parseInt(c.slice(1), 16);
+      return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
+    }
     const m = c.match(/[\d.]+/g) || [0, 0, 0];
     return `rgba(${m[0]},${m[1]},${m[2]},${a})`;
   };
