@@ -1,70 +1,1169 @@
 <section class="mod" id="v-union">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true" class=""><rect x="5" y="12" width="19" height="24" rx="2"/><rect x="24" y="12" width="19" height="24" rx="2"/><path d="M11 24h6M33 21v6M30 24h6"/></svg></div><div><small>Unión PN y diodos</small><h2>La unión PN se forma frente a ti</h2><p class="lead">Dos piezas de silicio: una con boro (huecos libres, iones negativos fijos) y otra con fósforo (electrones libres, iones positivos fijos). Únelas y mira lo que pasa: los portadores se difunden a través de la frontera, se recombinan, y dejan iones descubiertos que crean un campo eléctrico. Ese campo frena la difusión. Luego aplica voltaje y mide la corriente.</p><p class="guide"><b>Pregunta guía.</b> ¿Por qué una unión PN deja pasar corriente en un sentido y en el otro casi no?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Explicar la formación de la zona de agotamiento y del potencial de contacto.</li><li>Calcular V<sub>bi</sub>, W y el campo máximo de una unión abrupta.</li><li>Medir la curva I-V de un diodo y obtener su factor de idealidad.</li></ul></details></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button><button type="button" role="tab" data-t="exp" aria-selected="false">Experimento</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
-<div class="pane" data-p="sim">
-<div class="lab">
-<div class="stack">
-<figure><canvas id="pnsim" aria-label="Simulación de partículas de una unión PN"></canvas>
-<div class="legend"><span><i style="border:2px solid var(--vb)"></i>hueco</span><span><i style="background:var(--cb)"></i>electrón</span><span><b style="color:var(--b)">−</b> ion aceptor fijo</span><span><b style="color:var(--p)">+</b> ion donador fijo</span><span><i style="border:2px solid #e0a800"></i>recombinación</span></div></figure>
-<figure><canvas id="pnfld" aria-label="Carga neta, campo eléctrico y energía potencial a lo largo de la unión"></canvas>
-<figcaption>Arriba: carga neta promedio (barras) y campo eléctrico (línea). Abajo: energía potencial de un electrón, que tiene la forma de E<sub>C</sub>(x). Todo calculado de las partículas con la ecuación de Poisson.</figcaption></figure>
-</div>
-<div class="side">
-<div class="row"><button class="btn main" id="pnjoin" type="button">Unir las piezas</button><button class="btn" id="pnpause" type="button">Pausa</button></div>
-<div class="ctl"><label><span>Ritmo de la simulación</span></label><div class="chips" id="pnrate"></div></div>
-<div class="ctl"><label>Dopados</label><div class="chips" id="pnasym"></div></div>
-<div class="ctl"><label for="pnV">Voltaje aplicado <output id="pnVo"></output></label><input type="range" id="pnV" min="-0.3" max="0.3" step="0.01" value="0"></div>
-<div class="read">
-<div><span>Corriente medida</span><b id="rn-i"></b></div>
-<div><span>Altura de la barrera</span><b id="rn-b"></b></div>
-<div><span>Zona de agotamiento</span><b id="rn-w"></b></div>
-<div><span>Portadores libres</span><b id="rn-n"></b></div>
-</div>
-<p class="hint">Para medir la curva I-V: elige un voltaje, espera unos segundos a que la corriente se estabilice y pulsa "Registrar punto". Hazlo con al menos seis voltajes.</p>
-<div class="row"><button class="btn" id="pnrec" type="button">Registrar punto</button><button class="btn" id="pnclr" type="button">Borrar puntos</button></div>
-<canvas id="pniv" aria-label="Curva corriente-voltaje medida"></canvas>
-</div>
-</div>
-<h3 class="mini" style="margin-top:32px">El mismo dispositivo en números reales: silicio a 300 K</h3>
-<div class="lab">
-<figure><canvas id="pnb" aria-label="Diagrama de bandas de la unión PN"></canvas>
-<figcaption>Diagrama de bandas con la aproximación de agotamiento. La franja gris es la zona de agotamiento; las líneas punteadas, los niveles de Fermi de cada lado.</figcaption></figure>
-<div class="side">
-<div class="ctl"><label for="paNA"><span>Dopado lado p, N<sub>A</sub></span> <output id="paNAo"></output></label><input type="range" id="paNA" min="14" max="18" step="0.1" value="16"></div>
-<div class="ctl"><label for="paND"><span>Dopado lado n, N<sub>D</sub></span> <output id="paNDo"></output></label><input type="range" id="paND" min="14" max="18" step="0.1" value="16"></div>
-<div class="ctl"><label for="paV">Voltaje <output id="paVo"></output></label><input type="range" id="paV" min="-2" max="0.8" step="0.01" value="0"></div>
-<div class="read">
-<div><span>Potencial de contacto V<sub>bi</sub></span><b id="ra-b"></b></div>
-<div><span>Ancho W</span><b id="ra-w"></b></div>
-<div><span>x<sub>p</sub> / x<sub>n</sub></span><b id="ra-x"></b></div>
-<div><span>Campo máximo</span><b id="ra-e"></b></div>
-<div class="wide"><span>Corriente ideal (área 0.1 mm²)</span><b id="ra-i"></b></div>
-</div>
-</div>
-</div>
-</div>
-<div class="pane" data-p="exp" hidden><div class="xhost" id="xp-union"></div></div>
-<div class="pane" data-p="preg" hidden><p class="hint">Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación, compruébalo y regresa.</p><div class="quiz" id="q-union"></div></div>
-<div class="pane" data-p="prob" hidden><div class="probs" id="p-union"></div></div>
-<div class="pane" data-p="teo" hidden><div class="theory">
-<div class="nutshell"><small>En pocas palabras</small><h3>Dos lados que se equilibran</h3><p>Pon juntos un pedazo n, con electrones de sobra, y uno p, con huecos de sobra. Los electrones se difunden hacia el lado p y los huecos hacia el n, y al recombinarse dejan atrás iones fijos: una franja sin portadores libres, la zona de agotamiento, con un campo eléctrico que frena más difusión. Ese campo es una barrera de energía. Con voltaje en directa la bajas y fluye mucha corriente; en inversa la subes y casi nada pasa. Esa asimetría es el diodo.</p><p class="ncav"><b>Ojo:</b> La barrera no se puede medir con un voltímetro en las terminales: en equilibrio, los contactos la compensan exactamente.</p></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="">
+        <rect x="5" y="12" width="19" height="24" rx="2" />
+        <rect x="24" y="12" width="19" height="24" rx="2" />
+        <path d="M11 24h6M33 21v6M30 24h6" />
+      </svg>
+    </div>
+    <div>
+      <small>Unión PN y diodos</small>
+      <h2>La unión PN se forma frente a ti</h2>
+      <p class="lead">
+        Dos piezas de silicio: una con boro (huecos libres, iones negativos fijos) y otra con fósforo (electrones
+        libres, iones positivos fijos). Únelas y mira lo que pasa: los portadores se difunden a través de la frontera,
+        se recombinan, y dejan iones descubiertos que crean un campo eléctrico. Ese campo frena la difusión. Luego
+        aplica voltaje y mide la corriente.
+      </p>
+      <p class="guide">
+        <b>Pregunta guía.</b> ¿Por qué una unión PN deja pasar corriente en un sentido y en el otro casi no?
+      </p>
+      <details class="objs">
+        <summary>Objetivos de aprendizaje</summary>
+        <p>Al terminar esta estación podrás:</p>
+        <ul>
+          <li>Explicar la formación de la zona de agotamiento y del potencial de contacto.</li>
+          <li>Calcular V<sub>bi</sub>, W y el campo máximo de una unión abrupta.</li>
+          <li>Medir la curva I-V de un diodo y obtener su factor de idealidad.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button
+    ><button type="button" role="tab" data-t="exp" aria-selected="false">Experimento</button
+    ><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button
+    ><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button
+    ><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button>
+  </div>
+  <div class="pane" data-p="sim">
+    <div class="lab">
+      <div class="stack">
+        <figure>
+          <canvas id="pnsim" aria-label="Simulación de partículas de una unión PN"></canvas>
+          <div class="legend">
+            <span><i style="border: 2px solid var(--vb)"></i>hueco</span
+            ><span><i style="background: var(--cb)"></i>electrón</span
+            ><span><b style="color: var(--b)">−</b> ion aceptor fijo</span
+            ><span><b style="color: var(--p)">+</b> ion donador fijo</span
+            ><span><i style="border: 2px solid #e0a800"></i>recombinación</span>
+          </div>
+        </figure>
+        <figure>
+          <canvas
+            id="pnfld"
+            aria-label="Carga neta, campo eléctrico y energía potencial a lo largo de la unión"></canvas>
+          <figcaption>
+            Arriba: carga neta promedio (barras) y campo eléctrico (línea). Abajo: energía potencial de un electrón, que
+            tiene la forma de E<sub>C</sub>(x). Todo calculado de las partículas con la ecuación de Poisson.
+          </figcaption>
+        </figure>
+      </div>
+      <div class="side">
+        <div class="row">
+          <button class="btn main" id="pnjoin" type="button">Unir las piezas</button
+          ><button class="btn" id="pnpause" type="button">Pausa</button>
+        </div>
+        <div class="ctl">
+          <label><span>Ritmo de la simulación</span></label>
+          <div class="chips" id="pnrate"></div>
+        </div>
+        <div class="ctl">
+          <label>Dopados</label>
+          <div class="chips" id="pnasym"></div>
+        </div>
+        <div class="ctl">
+          <label for="pnV">Voltaje aplicado <output id="pnVo"></output></label
+          ><input type="range" id="pnV" min="-0.3" max="0.3" step="0.01" value="0" />
+        </div>
+        <div class="read">
+          <div><span>Corriente medida</span><b id="rn-i"></b></div>
+          <div><span>Altura de la barrera</span><b id="rn-b"></b></div>
+          <div><span>Zona de agotamiento</span><b id="rn-w"></b></div>
+          <div><span>Portadores libres</span><b id="rn-n"></b></div>
+        </div>
+        <p class="hint">
+          Para medir la curva I-V: elige un voltaje, espera unos segundos a que la corriente se estabilice y pulsa
+          "Registrar punto". Hazlo con al menos seis voltajes.
+        </p>
+        <div class="row">
+          <button class="btn" id="pnrec" type="button">Registrar punto</button
+          ><button class="btn" id="pnclr" type="button">Borrar puntos</button>
+        </div>
+        <canvas id="pniv" aria-label="Curva corriente-voltaje medida"></canvas>
+      </div>
+    </div>
+    <h3 class="mini" style="margin-top: 32px">El mismo dispositivo en números reales: silicio a 300 K</h3>
+    <div class="lab">
+      <figure>
+        <canvas id="pnb" aria-label="Diagrama de bandas de la unión PN"></canvas>
+        <figcaption>
+          Diagrama de bandas con la aproximación de agotamiento. La franja gris es la zona de agotamiento; las líneas
+          punteadas, los niveles de Fermi de cada lado.
+        </figcaption>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label for="paNA"
+            ><span>Dopado lado p, N<sub>A</sub></span> <output id="paNAo"></output></label
+          ><input type="range" id="paNA" min="14" max="18" step="0.1" value="16" />
+        </div>
+        <div class="ctl">
+          <label for="paND"
+            ><span>Dopado lado n, N<sub>D</sub></span> <output id="paNDo"></output></label
+          ><input type="range" id="paND" min="14" max="18" step="0.1" value="16" />
+        </div>
+        <div class="ctl">
+          <label for="paV">Voltaje <output id="paVo"></output></label
+          ><input type="range" id="paV" min="-2" max="0.8" step="0.01" value="0" />
+        </div>
+        <div class="read">
+          <div>
+            <span>Potencial de contacto V<sub>bi</sub></span
+            ><b id="ra-b"></b>
+          </div>
+          <div><span>Ancho W</span><b id="ra-w"></b></div>
+          <div>
+            <span>x<sub>p</sub> / x<sub>n</sub></span
+            ><b id="ra-x"></b>
+          </div>
+          <div><span>Campo máximo</span><b id="ra-e"></b></div>
+          <div class="wide"><span>Corriente ideal (área 0.1 mm²)</span><b id="ra-i"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" data-p="exp" hidden><div class="xhost" id="xp-union"></div></div>
+  <div class="pane" data-p="preg" hidden>
+    <p class="hint">
+      Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación,
+      compruébalo y regresa.
+    </p>
+    <div class="quiz" id="q-union"></div>
+  </div>
+  <div class="pane" data-p="prob" hidden><div class="probs" id="p-union"></div></div>
+  <div class="pane" data-p="teo" hidden>
+    <div class="theory">
+      <div class="nutshell">
+        <small>En pocas palabras</small>
+        <h3>Dos lados que se equilibran</h3>
+        <p>
+          Pon juntos un pedazo n, con electrones de sobra, y uno p, con huecos de sobra. Los electrones se difunden
+          hacia el lado p y los huecos hacia el n, y al recombinarse dejan atrás iones fijos: una franja sin portadores
+          libres, la zona de agotamiento, con un campo eléctrico que frena más difusión. Ese campo es una barrera de
+          energía. Con voltaje en directa la bajas y fluye mucha corriente; en inversa la subes y casi nada pasa. Esa
+          asimetría es el diodo.
+        </p>
+        <p class="ncav">
+          <b>Ojo:</b> La barrera no se puede medir con un voltímetro en las terminales: en equilibrio, los contactos la
+          compensan exactamente.
+        </p>
+      </div>
 
-<div class="symblk"><h3>El símbolo y lo que dice</h3><p>En los diagramas, una unión PN se dibuja como un triángulo contra una barra. El triángulo es una flecha: apunta en la dirección en que la unión sí deja pasar la corriente convencional, del lado p al lado n.</p><div class="symgrid"><figure class="symc"><svg viewBox="0 0 140 90" width="140" height="90" role="img"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 45h50M84 45h48"/><path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12"/><path d="M84 28v34"/></g><text x="18" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">A</text><text x="122" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">K</text></svg><figcaption><b>Diodo (unión PN)</b><span>Ánodo A = lado p; cátodo K = lado n, la barra. Polarizado en directa (A más positivo que K) conduce; en inversa, casi no. Es exactamente la asimetría que ves en la simulación.</span></figcaption></figure></div></div>
+      <div class="symblk">
+        <h3>El símbolo y lo que dice</h3>
+        <p>
+          En los diagramas, una unión PN se dibuja como un triángulo contra una barra. El triángulo es una flecha:
+          apunta en la dirección en que la unión sí deja pasar la corriente convencional, del lado p al lado n.
+        </p>
+        <div class="symgrid">
+          <figure class="symc">
+            <svg viewBox="0 0 140 90" width="140" height="90" role="img">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 45h50M84 45h48" />
+                <path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12" />
+                <path d="M84 28v34" />
+              </g>
+              <text
+                x="18"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                A
+              </text>
+              <text
+                x="122"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                K
+              </text>
+            </svg>
+            <figcaption>
+              <b>Diodo (unión PN)</b
+              ><span
+                >Ánodo A = lado p; cátodo K = lado n, la barra. Polarizado en directa (A más positivo que K) conduce; en
+                inversa, casi no. Es exactamente la asimetría que ves en la simulación.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </div>
 
-<p>La simulación resuelve en cada paso la ecuación de Poisson con la caída de potencial fijada entre contactos:</p>
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi>d</mi><mi>E</mi></mrow><mrow><mi>d</mi><mi>x</mi></mrow></mfrac><mo>=</mo><mfrac><mi>ρ</mi><msub><mi>ε</mi><mi>s</mi></msub></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>ρ</mi><mo>=</mo><mi>q</mi><mtext> </mtext><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>n</mi><mo>+</mo><msubsup><mi>N</mi><mi>D</mi><mo>+</mo></msubsup><mo>−</mo><msubsup><mi>N</mi><mi>A</mi><mo>−</mo></msubsup><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>ϕ</mi><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ϕ</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo><msub><mi>V</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo>−</mo><mi>V</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\frac{dE}{dx}=\frac{\rho}{\varepsilon_s},\qquad \rho=q\,(p-n+N_D^+-N_A^-),\qquad \phi(L)-\phi(0)=V_{bi}-V.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">d</span><span class="mord mathnormal" style="margin-right:0.05764em;">E</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.9436em;vertical-align:-0.836em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.1076em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">ρ</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ρ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mopen">(</span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.105em;vertical-align:-0.2837em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4163em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2837em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.105em;vertical-align:-0.2837em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8213em;"><span style="top:-2.4163em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2837em;"><span></span></span></span></span></span></span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord mathnormal">L</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord">0</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">bi</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mord">.</span></span></span></span></span>
-<p>Aproximación de agotamiento para la unión abrupta:</p>
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>V</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>k</mi><mi>T</mi></mrow><mi>q</mi></mfrac><mi>ln</mi><mo>⁡</mo><mfrac><mrow><msub><mi>N</mi><mi>A</mi></msub><msub><mi>N</mi><mi>D</mi></msub></mrow><msubsup><mi>n</mi><mi>i</mi><mn>2</mn></msubsup></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>W</mi><mo>=</mo><msqrt><mrow><mfrac><mrow><mn>2</mn><msub><mi>ε</mi><mi>s</mi></msub><mo stretchy="false">(</mo><msub><mi>V</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub><mo>−</mo><mi>V</mi><mo stretchy="false">)</mo></mrow><mi>q</mi></mfrac><mrow><mo fence="true">(</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>A</mi></msub></mfrac><mo>+</mo><mfrac><mn>1</mn><msub><mi>N</mi><mi>D</mi></msub></mfrac><mo fence="true">)</mo></mrow></mrow></msqrt><mo separator="true">,</mo><mspace width="2em"/><msub><mi>x</mi><mi>n</mi></msub><msub><mi>N</mi><mi>D</mi></msub><mo>=</mo><msub><mi>x</mi><mi>p</mi></msub><msub><mi>N</mi><mi>A</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">V_{bi}=\frac{kT}{q}\ln\frac{N_AN_D}{n_i^2},\qquad W=\sqrt{\frac{2\varepsilon_s(V_{bi}-V)}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)},\qquad x_nN_D=x_pN_A.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">bi</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.3343em;vertical-align:-0.9629em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mord mathnormal" style="margin-right:0.13889em;">T</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.7959em;"><span style="top:-2.4231em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.0448em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2769em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9629em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">W</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:3.04em;vertical-align:-1.1561em;"></span><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.8839em;"><span class="svg-align" style="top:-5em;"><span class="pstrut" style="height:5em;"></span><span class="mord" style="padding-left:1em;"><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.427em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03588em;">q</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">2</span><span class="mord"><span class="mord mathnormal">ε</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord"><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3361em;"><span style="top:-2.55em;margin-left:-0.2222em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight">bi</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal" style="margin-right:0.22222em;">V</span><span class="mclose">)</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.8804em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span></span></span><span style="top:-3.8439em;"><span class="pstrut" style="height:5em;"></span><span class="hide-tail" style="min-width:1.02em;height:3.08em;"><svg xmlns="http://www.w3.org/2000/svg" width='400em' height='3.08em' viewBox='0 0 400000 3240' preserveAspectRatio='xMinYMin slice'><path d='M473,2793
+      <p>
+        La simulación resuelve en cada paso la ecuación de Poisson con la caída de potencial fijada entre contactos:
+      </p>
+      <span class="katex-display"
+        ><span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+              ><semantics
+                ><mrow
+                  ><mfrac
+                    ><mrow><mi>d</mi><mi>E</mi></mrow
+                    ><mrow><mi>d</mi><mi>x</mi></mrow></mfrac
+                  ><mo>=</mo
+                  ><mfrac
+                    ><mi>ρ</mi><msub><mi>ε</mi><mi>s</mi></msub></mfrac
+                  ><mo separator="true">,</mo><mspace width="2em" /><mi>ρ</mi><mo>=</mo><mi>q</mi><mtext> </mtext
+                  ><mo stretchy="false">(</mo><mi>p</mi><mo>−</mo><mi>n</mi><mo>+</mo
+                  ><msubsup><mi>N</mi><mi>D</mi><mo>+</mo></msubsup
+                  ><mo>−</mo><msubsup><mi>N</mi><mi>A</mi><mo>−</mo></msubsup
+                  ><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em" /><mi>ϕ</mi
+                  ><mo stretchy="false">(</mo><mi>L</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ϕ</mi
+                  ><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo><mo>=</mo
+                  ><msub
+                    ><mi>V</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub
+                  ><mo>−</mo><mi>V</mi><mi mathvariant="normal">.</mi></mrow
+                ><annotation encoding="application/x-tex"
+                  >\frac{dE}{dx}=\frac{\rho}{\varepsilon_s},\qquad \rho=q\,(p-n+N_D^+-N_A^-),\qquad
+                  \phi(L)-\phi(0)=V_{bi}-V.</annotation
+                ></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 2.0574em; vertical-align: -0.686em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.3714em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord mathnormal">d</span><span class="mord mathnormal">x</span></span
+                          ></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord mathnormal">d</span
+                            ><span class="mord mathnormal" style="margin-right: 0.05764em">E</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.686em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1.9436em; vertical-align: -0.836em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.1076em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord"
+                              ><span class="mord mathnormal">ε</span
+                              ><span class="msupsub"
+                                ><span class="vlist-t vlist-t2"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.1514em"
+                                      ><span style="top: -2.55em; margin-left: 0em; margin-right: 0.05em"
+                                        ><span class="pstrut" style="height: 2.7em"></span
+                                        ><span class="sizing reset-size6 size3 mtight"
+                                          ><span class="mord mathnormal mtight">s</span></span
+                                        ></span
+                                      ></span
+                                    ><span class="vlist-s">​</span></span
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.15em"
+                                      ><span></span></span></span></span></span></span></span></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"><span class="mord mathnormal">ρ</span></span></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.836em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mord mathnormal">ρ</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1em; vertical-align: -0.25em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.03588em">q</span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mopen">(</span
+              ><span class="mord mathnormal">p</span><span class="mspace" style="margin-right: 0.2222em"></span
+              ><span class="mbin">−</span><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.6667em; vertical-align: -0.0833em"></span
+              ><span class="mord mathnormal">n</span><span class="mspace" style="margin-right: 0.2222em"></span
+              ><span class="mbin">+</span><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1.105em; vertical-align: -0.2837em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8213em"
+                        ><span style="top: -2.4163em; margin-left: -0.109em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight" style="margin-right: 0.02778em">D</span></span
+                          ></span
+                        ><span style="top: -3.113em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">+</span></span></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.2837em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">−</span
+              ><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1.105em; vertical-align: -0.2837em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8213em"
+                        ><span style="top: -2.4163em; margin-left: -0.109em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">A</span></span
+                          ></span
+                        ><span style="top: -3.113em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">−</span></span></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.2837em"><span></span></span></span></span></span></span
+              ><span class="mclose">)</span><span class="mpunct">,</span
+              ><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mord mathnormal">ϕ</span
+              ><span class="mopen">(</span><span class="mord mathnormal">L</span><span class="mclose">)</span
+              ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">−</span
+              ><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1em; vertical-align: -0.25em"></span
+              ><span class="mord mathnormal">ϕ</span><span class="mopen">(</span><span class="mord">0</span
+              ><span class="mclose">)</span><span class="mspace" style="margin-right: 0.2778em"></span
+              ><span class="mrel">=</span><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.8333em; vertical-align: -0.15em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.22222em">V</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.3361em"
+                        ><span style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mathnormal mtight">bi</span></span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">−</span
+              ><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.6833em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.22222em">V</span><span class="mord">.</span></span
+            ></span
+          ></span
+        ></span
+      >
+      <p>Aproximación de agotamiento para la unión abrupta:</p>
+      <span class="katex-display"
+        ><span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+              ><semantics
+                ><mrow
+                  ><msub
+                    ><mi>V</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub
+                  ><mo>=</mo
+                  ><mfrac
+                    ><mrow><mi>k</mi><mi>T</mi></mrow
+                    ><mi>q</mi></mfrac
+                  ><mi>ln</mi><mo>⁡</mo
+                  ><mfrac
+                    ><mrow
+                      ><msub><mi>N</mi><mi>A</mi></msub
+                      ><msub><mi>N</mi><mi>D</mi></msub></mrow
+                    ><msubsup><mi>n</mi><mi>i</mi><mn>2</mn></msubsup></mfrac
+                  ><mo separator="true">,</mo><mspace width="2em" /><mi>W</mi><mo>=</mo
+                  ><msqrt
+                    ><mrow
+                      ><mfrac
+                        ><mrow
+                          ><mn>2</mn><msub><mi>ε</mi><mi>s</mi></msub
+                          ><mo stretchy="false">(</mo
+                          ><msub
+                            ><mi>V</mi><mrow><mi>b</mi><mi>i</mi></mrow></msub
+                          ><mo>−</mo><mi>V</mi><mo stretchy="false">)</mo></mrow
+                        ><mi>q</mi></mfrac
+                      ><mrow
+                        ><mo fence="true">(</mo
+                        ><mfrac
+                          ><mn>1</mn><msub><mi>N</mi><mi>A</mi></msub></mfrac
+                        ><mo>+</mo
+                        ><mfrac
+                          ><mn>1</mn><msub><mi>N</mi><mi>D</mi></msub></mfrac
+                        ><mo fence="true">)</mo></mrow
+                      ></mrow
+                    ></msqrt
+                  ><mo separator="true">,</mo><mspace width="2em" /><msub><mi>x</mi><mi>n</mi></msub
+                  ><msub><mi>N</mi><mi>D</mi></msub
+                  ><mo>=</mo><msub><mi>x</mi><mi>p</mi></msub
+                  ><msub><mi>N</mi><mi>A</mi></msub
+                  ><mi mathvariant="normal">.</mi></mrow
+                ><annotation encoding="application/x-tex"
+                  >V_{bi}=\frac{kT}{q}\ln\frac{N_AN_D}{n_i^2},\qquad
+                  W=\sqrt{\frac{2\varepsilon_s(V_{bi}-V)}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)},\qquad
+                  x_nN_D=x_pN_A.</annotation
+                ></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 0.8333em; vertical-align: -0.15em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.22222em">V</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.3361em"
+                        ><span style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mathnormal mtight">bi</span></span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 2.3343em; vertical-align: -0.9629em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.3714em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord mathnormal" style="margin-right: 0.03588em">q</span></span
+                          ></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord mathnormal" style="margin-right: 0.03148em">k</span
+                            ><span class="mord mathnormal" style="margin-right: 0.13889em">T</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8804em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mop">ln</span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.3603em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord"
+                              ><span class="mord mathnormal">n</span
+                              ><span class="msupsub"
+                                ><span class="vlist-t vlist-t2"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.7959em"
+                                      ><span style="top: -2.4231em; margin-left: 0em; margin-right: 0.05em"
+                                        ><span class="pstrut" style="height: 2.7em"></span
+                                        ><span class="sizing reset-size6 size3 mtight"
+                                          ><span class="mord mathnormal mtight">i</span></span
+                                        ></span
+                                      ><span style="top: -3.0448em; margin-right: 0.05em"
+                                        ><span class="pstrut" style="height: 2.7em"></span
+                                        ><span class="sizing reset-size6 size3 mtight"
+                                          ><span class="mord mtight">2</span></span
+                                        ></span
+                                      ></span
+                                    ><span class="vlist-s">​</span></span
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.2769em"
+                                      ><span></span></span></span></span></span></span></span></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord"
+                              ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                              ><span class="msupsub"
+                                ><span class="vlist-t vlist-t2"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.3283em"
+                                      ><span style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                                        ><span class="pstrut" style="height: 2.7em"></span
+                                        ><span class="sizing reset-size6 size3 mtight"
+                                          ><span class="mord mathnormal mtight">A</span></span
+                                        ></span
+                                      ></span
+                                    ><span class="vlist-s">​</span></span
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.15em"
+                                      ><span></span></span></span></span></span></span
+                            ><span class="mord"
+                              ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                              ><span class="msupsub"
+                                ><span class="vlist-t vlist-t2"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.3283em"
+                                      ><span style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                                        ><span class="pstrut" style="height: 2.7em"></span
+                                        ><span class="sizing reset-size6 size3 mtight"
+                                          ><span class="mord mathnormal mtight" style="margin-right: 0.02778em"
+                                            >D</span
+                                          ></span
+                                        ></span
+                                      ></span
+                                    ><span class="vlist-s">​</span></span
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.15em"
+                                      ><span></span></span></span></span></span></span></span></span></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.9629em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.13889em">W</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 3.04em; vertical-align: -1.1561em"></span
+              ><span class="mord sqrt"
+                ><span class="vlist-t vlist-t2"
+                  ><span class="vlist-r"
+                    ><span class="vlist" style="height: 1.8839em"
+                      ><span class="svg-align" style="top: -5em"
+                        ><span class="pstrut" style="height: 5em"></span
+                        ><span class="mord" style="padding-left: 1em"
+                          ><span class="mord"
+                            ><span class="mopen nulldelimiter"></span
+                            ><span class="mfrac"
+                              ><span class="vlist-t vlist-t2"
+                                ><span class="vlist-r"
+                                  ><span class="vlist" style="height: 1.427em"
+                                    ><span style="top: -2.314em"
+                                      ><span class="pstrut" style="height: 3em"></span
+                                      ><span class="mord"
+                                        ><span class="mord mathnormal" style="margin-right: 0.03588em">q</span></span
+                                      ></span
+                                    ><span style="top: -3.23em"
+                                      ><span class="pstrut" style="height: 3em"></span
+                                      ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                                    ><span style="top: -3.677em"
+                                      ><span class="pstrut" style="height: 3em"></span
+                                      ><span class="mord"
+                                        ><span class="mord">2</span
+                                        ><span class="mord"
+                                          ><span class="mord mathnormal">ε</span
+                                          ><span class="msupsub"
+                                            ><span class="vlist-t vlist-t2"
+                                              ><span class="vlist-r"
+                                                ><span class="vlist" style="height: 0.1514em"
+                                                  ><span style="top: -2.55em; margin-left: 0em; margin-right: 0.05em"
+                                                    ><span class="pstrut" style="height: 2.7em"></span
+                                                    ><span class="sizing reset-size6 size3 mtight"
+                                                      ><span class="mord mathnormal mtight">s</span></span
+                                                    ></span
+                                                  ></span
+                                                ><span class="vlist-s">​</span></span
+                                              ><span class="vlist-r"
+                                                ><span class="vlist" style="height: 0.15em"
+                                                  ><span></span></span></span></span></span></span
+                                        ><span class="mopen">(</span
+                                        ><span class="mord"
+                                          ><span class="mord mathnormal" style="margin-right: 0.22222em">V</span
+                                          ><span class="msupsub"
+                                            ><span class="vlist-t vlist-t2"
+                                              ><span class="vlist-r"
+                                                ><span class="vlist" style="height: 0.3361em"
+                                                  ><span
+                                                    style="top: -2.55em; margin-left: -0.2222em; margin-right: 0.05em"
+                                                    ><span class="pstrut" style="height: 2.7em"></span
+                                                    ><span class="sizing reset-size6 size3 mtight"
+                                                      ><span class="mord mtight"
+                                                        ><span class="mord mathnormal mtight">bi</span></span
+                                                      ></span
+                                                    ></span
+                                                  ></span
+                                                ><span class="vlist-s">​</span></span
+                                              ><span class="vlist-r"
+                                                ><span class="vlist" style="height: 0.15em"
+                                                  ><span></span></span></span></span></span></span
+                                        ><span class="mspace" style="margin-right: 0.2222em"></span
+                                        ><span class="mbin">−</span
+                                        ><span class="mspace" style="margin-right: 0.2222em"></span
+                                        ><span class="mord mathnormal" style="margin-right: 0.22222em">V</span
+                                        ><span class="mclose">)</span></span
+                                      ></span
+                                    ></span
+                                  ><span class="vlist-s">​</span></span
+                                ><span class="vlist-r"
+                                  ><span class="vlist" style="height: 0.8804em"><span></span></span></span></span></span
+                            ><span class="mclose nulldelimiter"></span></span
+                          ><span class="mspace" style="margin-right: 0.1667em"></span
+                          ><span class="minner"
+                            ><span class="mopen delimcenter" style="top: 0em"
+                              ><span class="delimsizing size3">(</span></span
+                            ><span class="mord"
+                              ><span class="mopen nulldelimiter"></span
+                              ><span class="mfrac"
+                                ><span class="vlist-t vlist-t2"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 1.3214em"
+                                      ><span style="top: -2.314em"
+                                        ><span class="pstrut" style="height: 3em"></span
+                                        ><span class="mord"
+                                          ><span class="mord"
+                                            ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                                            ><span class="msupsub"
+                                              ><span class="vlist-t vlist-t2"
+                                                ><span class="vlist-r"
+                                                  ><span class="vlist" style="height: 0.3283em"
+                                                    ><span
+                                                      style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                                                      ><span class="pstrut" style="height: 2.7em"></span
+                                                      ><span class="sizing reset-size6 size3 mtight"
+                                                        ><span class="mord mathnormal mtight">A</span></span
+                                                      ></span
+                                                    ></span
+                                                  ><span class="vlist-s">​</span></span
+                                                ><span class="vlist-r"
+                                                  ><span class="vlist" style="height: 0.15em"
+                                                    ><span></span></span></span></span></span></span></span></span
+                                      ><span style="top: -3.23em"
+                                        ><span class="pstrut" style="height: 3em"></span
+                                        ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                                      ><span style="top: -3.677em"
+                                        ><span class="pstrut" style="height: 3em"></span
+                                        ><span class="mord"><span class="mord">1</span></span></span
+                                      ></span
+                                    ><span class="vlist-s">​</span></span
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.836em"
+                                      ><span></span></span></span></span></span
+                              ><span class="mclose nulldelimiter"></span></span
+                            ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">+</span
+                            ><span class="mspace" style="margin-right: 0.2222em"></span
+                            ><span class="mord"
+                              ><span class="mopen nulldelimiter"></span
+                              ><span class="mfrac"
+                                ><span class="vlist-t vlist-t2"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 1.3214em"
+                                      ><span style="top: -2.314em"
+                                        ><span class="pstrut" style="height: 3em"></span
+                                        ><span class="mord"
+                                          ><span class="mord"
+                                            ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                                            ><span class="msupsub"
+                                              ><span class="vlist-t vlist-t2"
+                                                ><span class="vlist-r"
+                                                  ><span class="vlist" style="height: 0.3283em"
+                                                    ><span
+                                                      style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                                                      ><span class="pstrut" style="height: 2.7em"></span
+                                                      ><span class="sizing reset-size6 size3 mtight"
+                                                        ><span
+                                                          class="mord mathnormal mtight"
+                                                          style="margin-right: 0.02778em"
+                                                          >D</span
+                                                        ></span
+                                                      ></span
+                                                    ></span
+                                                  ><span class="vlist-s">​</span></span
+                                                ><span class="vlist-r"
+                                                  ><span class="vlist" style="height: 0.15em"
+                                                    ><span></span></span></span></span></span></span></span></span
+                                      ><span style="top: -3.23em"
+                                        ><span class="pstrut" style="height: 3em"></span
+                                        ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                                      ><span style="top: -3.677em"
+                                        ><span class="pstrut" style="height: 3em"></span
+                                        ><span class="mord"><span class="mord">1</span></span></span
+                                      ></span
+                                    ><span class="vlist-s">​</span></span
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.836em"
+                                      ><span></span></span></span></span></span
+                              ><span class="mclose nulldelimiter"></span></span
+                            ><span class="mclose delimcenter" style="top: 0em"
+                              ><span class="delimsizing size3">)</span></span
+                            ></span
+                          ></span
+                        ></span
+                      ><span style="top: -3.8439em"
+                        ><span class="pstrut" style="height: 5em"></span
+                        ><span class="hide-tail" style="min-width: 1.02em; height: 3.08em"
+                          ><svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="400em"
+                            height="3.08em"
+                            viewBox="0 0 400000 3240"
+                            preserveAspectRatio="xMinYMin slice">
+                            <path
+                              d="M473,2793
 c339.3,-1799.3,509.3,-2700,510,-2702 l0 -0
 c3.3,-7.3,9.3,-11,18,-11 H400000v40H1017.7
 s-90.5,478,-276.2,1466c-185.7,988,-279.5,1483,-281.5,1485c-2,6,-10,9,-24,9
 c-8,0,-12,-0.7,-12,-2c0,-1.3,-5.3,-32,-16,-92c-50.7,-293.3,-119.7,-693.3,-207,-1200
 c0,-1.3,-5.3,8.7,-16,30c-10.7,21.3,-21.3,42.7,-32,64s-16,33,-16,33s-26,-26,-26,-26
 s76,-153,76,-153s77,-151,77,-151c0.7,0.7,35.7,202,105,604c67.3,400.7,102,602.7,104,
-606zM1001 80h400000v40H1017.7z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:1.1561em;"><span></span></span></span></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.9694em;vertical-align:-0.2861em;"></span><span class="mord"><span class="mord mathnormal">x</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span>
-<p>Ecuación del diodo, con factor de idealidad <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span> (1 en el caso ideal):</p>
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>I</mi><mo>=</mo><msub><mi>I</mi><mi>s</mi></msub><mrow><mo fence="true">(</mo><msup><mi>e</mi><mrow><mi>q</mi><mi>V</mi><mi mathvariant="normal">/</mi><mi>n</mi><mi>k</mi><mi>T</mi></mrow></msup><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><msub><mi>I</mi><mi>s</mi></msub><mo>=</mo><mi>q</mi><mi>A</mi><mtext> </mtext><msubsup><mi>n</mi><mi>i</mi><mn>2</mn></msubsup><mrow><mo fence="true">(</mo><mfrac><msub><mi>D</mi><mi>n</mi></msub><mrow><msub><mi>L</mi><mi>n</mi></msub><msub><mi>N</mi><mi>A</mi></msub></mrow></mfrac><mo>+</mo><mfrac><msub><mi>D</mi><mi>p</mi></msub><mrow><msub><mi>L</mi><mi>p</mi></msub><msub><mi>N</mi><mi>D</mi></msub></mrow></mfrac><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">I=I_s\left(e^{qV/nkT}-1\right),\qquad I_s=qA\,n_i^2\left(\frac{D_n}{L_nN_A}+\frac{D_p}{L_pN_D}\right).</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.8em;vertical-align:-0.65em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size2">(</span></span><span class="mord"><span class="mord mathnormal">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.938em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mathnormal mtight" style="margin-right:0.03588em;">q</span><span class="mord mathnormal mtight" style="margin-right:0.22222em;">V</span><span class="mord mtight">/</span><span class="mord mathnormal mtight" style="margin-right:0.03148em;">nk</span><span class="mord mathnormal mtight" style="margin-right:0.13889em;">T</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size2">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07847em;">I</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0785em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">s</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.4221em;vertical-align:-0.9721em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">q</span><span class="mord mathnormal">A</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8641em;"><span style="top:-2.453em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">i</span></span></span><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.247em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner"><span class="mopen delimcenter" style="top:0em;"><span class="delimsizing size3">(</span></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">A</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.836em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">L</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10903em;">N</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:-0.109em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight" style="margin-right:0.02778em;">D</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal" style="margin-right:0.02778em;">D</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0278em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">p</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2861em;"><span></span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.9721em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose delimcenter" style="top:0em;"><span class="delimsizing size3">)</span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">.</span></span></span></span></span>
-<p class="note">Modelo real: Si a 300 K, D<sub>n</sub> = 35 y D<sub>p</sub> = 12 cm²/s, L = 100 µm, A = 10⁻³ cm². La simulación de partículas usa unidades propias, con una barrera de equilibrio de unos 0.34 eV.</p>
-<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Simulación de partículas en una dimensión: cada portador sigue deriva más difusión con D/μ = kT/q, y el campo se recalcula en cada paso con la ecuación de Poisson, con la caída de potencial fijada entre contactos (V<sub>bi</sub> − V). Es autoconsistente en el campo: en equilibrio la corriente neta es cero y la barrera coincide con V<sub>bi</sub> (comprobado en las pruebas). El panel en números reales usa la aproximación de agotamiento y el diodo ideal de Shockley.</p><p><b>Aproximaciones.</b> La simulación usa unidades propias (barrera de equilibrio de unos 0.34 eV), recombinación bimolecular por celdas y generación térmica uniforme en lugar del modelo de Shockley-Read-Hall, y contactos como reservorios ideales. El modelo analítico supone unión abrupta, baja inyección y ninguna recombinación dentro de la zona de agotamiento.</p><p><b>Deja de valer cuando.</b> Hay alta inyección, resistencia en serie, ruptura, recombinación en la zona de agotamiento (factor de idealidad cercano a 2) o uniones graduales.</p><p class="refs"><b>Referencias.</b> W. Shockley, Bell Syst. Tech. J. 28, 435 (1949); S. M. Sze y K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 2; D. A. Neamen, <i>Semiconductor Physics and Devices</i>, 4.ª ed. (McGraw-Hill, 2012), cap. 7 y 8; C. Jacoboni y P. Lugli, <i>The Monte Carlo Method for Semiconductor Device Simulation</i> (Springer, 1989).</p></div>
-</div></div>
+606zM1001 80h400000v40H1017.7z" /></svg></span></span></span
+                    ><span class="vlist-s">​</span></span
+                  ><span class="vlist-r"
+                    ><span class="vlist" style="height: 1.1561em"><span></span></span></span></span></span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal">x</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.1514em"
+                        ><span style="top: -2.55em; margin-left: 0em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">n</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.3283em"
+                        ><span style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight" style="margin-right: 0.02778em">D</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.9694em; vertical-align: -0.2861em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal">x</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.1514em"
+                        ><span style="top: -2.55em; margin-left: 0em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">p</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.2861em"><span></span></span></span></span></span></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.3283em"
+                        ><span style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">A</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mord">.</span></span
+            ></span
+          ></span
+        ></span
+      >
+      <p>
+        Ecuación del diodo, con factor de idealidad
+        <span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML"
+              ><semantics
+                ><mrow><mi>n</mi></mrow
+                ><annotation encoding="application/x-tex">n</annotation></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 0.4306em"></span><span class="mord mathnormal">n</span></span
+            ></span
+          ></span
+        >
+        (1 en el caso ideal):
+      </p>
+      <span class="katex-display"
+        ><span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+              ><semantics
+                ><mrow
+                  ><mi>I</mi><mo>=</mo><msub><mi>I</mi><mi>s</mi></msub
+                  ><mrow
+                    ><mo fence="true">(</mo
+                    ><msup
+                      ><mi>e</mi
+                      ><mrow
+                        ><mi>q</mi><mi>V</mi><mi mathvariant="normal">/</mi><mi>n</mi><mi>k</mi><mi>T</mi></mrow
+                      ></msup
+                    ><mo>−</mo><mn>1</mn><mo fence="true">)</mo></mrow
+                  ><mo separator="true">,</mo><mspace width="2em" /><msub><mi>I</mi><mi>s</mi></msub
+                  ><mo>=</mo><mi>q</mi><mi>A</mi><mtext> </mtext><msubsup><mi>n</mi><mi>i</mi><mn>2</mn></msubsup
+                  ><mrow
+                    ><mo fence="true">(</mo
+                    ><mfrac
+                      ><msub><mi>D</mi><mi>n</mi></msub
+                      ><mrow
+                        ><msub><mi>L</mi><mi>n</mi></msub
+                        ><msub><mi>N</mi><mi>A</mi></msub></mrow
+                      ></mfrac
+                    ><mo>+</mo
+                    ><mfrac
+                      ><msub><mi>D</mi><mi>p</mi></msub
+                      ><mrow
+                        ><msub><mi>L</mi><mi>p</mi></msub
+                        ><msub><mi>N</mi><mi>D</mi></msub></mrow
+                      ></mfrac
+                    ><mo fence="true">)</mo></mrow
+                  ><mi mathvariant="normal">.</mi></mrow
+                ><annotation encoding="application/x-tex"
+                  >I=I_s\left(e^{qV/nkT}-1\right),\qquad
+                  I_s=qA\,n_i^2\left(\frac{D_n}{L_nN_A}+\frac{D_p}{L_pN_D}\right).</annotation
+                ></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 0.6833em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.07847em">I</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1.8em; vertical-align: -0.65em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.07847em">I</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.1514em"
+                        ><span style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">s</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="minner"
+                ><span class="mopen delimcenter" style="top: 0em"><span class="delimsizing size2">(</span></span
+                ><span class="mord"
+                  ><span class="mord mathnormal">e</span
+                  ><span class="msupsub"
+                    ><span class="vlist-t"
+                      ><span class="vlist-r"
+                        ><span class="vlist" style="height: 0.938em"
+                          ><span style="top: -3.113em; margin-right: 0.05em"
+                            ><span class="pstrut" style="height: 2.7em"></span
+                            ><span class="sizing reset-size6 size3 mtight"
+                              ><span class="mord mtight"
+                                ><span class="mord mathnormal mtight" style="margin-right: 0.03588em">q</span
+                                ><span class="mord mathnormal mtight" style="margin-right: 0.22222em">V</span
+                                ><span class="mord mtight">/</span
+                                ><span class="mord mathnormal mtight" style="margin-right: 0.03148em">nk</span
+                                ><span class="mord mathnormal mtight" style="margin-right: 0.13889em">T</span></span
+                              ></span
+                            ></span
+                          ></span
+                        ></span
+                      ></span
+                    ></span
+                  ></span
+                ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">−</span
+                ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mord">1</span
+                ><span class="mclose delimcenter" style="top: 0em"><span class="delimsizing size2">)</span></span></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mpunct">,</span
+              ><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal" style="margin-right: 0.07847em">I</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.1514em"
+                        ><span style="top: -2.55em; margin-left: -0.0785em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">s</span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.15em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 2.4221em; vertical-align: -0.9721em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.03588em">q</span
+              ><span class="mord mathnormal">A</span><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord"
+                ><span class="mord mathnormal">n</span
+                ><span class="msupsub"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8641em"
+                        ><span style="top: -2.453em; margin-left: 0em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mathnormal mtight">i</span></span
+                          ></span
+                        ><span style="top: -3.113em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.247em"><span></span></span></span></span></span></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="minner"
+                ><span class="mopen delimcenter" style="top: 0em"><span class="delimsizing size3">(</span></span
+                ><span class="mord"
+                  ><span class="mopen nulldelimiter"></span
+                  ><span class="mfrac"
+                    ><span class="vlist-t vlist-t2"
+                      ><span class="vlist-r"
+                        ><span class="vlist" style="height: 1.3603em"
+                          ><span style="top: -2.314em"
+                            ><span class="pstrut" style="height: 3em"></span
+                            ><span class="mord"
+                              ><span class="mord"
+                                ><span class="mord mathnormal">L</span
+                                ><span class="msupsub"
+                                  ><span class="vlist-t vlist-t2"
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.1514em"
+                                        ><span style="top: -2.55em; margin-left: 0em; margin-right: 0.05em"
+                                          ><span class="pstrut" style="height: 2.7em"></span
+                                          ><span class="sizing reset-size6 size3 mtight"
+                                            ><span class="mord mathnormal mtight">n</span></span
+                                          ></span
+                                        ></span
+                                      ><span class="vlist-s">​</span></span
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.15em"
+                                        ><span></span></span></span></span></span></span
+                              ><span class="mord"
+                                ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                                ><span class="msupsub"
+                                  ><span class="vlist-t vlist-t2"
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.3283em"
+                                        ><span style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                                          ><span class="pstrut" style="height: 2.7em"></span
+                                          ><span class="sizing reset-size6 size3 mtight"
+                                            ><span class="mord mathnormal mtight">A</span></span
+                                          ></span
+                                        ></span
+                                      ><span class="vlist-s">​</span></span
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.15em"
+                                        ><span></span></span></span></span></span></span></span></span
+                          ><span style="top: -3.23em"
+                            ><span class="pstrut" style="height: 3em"></span
+                            ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                          ><span style="top: -3.677em"
+                            ><span class="pstrut" style="height: 3em"></span
+                            ><span class="mord"
+                              ><span class="mord"
+                                ><span class="mord mathnormal" style="margin-right: 0.02778em">D</span
+                                ><span class="msupsub"
+                                  ><span class="vlist-t vlist-t2"
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.1514em"
+                                        ><span style="top: -2.55em; margin-left: -0.0278em; margin-right: 0.05em"
+                                          ><span class="pstrut" style="height: 2.7em"></span
+                                          ><span class="sizing reset-size6 size3 mtight"
+                                            ><span class="mord mathnormal mtight">n</span></span
+                                          ></span
+                                        ></span
+                                      ><span class="vlist-s">​</span></span
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.15em"
+                                        ><span></span></span></span></span></span></span></span></span></span
+                        ><span class="vlist-s">​</span></span
+                      ><span class="vlist-r"
+                        ><span class="vlist" style="height: 0.836em"><span></span></span></span></span></span
+                  ><span class="mclose nulldelimiter"></span></span
+                ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">+</span
+                ><span class="mspace" style="margin-right: 0.2222em"></span
+                ><span class="mord"
+                  ><span class="mopen nulldelimiter"></span
+                  ><span class="mfrac"
+                    ><span class="vlist-t vlist-t2"
+                      ><span class="vlist-r"
+                        ><span class="vlist" style="height: 1.3603em"
+                          ><span style="top: -2.314em"
+                            ><span class="pstrut" style="height: 3em"></span
+                            ><span class="mord"
+                              ><span class="mord"
+                                ><span class="mord mathnormal">L</span
+                                ><span class="msupsub"
+                                  ><span class="vlist-t vlist-t2"
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.1514em"
+                                        ><span style="top: -2.55em; margin-left: 0em; margin-right: 0.05em"
+                                          ><span class="pstrut" style="height: 2.7em"></span
+                                          ><span class="sizing reset-size6 size3 mtight"
+                                            ><span class="mord mathnormal mtight">p</span></span
+                                          ></span
+                                        ></span
+                                      ><span class="vlist-s">​</span></span
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.2861em"
+                                        ><span></span></span></span></span></span></span
+                              ><span class="mord"
+                                ><span class="mord mathnormal" style="margin-right: 0.10903em">N</span
+                                ><span class="msupsub"
+                                  ><span class="vlist-t vlist-t2"
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.3283em"
+                                        ><span style="top: -2.55em; margin-left: -0.109em; margin-right: 0.05em"
+                                          ><span class="pstrut" style="height: 2.7em"></span
+                                          ><span class="sizing reset-size6 size3 mtight"
+                                            ><span class="mord mathnormal mtight" style="margin-right: 0.02778em"
+                                              >D</span
+                                            ></span
+                                          ></span
+                                        ></span
+                                      ><span class="vlist-s">​</span></span
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.15em"
+                                        ><span></span></span></span></span></span></span></span></span
+                          ><span style="top: -3.23em"
+                            ><span class="pstrut" style="height: 3em"></span
+                            ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                          ><span style="top: -3.677em"
+                            ><span class="pstrut" style="height: 3em"></span
+                            ><span class="mord"
+                              ><span class="mord"
+                                ><span class="mord mathnormal" style="margin-right: 0.02778em">D</span
+                                ><span class="msupsub"
+                                  ><span class="vlist-t vlist-t2"
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.1514em"
+                                        ><span style="top: -2.55em; margin-left: -0.0278em; margin-right: 0.05em"
+                                          ><span class="pstrut" style="height: 2.7em"></span
+                                          ><span class="sizing reset-size6 size3 mtight"
+                                            ><span class="mord mathnormal mtight">p</span></span
+                                          ></span
+                                        ></span
+                                      ><span class="vlist-s">​</span></span
+                                    ><span class="vlist-r"
+                                      ><span class="vlist" style="height: 0.2861em"
+                                        ><span></span></span></span></span></span></span></span></span></span
+                        ><span class="vlist-s">​</span></span
+                      ><span class="vlist-r"
+                        ><span class="vlist" style="height: 0.9721em"><span></span></span></span></span></span
+                  ><span class="mclose nulldelimiter"></span></span
+                ><span class="mclose delimcenter" style="top: 0em"><span class="delimsizing size3">)</span></span></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mord">.</span></span
+            ></span
+          ></span
+        ></span
+      >
+      <p class="note">
+        Modelo real: Si a 300 K, D<sub>n</sub> = 35 y D<sub>p</sub> = 12 cm²/s, L = 100 µm, A = 10⁻³ cm². La simulación
+        de partículas usa unidades propias, con una barrera de equilibrio de unos 0.34 eV.
+      </p>
+      <div class="limits">
+        <h3>Modelo y límites</h3>
+        <p>
+          <b>Qué se calcula.</b> Simulación de partículas en una dimensión: cada portador sigue deriva más difusión con
+          D/μ = kT/q, y el campo se recalcula en cada paso con la ecuación de Poisson, con la caída de potencial fijada
+          entre contactos (V<sub>bi</sub> − V). Es autoconsistente en el campo: en equilibrio la corriente neta es cero
+          y la barrera coincide con V<sub>bi</sub> (comprobado en las pruebas). El panel en números reales usa la
+          aproximación de agotamiento y el diodo ideal de Shockley.
+        </p>
+        <p>
+          <b>Aproximaciones.</b> La simulación usa unidades propias (barrera de equilibrio de unos 0.34 eV),
+          recombinación bimolecular por celdas y generación térmica uniforme en lugar del modelo de Shockley-Read-Hall,
+          y contactos como reservorios ideales. El modelo analítico supone unión abrupta, baja inyección y ninguna
+          recombinación dentro de la zona de agotamiento.
+        </p>
+        <p>
+          <b>Deja de valer cuando.</b> Hay alta inyección, resistencia en serie, ruptura, recombinación en la zona de
+          agotamiento (factor de idealidad cercano a 2) o uniones graduales.
+        </p>
+        <p class="refs">
+          <b>Referencias.</b> W. Shockley, Bell Syst. Tech. J. 28, 435 (1949); S. M. Sze y K. K. Ng,
+          <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 2; D. A. Neamen,
+          <i>Semiconductor Physics and Devices</i>, 4.ª ed. (McGraw-Hill, 2012), cap. 7 y 8; C. Jacoboni y P. Lugli,
+          <i>The Monte Carlo Method for Semiconductor Device Simulation</i> (Springer, 1989).
+        </p>
+      </div>
+    </div>
+  </div>
 </section>

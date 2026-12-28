@@ -1,44 +1,166 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}}</title>
-<link rel="stylesheet" href="css/lab.css">
-<link rel="icon" href="icons/favicon.ico" sizes="any">
-<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="claude:search" content="Tecpatl: laboratorio virtual de física de semiconductores con catorce estaciones animadas: fundamentos cuánticos, cristal de silicio en 3D, bandas, red con dopado, estadísticas cuánticas, nivel de Fermi, transporte, unión PN, diodos, luz, transistor BJT y JFET y MOSFET. Cada estación tiene simulación, preguntas de opción múltiple, problemas numéricos con datos aleatorios y teoría. Similar a simulaciones PhET, con menú lateral y avance del estudiante.">
-<link rel="preload" href="vendor/fonts/source-sans-3-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="vendor/fonts/stix-two-text-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="vendor/fonts.css">
-<link rel="stylesheet" href="vendor/katex/katex.min.css">
-</head>
-<body>
-<header class="top">
-<button type="button" id="menu" aria-label="Abrir el menú de estaciones"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-<a class="brand" href="#inicio"><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M20 2.5C29 10 31.5 24 20 37.5 8.5 24 11 10 20 2.5Z"/><path d="M20 6v28" opacity=".75"/><path d="M20 12l-5.6 4.2M20 12l5.6 4.2M20 20.5l-6.6 4.6M20 20.5l6.6 4.6M20 28.5l-4.2 3.2M20 28.5l4.2 3.2" opacity=".55"/></g><circle cx="20" cy="20.5" r="3.2" fill="#5aa2e6"/></svg><span><b>Tecpatl</b><small>Laboratorio virtual de semiconductores</small></span></a>
-<div class="spd" role="group" aria-label="Velocidad de la animación" title="Velocidad de la animación"><button type="button" data-v="0.3" aria-label="Animación lenta" title="Lenta"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l7 6-7 6Z" fill="currentColor"/></svg></button><button type="button" data-v="0.6" aria-label="Animación normal" title="Normal"><svg viewBox="0 0 24 24" width="18" height="14" aria-hidden="true"><path d="M4 6l7 6-7 6ZM12 6l7 6-7 6Z" fill="currentColor"/></svg></button><button type="button" data-v="1" aria-label="Animación rápida" title="Rápida"><svg viewBox="0 0 30 24" width="22" height="14" aria-hidden="true"><path d="M2 6l7 6-7 6ZM10 6l7 6-7 6ZM18 6l7 6-7 6Z" fill="currentColor"/></svg></button></div><nav class="tlinks" aria-label="Proyecto"><a href="#licencia" title="Cómo citar Tecpatl"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7H6a2 2 0 00-2 2v3h5v5H4M20 7h-3a2 2 0 00-2 2v3h5v5h-5"/></svg><span>Citar</span></a><a href="{{REPO}}" target="_blank" rel="noopener" title="Código en GitHub"><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span>GitHub</span></a><a href="{{REPO}}/fork" target="_blank" rel="noopener" title="Haz tu propia copia (fork) para adaptarlo a tu curso"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="5" r="2.2"/><circle cx="18" cy="5" r="2.2"/><circle cx="12" cy="19" r="2.2"/><path d="M6 7.2v1.8a3 3 0 003 3h6a3 3 0 003-3V7.2M12 12v4.8"/></svg><span>Fork</span></a></nav>
-</header>
-<div class="shell">
-<aside id="side">{{SIDEBAR}}</aside>
-<main>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{TITLE}}</title>
+    <link rel="stylesheet" href="css/lab.css" />
+    <link rel="icon" href="icons/favicon.ico" sizes="any" />
+    <link rel="icon" href="icons/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+    <meta
+      name="claude:search"
+      content="Tecpatl: laboratorio virtual de física de semiconductores con catorce estaciones animadas: fundamentos cuánticos, cristal de silicio en 3D, bandas, red con dopado, estadísticas cuánticas, nivel de Fermi, transporte, unión PN, diodos, luz, transistor BJT y JFET y MOSFET. Cada estación tiene simulación, preguntas de opción múltiple, problemas numéricos con datos aleatorios y teoría. Similar a simulaciones PhET, con menú lateral y avance del estudiante." />
+    <link
+      rel="preload"
+      href="vendor/fonts/source-sans-3-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link
+      rel="preload"
+      href="vendor/fonts/stix-two-text-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin />
+    <link rel="stylesheet" href="vendor/fonts.css" />
+    <link rel="stylesheet" href="vendor/katex/katex.min.css" />
+  </head>
+  <body>
+    <header class="top">
+      <button type="button" id="menu" aria-label="Abrir el menú de estaciones" title="Mostrar u ocultar el menú">
+        <svg
+          viewBox="0 0 24 24"
+          width="22"
+          height="22"
+          fill="none"
+          stroke="#fff"
+          stroke-width="2"
+          stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+      <a class="brand" href="#inicio"
+        ><svg viewBox="0 0 40 40" width="32" height="32" aria-hidden="true">
+          <g fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M20 2.5C29 10 31.5 24 20 37.5 8.5 24 11 10 20 2.5Z" />
+            <path d="M20 6v28" opacity=".75" />
+            <path
+              d="M20 12l-5.6 4.2M20 12l5.6 4.2M20 20.5l-6.6 4.6M20 20.5l6.6 4.6M20 28.5l-4.2 3.2M20 28.5l4.2 3.2"
+              opacity=".55" />
+          </g>
+          <circle cx="20" cy="20.5" r="3.2" fill="#5aa2e6" /></svg
+        ><span><b>Tecpatl</b><small>Laboratorio virtual de semiconductores</small></span></a
+      >
+      <div class="spd" role="group" aria-label="Velocidad de la animación" title="Velocidad de la animación">
+        <button type="button" data-v="0.3" aria-label="Animación lenta" title="Lenta">
+          <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+            <path d="M9 6l7 6-7 6Z" fill="currentColor" />
+          </svg></button
+        ><button type="button" data-v="0.6" aria-label="Animación normal" title="Normal">
+          <svg viewBox="0 0 24 24" width="18" height="14" aria-hidden="true">
+            <path d="M4 6l7 6-7 6ZM12 6l7 6-7 6Z" fill="currentColor" />
+          </svg></button
+        ><button type="button" data-v="1" aria-label="Animación rápida" title="Rápida">
+          <svg viewBox="0 0 30 24" width="22" height="14" aria-hidden="true">
+            <path d="M2 6l7 6-7 6ZM10 6l7 6-7 6ZM18 6l7 6-7 6Z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+      <nav class="tlinks" aria-label="Proyecto">
+        <a href="#licencia" title="Cómo citar Tecpatl"
+          ><svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <path d="M9 7H6a2 2 0 00-2 2v3h5v5H4M20 7h-3a2 2 0 00-2 2v3h5v5h-5" /></svg
+          ><span>Citar</span></a
+        ><a href="{{REPO}}" target="_blank" rel="noopener" title="Código en GitHub"
+          ><svg viewBox="0 0 16 16" width="17" height="17" aria-hidden="true">
+            <path
+              fill="currentColor"
+              d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z" /></svg
+          ><span>GitHub</span></a
+        ><a
+          href="{{REPO}}/fork"
+          target="_blank"
+          rel="noopener"
+          title="Haz tu propia copia (fork) para adaptarlo a tu curso"
+          ><svg
+            viewBox="0 0 24 24"
+            width="17"
+            height="17"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round">
+            <circle cx="6" cy="5" r="2.2" />
+            <circle cx="18" cy="5" r="2.2" />
+            <circle cx="12" cy="19" r="2.2" />
+            <path d="M6 7.2v1.8a3 3 0 003 3h6a3 3 0 003-3V7.2M12 12v4.8" /></svg
+          ><span>Fork</span></a
+        >
+      </nav>
+    </header>
+    <div class="shell">
+      <aside id="side">{{SIDEBAR}}</aside>
+      <main>
+        {{INICIO}} {{PAGES}}
 
-{{INICIO}}
-
-{{PAGES}}
-
-<footer class="foot">
-<div class="fbrand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round"><path d="M20 2.5C29 10 31.5 24 20 37.5 8.5 24 11 10 20 2.5Z"/><path d="M20 6v28" opacity=".75"/><path d="M20 12l-5.6 4.2M20 12l5.6 4.2M20 20.5l-6.6 4.6M20 20.5l6.6 4.6M20 28.5l-4.2 3.2M20 28.5l4.2 3.2" opacity=".55"/></g><circle cx="20" cy="20.5" r="3.2" fill="#5aa2e6"/></svg><div><b>Tecpatl</b><p>Laboratorio virtual de física de semiconductores, del átomo al transistor. <i>Tecpatl</i> significa «pedernal» en náhuatl.</p><p class="fver">Versión {{VERSION}} · código MIT, contenido CC BY 4.0</p></div></div>
-<nav class="fcol" aria-label="Explorar"><b>Explorar</b><a href="#cuantica">Estaciones</a><a href="#union">Experimentos guiados</a><a href="#produccion">Prueba de producción</a><a href="#industria">Cómo se fabrica un chip</a><a href="#coahuila">Semiconductores en Coahuila</a></nav>
-<nav class="fcol" aria-label="Recursos"><b>Recursos</b><a href="#materiales">Materiales</a><a href="#mat2d">Materiales 2D</a><a href="#hojas">Hojas de datos</a><a href="#diagnostico">Evaluación diagnóstica</a><a href="#formulario">Formulario y glosario</a><a href="#pruebas">Pruebas de verificación</a></nav>
-<nav class="fcol" aria-label="Proyecto"><b>Proyecto</b><a href="#acerca">Acerca de y autor</a><a href="#licencia">Licencia, cita y contribuir</a><a href="#pruebas">Validación (en construcción)</a></nav>
-<div class="fbase"><span>© 2026 Luis Eduardo Sánchez González · Instituto Tecnológico de Saltillo, TecNM</span><span>Modelos simplificados con fines didácticos.</span></div>
-</footer>
-</main>
-</div>
-<div id="scrim"></div>
-{{SCRIPTS}}
-<script>LAB.init()</script>
-</body>
+        <footer class="foot">
+          <div class="fbrand">
+            <svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true">
+              <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">
+                <path d="M20 2.5C29 10 31.5 24 20 37.5 8.5 24 11 10 20 2.5Z" />
+                <path d="M20 6v28" opacity=".75" />
+                <path
+                  d="M20 12l-5.6 4.2M20 12l5.6 4.2M20 20.5l-6.6 4.6M20 20.5l6.6 4.6M20 28.5l-4.2 3.2M20 28.5l4.2 3.2"
+                  opacity=".55" />
+              </g>
+              <circle cx="20" cy="20.5" r="3.2" fill="#5aa2e6" />
+            </svg>
+            <div>
+              <b>Tecpatl</b>
+              <p>
+                Laboratorio virtual de física de semiconductores, del átomo al transistor. <i>Tecpatl</i> significa
+                «pedernal» en náhuatl.
+              </p>
+              <p class="fver">Versión {{VERSION}} · código MIT, contenido CC BY 4.0</p>
+            </div>
+          </div>
+          <nav class="fcol" aria-label="Explorar">
+            <b>Explorar</b><a href="#cuantica">Estaciones</a><a href="#union">Experimentos guiados</a
+            ><a href="#produccion">Prueba de producción</a><a href="#industria">Cómo se fabrica un chip</a
+            ><a href="#coahuila">Semiconductores en Coahuila</a>
+          </nav>
+          <nav class="fcol" aria-label="Recursos">
+            <b>Recursos</b><a href="#materiales">Materiales</a><a href="#mat2d">Materiales 2D</a
+            ><a href="#hojas">Hojas de datos</a><a href="#diagnostico">Evaluación diagnóstica</a
+            ><a href="#formulario">Formulario y glosario</a><a href="#pruebas">Pruebas de verificación</a>
+          </nav>
+          <nav class="fcol" aria-label="Proyecto">
+            <b>Proyecto</b><a href="#acerca">Acerca de y autor</a><a href="#licencia">Licencia, cita y contribuir</a
+            ><a href="#pruebas">Validación (en construcción)</a>
+          </nav>
+          <div class="fbase">
+            <span>© 2026 Luis Eduardo Sánchez González · Instituto Tecnológico de Saltillo, TecNM</span
+            ><span>Modelos simplificados con fines didácticos.</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <div id="scrim"></div>
+    {{SCRIPTS}}
+    <script>
+      LAB.init();
+    </script>
+  </body>
 </html>

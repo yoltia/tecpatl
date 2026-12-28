@@ -21,7 +21,7 @@ def num(name, block=None):
     text = src if block is None else block
     m = re.search(r'\b' + name + r':\s*([-\d.e]+)', text)
     return float(m.group(1))
-Si_block = re.search(r"Si: \{ n: 'Si'[^}]*\}", src).group(0)
+Si_block = re.search(r"Si: \{\s*n: 'Si'[^}]*\}", src).group(0)
 Si = {k: num(k, Si_block) for k in ['Eg0', 'a', 'b', 'Nc', 'Nv', 'ni300', 'eps']}
 
 # Constantes fundamentales del SI (exactas o CODATA 2018), escritas aquí de forma independiente.
@@ -123,7 +123,7 @@ for IB, VCC, RC in [(20, 12, 2), (10, 9, 3), (40, 12, 1)]:
 # 8. Coahuila: capa de deriva ideal (Baliga) y celda solar con temperatura, por otro camino.
 DB = {}
 for k in ['Si', 'SiC', 'GaN']:
-    blk = re.search(r"\{ k: '" + k + r"'[^}]*\}", src).group(0)
+    blk = re.search(r"\{\s*k: '" + k + r"'[^}]*\}", src).group(0)
     DB[k] = {x: num(x, blk) for x in ['er', 'mun', 'Ebr']}
 for k, VB in [('Si', 600), ('Si', 1200), ('SiC', 1200), ('GaN', 650)]:
     d = DB[k]; eps = d['er'] * eps0 / 100; Ec = d['Ebr']; W = 2 * VB / Ec; ND = eps * Ec ** 2 / (2 * q * VB)
@@ -133,7 +133,7 @@ for k, VB in [('Si', 600), ('Si', 1200), ('SiC', 1200), ('GaN', 650)]:
 
 # 9. Materiales 2D (el gap nulo del grafeno, una comparación relativa con cero, se prueba aparte en tests.js): se DIAGONALIZA numéricamente el hamiltoniano 2×2 de amarre fuerte (numpy.linalg.eigvalsh),
 #    en lugar de usar la fórmula cerrada E = ±√(Δ² + t²|f|²) del laboratorio.
-tb = re.search(r"TB2D: \{(.*?)\n    \}", src, re.S).group(1)
+tb = re.search(r"TB2D: \{(.*?)\n\s*\}", src, re.S).group(1)
 def tbp(k, keys): blk = re.search(k + r": \{[^}]*\}", tb).group(0); return {x: num(x, blk) for x in keys}
 TB = {'grafeno': tbp('grafeno', ['t', 'D', 'acc']), 'hbn': tbp('hbn', ['t', 'D', 'acc'])}
 m2 = tbp('mos2', ['hv', 'gap', 'a']); acc = m2['a'] / math.sqrt(3); TB['mos2'] = {'t': m2['hv'] / (1.5 * acc), 'D': m2['gap'] / 2, 'acc': acc}

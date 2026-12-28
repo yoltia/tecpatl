@@ -1,40 +1,10 @@
 [
  {
-  "cv": "dgc3",
-  "k": "grafica",
-  "a": "sumador completo",
-  "b": "",
-  "ov": 0.41,
-  "halo": true,
-  "vista": "digital",
-  "estado": "sum"
- },
- {
-  "cv": "dgc2",
-  "k": "grafica",
-  "a": "pMOS",
-  "b": "",
-  "ov": 0.36,
-  "halo": true,
-  "vista": "digital",
-  "estado": "gat #dggate[0]"
- },
- {
-  "cv": "dgc2",
-  "k": "grafica",
-  "a": "nMOS",
-  "b": "",
-  "ov": 0.36,
-  "halo": true,
-  "vista": "digital",
-  "estado": "gat #dggate[0]"
- },
- {
   "cv": "dgc",
   "k": "grafica",
   "a": "pMOS",
   "b": "",
-  "ov": 0.32,
+  "ov": 0.36,
   "halo": true,
   "vista": "digital",
   "estado": "sim"
@@ -44,30 +14,80 @@
   "k": "grafica",
   "a": "nMOS",
   "b": "",
-  "ov": 0.32,
+  "ov": 0.36,
   "halo": true,
   "vista": "digital",
   "estado": "sim"
  },
  {
-  "cv": "dgc3",
+  "cv": "dgc2",
   "k": "grafica",
-  "a": "c4 = 0",
+  "a": "pMOS",
   "b": "",
-  "ov": 0.27,
+  "ov": 0.32,
   "halo": true,
   "vista": "digital",
-  "estado": "sum"
+  "estado": "gat #dggate[0]"
  },
  {
-  "cv": "dgc3",
+  "cv": "dgc2",
   "k": "grafica",
-  "a": "28 transistores",
+  "a": "nMOS",
   "b": "",
-  "ov": 0.21,
+  "ov": 0.32,
   "halo": true,
   "vista": "digital",
-  "estado": "sum"
+  "estado": "gat #dggate[0]"
+ },
+ {
+  "cv": "dsc",
+  "k": "grafica",
+  "a": " = 5 V",
+  "b": "",
+  "ov": 0.45,
+  "halo": true,
+  "vista": "hojas",
+  "estado": " #dsdev[3]"
+ },
+ {
+  "cv": "dsc",
+  "k": "grafica",
+  "a": " = 4.5 V",
+  "b": "",
+  "ov": 0.3,
+  "halo": true,
+  "vista": "hojas",
+  "estado": " #dsdev[3]"
+ },
+ {
+  "cv": "ds3c",
+  "k": "grafica",
+  "a": "óxido SiO₂",
+  "b": "",
+  "ov": 0.3,
+  "halo": true,
+  "vista": "hojas",
+  "estado": " #ds3m[2]"
+ },
+ {
+  "cv": "dsc",
+  "k": "grafica",
+  "a": " = 4 V",
+  "b": "",
+  "ov": 0.25,
+  "halo": true,
+  "vista": "hojas",
+  "estado": " #dsdev[3]"
+ },
+ {
+  "cv": "dsc",
+  "k": "grafica",
+  "a": "GS",
+  "b": "",
+  "ov": 0.22,
+  "halo": true,
+  "vista": "hojas",
+  "estado": " #dsdev[3]"
  },
  {
   "cv": "qoxc",
@@ -92,7 +112,7 @@
   "k": "grafica",
   "a": "compuertas (azul) y contactos (cobre)",
   "b": "",
-  "ov": 0.82,
+  "ov": 0.83,
   "halo": true,
   "vista": "industria",
   "estado": "zoom #z3lv[3]"
@@ -102,7 +122,7 @@
   "k": "grafica",
   "a": "high-k",
   "b": "",
-  "ov": 0.71,
+  "ov": 0.7,
   "halo": true,
   "vista": "industria",
   "estado": "t3"
@@ -110,9 +130,19 @@
  {
   "cv": "t3d",
   "k": "grafica",
-  "a": "compuerta metálica",
+  "a": "compuerta envolvente",
   "b": "",
   "ov": 0.7,
+  "halo": true,
+  "vista": "industria",
+  "estado": "t3 #t3m[2]"
+ },
+ {
+  "cv": "t3d",
+  "k": "grafica",
+  "a": "compuerta metálica",
+  "b": "",
+  "ov": 0.67,
   "halo": true,
   "vista": "industria",
   "estado": "t3"
@@ -122,7 +152,7 @@
   "k": "grafica",
   "a": "compuerta metálica",
   "b": "",
-  "ov": 0.69,
+  "ov": 0.66,
   "halo": true,
   "vista": "industria",
   "estado": "zoom #z3lv[4]"
@@ -130,19 +160,9 @@
  {
   "cv": "t3d",
   "k": "grafica",
-  "a": "compuerta",
-  "b": "",
-  "ov": 0.66,
-  "halo": true,
-  "vista": "industria",
-  "estado": "t3 #t3m[0]"
- },
- {
-  "cv": "t3d",
-  "k": "grafica",
   "a": "canal",
   "b": "",
-  "ov": 0.61,
+  "ov": 0.63,
   "halo": true,
   "vista": "industria",
   "estado": "t3 #t3m[0]"
@@ -152,7 +172,7 @@
   "k": "grafica",
   "a": "aislante high-k",
   "b": "",
-  "ov": 0.61,
+  "ov": 0.63,
   "halo": true,
   "vista": "industria",
   "estado": "zoom #z3lv[4]"
@@ -160,12 +180,12 @@
  {
   "cv": "t3d",
   "k": "grafica",
-  "a": "láminas (canal)",
+  "a": "compuerta",
   "b": "",
-  "ov": 0.6,
+  "ov": 0.62,
   "halo": true,
   "vista": "industria",
-  "estado": "t3 #t3m[2]"
+  "estado": "t3 #t3m[0]"
  },
  {
   "cv": "t3d",
@@ -200,42 +220,22 @@
  {
   "cv": "t3d",
   "k": "grafica",
+  "a": "fuente",
+  "b": "",
+  "ov": 0.51,
+  "halo": true,
+  "vista": "industria",
+  "estado": "t3 #t3m[2]"
+ },
+ {
+  "cv": "t3d",
+  "k": "grafica",
   "a": "sustrato",
   "b": "",
   "ov": 0.5,
   "halo": true,
   "vista": "industria",
   "estado": "t3"
- },
- {
-  "cv": "t3d",
-  "k": "grafica",
-  "a": "fuente",
-  "b": "",
-  "ov": 0.49,
-  "halo": true,
-  "vista": "industria",
-  "estado": "t3 #t3m[2]"
- },
- {
-  "cv": "qoxc",
-  "k": "grafica",
-  "a": "SiO₂ en los últimos nodos planos",
-  "b": "",
-  "ov": 0.44,
-  "halo": true,
-  "vista": "industria",
-  "estado": "moore"
- },
- {
-  "cv": "lic2",
-  "k": "grafica",
-  "a": "umbral del resist",
-  "b": "",
-  "ov": 0.41,
-  "halo": true,
-  "vista": "industria",
-  "estado": "lito"
  },
  {
   "cv": "z3c",
@@ -248,21 +248,31 @@
   "estado": "zoom #z3lv[1]"
  },
  {
-  "cv": "t3d",
+  "cv": "qoxc",
   "k": "grafica",
-  "a": "drenaje",
+  "a": "SiO₂ en los últimos nodos planos",
   "b": "",
-  "ov": 0.39,
+  "ov": 0.41,
   "halo": true,
   "vista": "industria",
-  "estado": "t3"
+  "estado": "moore"
+ },
+ {
+  "cv": "lic2",
+  "k": "grafica",
+  "a": "umbral del resist",
+  "b": "",
+  "ov": 0.31,
+  "halo": true,
+  "vista": "industria",
+  "estado": "lito"
  },
  {
   "cv": "lic1",
   "k": "grafica",
   "a": "-1",
   "b": "",
-  "ov": 0.37,
+  "ov": 0.31,
   "halo": true,
   "vista": "industria",
   "estado": "lito #litool[5]"
@@ -272,37 +282,37 @@
   "k": "grafica",
   "a": "óxido",
   "b": "",
-  "ov": 0.33,
+  "ov": 0.3,
   "halo": true,
   "vista": "industria",
   "estado": "t3 #t3ex=max"
  },
  {
-  "cv": "z3c",
+  "cv": "t3d",
   "k": "grafica",
-  "a": "nanohoja de silicio",
+  "a": "drenaje",
   "b": "",
-  "ov": 0.33,
+  "ov": 0.29,
   "halo": true,
   "vista": "industria",
-  "estado": "zoom #z3lv[4]"
+  "estado": "t3"
  },
  {
   "cv": "lic1",
   "k": "grafica",
   "a": "+1",
   "b": "",
-  "ov": 0.24,
+  "ov": 0.26,
   "halo": true,
   "vista": "industria",
-  "estado": "lito #litool[4]"
+  "estado": "lito #litool[5]"
  },
  {
   "cv": "t3d",
   "k": "grafica",
   "a": "drenaje n⁺",
   "b": "",
-  "ov": 0.22,
+  "ov": 0.2,
   "halo": true,
   "vista": "industria",
   "estado": "t3 #t3ex=max"
@@ -315,5 +325,15 @@
   "ov": 1,
   "vista": "industria",
   "estado": "lito #liNA=min"
+ },
+ {
+  "cv": "pnb",
+  "k": "grafica",
+  "a": "barrera 0.03 eV",
+  "b": "",
+  "ov": 0.45,
+  "halo": true,
+  "vista": "union",
+  "estado": "sim #paV=max"
  }
 ]

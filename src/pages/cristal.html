@@ -1,34 +1,322 @@
 <section class="mod" id="v-cristal">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true" class=""><path d="M24 6 41 37H7Z"/><path d="M24 6v20M7 37l17-11 17 11"/><circle cx="24" cy="26" r="3"/></svg></div><div><small>Del átomo al cristal</small><h2>El cristal de silicio en tres dimensiones</h2><p class="lead">Cada átomo de silicio usa sus cuatro orbitales híbridos sp³ para enlazarse con cuatro vecinos en las esquinas de un tetraedro. Repetido en el espacio, ese tetraedro forma la red del diamante. Arrastra para girar el cristal.</p><p class="guide"><b>Pregunta guía.</b> ¿Cómo se acomodan los átomos de silicio, y por qué justo así?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Describir la red del diamante como una red FCC con base de dos átomos.</li><li>Contar los átomos por celda y calcular la densidad atómica.</li><li>Relacionar la coordinación tetraédrica con la hibridación sp³.</li></ul></details></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
-<div class="pane" data-p="sim">
-<div class="lab">
-<figure><canvas id="c3d" class="drag" aria-label="Celda unitaria del silicio en tres dimensiones"></canvas>
-<figcaption>Las líneas punteadas marcan una celda unitaria cúbica de arista a. Cada enlace se dibuja con el color de los dos átomos que une.</figcaption></figure>
-<div class="side">
-<div class="ctl"><label>Material</label><div class="chips" id="cmat"></div></div>
-<div class="ctl"><label>Tamaño</label><div class="chips" id="csize"></div></div>
-<div class="ctl"><label>Mirar a lo largo de</label><div class="chips" id="cview"></div></div>
-<label class="check"><input type="checkbox" id="cauto" checked> Giro automático</label>
-<label class="check"><input type="checkbox" id="ccell" checked> Mostrar celda unitaria</label>
-<label class="check"><input type="checkbox" id="ctet"> Resaltar un tetraedro</label>
-<label class="check"><input type="checkbox" id="cpos"> Colorear por posición en la celda</label>
-<div class="read">
-<div><span>Constante de red a</span><b id="rc-a"></b></div>
-<div><span>Distancia de enlace</span><b id="rc-d"></b></div>
-<div><span>Densidad atómica</span><b id="rc-n"></b></div>
-<div><span>Estructura</span><b id="rc-s"></b></div>
-</div>
-</div>
-</div>
-</div>
-<div class="pane" data-p="preg" hidden><p class="hint">Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación, compruébalo y regresa.</p><div class="quiz" id="q-cristal"></div></div>
-<div class="pane" data-p="prob" hidden><div class="probs" id="p-cristal"></div></div>
-<div class="pane" data-p="teo" hidden><div class="theory">
-<div class="nutshell"><small>En pocas palabras</small><h3>Un patrón que se repite</h3><p>Un cristal es como un azulejo que se repite sin fin en las tres direcciones: basta conocer una pieza (la celda unitaria) y cómo se repite (la red) para conocer todo el sólido. En el silicio cada átomo da la mano a cuatro vecinos formando tetraedros, la estructura de diamante. Ese orden perfecto es lo que hace posible hablar de bandas de energía: un electrón en un cristal «ve» el mismo paisaje cada pocos angstroms.</p><p class="ncav"><b>Ojo:</b> Un cristal real tiene defectos, vibraciones y bordes. Algunos defectos, los dopantes, se ponen a propósito.</p></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="">
+        <path d="M24 6 41 37H7Z" />
+        <path d="M24 6v20M7 37l17-11 17 11" />
+        <circle cx="24" cy="26" r="3" />
+      </svg>
+    </div>
+    <div>
+      <small>Del átomo al cristal</small>
+      <h2>El cristal de silicio en tres dimensiones</h2>
+      <p class="lead">
+        Cada átomo de silicio usa sus cuatro orbitales híbridos sp³ para enlazarse con cuatro vecinos en las esquinas de
+        un tetraedro. Repetido en el espacio, ese tetraedro forma la red del diamante. Arrastra para girar el cristal.
+      </p>
+      <p class="guide"><b>Pregunta guía.</b> ¿Cómo se acomodan los átomos de silicio, y por qué justo así?</p>
+      <details class="objs">
+        <summary>Objetivos de aprendizaje</summary>
+        <p>Al terminar esta estación podrás:</p>
+        <ul>
+          <li>Describir la red del diamante como una red FCC con base de dos átomos.</li>
+          <li>Contar los átomos por celda y calcular la densidad atómica.</li>
+          <li>Relacionar la coordinación tetraédrica con la hibridación sp³.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button
+    ><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button
+    ><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button
+    ><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button>
+  </div>
+  <div class="pane" data-p="sim">
+    <div class="lab">
+      <figure>
+        <canvas id="c3d" class="drag" aria-label="Celda unitaria del silicio en tres dimensiones"></canvas>
+        <figcaption>
+          Las líneas punteadas marcan una celda unitaria cúbica de arista a. Cada enlace se dibuja con el color de los
+          dos átomos que une.
+        </figcaption>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label>Material</label>
+          <div class="chips" id="cmat"></div>
+        </div>
+        <div class="ctl">
+          <label>Tamaño</label>
+          <div class="chips" id="csize"></div>
+        </div>
+        <div class="ctl">
+          <label>Mirar a lo largo de</label>
+          <div class="chips" id="cview"></div>
+        </div>
+        <label class="check"><input type="checkbox" id="cauto" checked /> Giro automático</label>
+        <label class="check"><input type="checkbox" id="ccell" checked /> Mostrar celda unitaria</label>
+        <label class="check"><input type="checkbox" id="ctet" /> Resaltar un tetraedro</label>
+        <label class="check"><input type="checkbox" id="cpos" /> Colorear por posición en la celda</label>
+        <div class="read">
+          <div><span>Constante de red a</span><b id="rc-a"></b></div>
+          <div><span>Distancia de enlace</span><b id="rc-d"></b></div>
+          <div><span>Densidad atómica</span><b id="rc-n"></b></div>
+          <div><span>Estructura</span><b id="rc-s"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" data-p="preg" hidden>
+    <p class="hint">
+      Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación,
+      compruébalo y regresa.
+    </p>
+    <div class="quiz" id="q-cristal"></div>
+  </div>
+  <div class="pane" data-p="prob" hidden><div class="probs" id="p-cristal"></div></div>
+  <div class="pane" data-p="teo" hidden>
+    <div class="theory">
+      <div class="nutshell">
+        <small>En pocas palabras</small>
+        <h3>Un patrón que se repite</h3>
+        <p>
+          Un cristal es como un azulejo que se repite sin fin en las tres direcciones: basta conocer una pieza (la celda
+          unitaria) y cómo se repite (la red) para conocer todo el sólido. En el silicio cada átomo da la mano a cuatro
+          vecinos formando tetraedros, la estructura de diamante. Ese orden perfecto es lo que hace posible hablar de
+          bandas de energía: un electrón en un cristal «ve» el mismo paisaje cada pocos angstroms.
+        </p>
+        <p class="ncav">
+          <b>Ojo:</b> Un cristal real tiene defectos, vibraciones y bordes. Algunos defectos, los dopantes, se ponen a
+          propósito.
+        </p>
+      </div>
 
-<p>La red del diamante es una red cúbica centrada en las caras (FCC) con una base de dos átomos, en <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0</span><span class="mclose">)</span></span></span></span> y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo separator="true">,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo separator="true">,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac><mo stretchy="false">)</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">(\tfrac14,\tfrac14,\tfrac14)a</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.1901em;vertical-align:-0.345em;"></span><span class="mopen">(</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">4</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.345em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mclose">)</span><span class="mord mathnormal">a</span></span></span></span>.</p>
-<span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><mo>=</mo><mfrac><mn>8</mn><msup><mi>a</mi><mn>3</mn></msup></mfrac><mo separator="true">,</mo><mspace width="2em"/><mi>d</mi><mo>=</mo><mfrac><msqrt><mn>3</mn></msqrt><mn>4</mn></mfrac><mtext> </mtext><mi>a</mi><mo separator="true">,</mo><mspace width="2em"/><mi>cos</mi><mo>⁡</mo><mi>θ</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mi>θ</mi><mo>=</mo><mn>109.4</mn><msup><mn>7</mn><mo>∘</mo></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">n=\frac{8}{a^3},\qquad d=\frac{\sqrt3}{4}\,a,\qquad \cos\theta=-\frac13\;\Rightarrow\;\theta=109.47^\circ.</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord"><span class="mord mathnormal">a</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7401em;"><span style="top:-2.989em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">8</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.2702em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.5842em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">4</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord sqrt"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.9072em;"><span class="svg-align" style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord" style="padding-left:0.833em;">3</span></span><span style="top:-2.8672em;"><span class="pstrut" style="height:3em;"></span><span class="hide-tail" style="min-width:0.853em;height:1.08em;"><svg xmlns="http://www.w3.org/2000/svg" width='400em' height='1.08em' viewBox='0 0 400000 1080' preserveAspectRatio='xMinYMin slice'><path d='M95,702
+      <p>
+        La red del diamante es una red cúbica centrada en las caras (FCC) con una base de dos átomos, en
+        <span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML"
+              ><semantics
+                ><mrow
+                  ><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>0</mn><mo separator="true">,</mo
+                  ><mn>0</mn><mo stretchy="false">)</mo></mrow
+                ><annotation encoding="application/x-tex">(0,0,0)</annotation></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 1em; vertical-align: -0.25em"></span><span class="mopen">(</span
+              ><span class="mord">0</span><span class="mpunct">,</span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mord">0</span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord">0</span><span class="mclose">)</span></span
+            ></span
+          ></span
+        >
+        y
+        <span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML"
+              ><semantics
+                ><mrow
+                  ><mo stretchy="false">(</mo><mfrac><mn>1</mn><mn>4</mn></mfrac
+                  ><mo separator="true">,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac
+                  ><mo separator="true">,</mo><mfrac><mn>1</mn><mn>4</mn></mfrac
+                  ><mo stretchy="false">)</mo><mi>a</mi></mrow
+                ><annotation encoding="application/x-tex">(\tfrac14,\tfrac14,\tfrac14)a</annotation></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 1.1901em; vertical-align: -0.345em"></span><span class="mopen">(</span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8451em"
+                        ><span style="top: -2.655em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">4</span></span></span
+                          ></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.394em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">1</span></span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.345em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8451em"
+                        ><span style="top: -2.655em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">4</span></span></span
+                          ></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.394em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">1</span></span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.345em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8451em"
+                        ><span style="top: -2.655em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">4</span></span></span
+                          ></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.394em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">1</span></span></span
+                          ></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.345em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mclose">)</span><span class="mord mathnormal">a</span></span
+            ></span
+          ></span
+        >.
+      </p>
+      <span class="katex-display"
+        ><span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"
+              ><semantics
+                ><mrow
+                  ><mi>n</mi><mo>=</mo
+                  ><mfrac
+                    ><mn>8</mn><msup><mi>a</mi><mn>3</mn></msup></mfrac
+                  ><mo separator="true">,</mo><mspace width="2em" /><mi>d</mi><mo>=</mo
+                  ><mfrac
+                    ><msqrt><mn>3</mn></msqrt
+                    ><mn>4</mn></mfrac
+                  ><mtext> </mtext><mi>a</mi><mo separator="true">,</mo><mspace width="2em" /><mi>cos</mi><mo>⁡</mo
+                  ><mi>θ</mi><mo>=</mo><mo>−</mo><mfrac><mn>1</mn><mn>3</mn></mfrac
+                  ><mtext>  </mtext><mo>⇒</mo><mtext>  </mtext><mi>θ</mi><mo>=</mo><mn>109.4</mn
+                  ><msup><mn>7</mn><mo>∘</mo></msup
+                  ><mi mathvariant="normal">.</mi></mrow
+                ><annotation encoding="application/x-tex"
+                  >n=\frac{8}{a^3},\qquad d=\frac{\sqrt3}{4}\,a,\qquad
+                  \cos\theta=-\frac13\;\Rightarrow\;\theta=109.47^\circ.</annotation
+                ></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 0.4306em"></span><span class="mord mathnormal">n</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 2.0074em; vertical-align: -0.686em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.3214em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord"
+                              ><span class="mord mathnormal">a</span
+                              ><span class="msupsub"
+                                ><span class="vlist-t"
+                                  ><span class="vlist-r"
+                                    ><span class="vlist" style="height: 0.7401em"
+                                      ><span style="top: -2.989em; margin-right: 0.05em"
+                                        ><span class="pstrut" style="height: 2.7em"></span
+                                        ><span class="sizing reset-size6 size3 mtight"
+                                          ><span class="mord mtight">3</span></span
+                                        ></span
+                                      ></span
+                                    ></span
+                                  ></span
+                                ></span
+                              ></span
+                            ></span
+                          ></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"><span class="mord">8</span></span></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.686em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mord mathnormal">d</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 2.2702em; vertical-align: -0.686em"></span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.5842em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"><span class="mord">4</span></span></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"
+                            ><span class="mord sqrt"
+                              ><span class="vlist-t vlist-t2"
+                                ><span class="vlist-r"
+                                  ><span class="vlist" style="height: 0.9072em"
+                                    ><span class="svg-align" style="top: -3em"
+                                      ><span class="pstrut" style="height: 3em"></span
+                                      ><span class="mord" style="padding-left: 0.833em">3</span></span
+                                    ><span style="top: -2.8672em"
+                                      ><span class="pstrut" style="height: 3em"></span
+                                      ><span class="hide-tail" style="min-width: 0.853em; height: 1.08em"
+                                        ><svg
+                                          xmlns="http://www.w3.org/2000/svg"
+                                          width="400em"
+                                          height="1.08em"
+                                          viewBox="0 0 400000 1080"
+                                          preserveAspectRatio="xMinYMin slice">
+                                          <path
+                                            d="M95,702
 c-2.7,0,-7.17,-2.7,-13.5,-8c-5.8,-5.3,-9.5,-10,-9.5,-14
 c0,-2,0.3,-3.3,1,-4c1.3,-2.7,23.83,-20.7,67.5,-54
 c44.2,-33.3,65.8,-50.3,66.5,-51c1.3,-1.3,3,-2,5,-2c4.7,0,8.7,3.3,12,10
@@ -39,8 +327,226 @@ c5.3,-9.3,12,-14,20,-14
 H400000v40H845.2724
 s-225.272,467,-225.272,467s-235,486,-235,486c-2.7,4.7,-9,7,-19,7
 c-6,0,-10,-1,-12,-3s-194,-422,-194,-422s-65,47,-65,47z
-M834 80h400000v40h-400000z'/></svg></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1328em;"><span></span></span></span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">a</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">cos</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0074em;vertical-align:-0.686em;"></span><span class="mord">−</span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3214em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">3</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⇒</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">θ</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7241em;"></span><span class="mord">109.4</span><span class="mord"><span class="mord">7</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7241em;"><span style="top:-3.113em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span></span></span></span></span></span><span class="mord">.</span></span></span></span></span>
-<p>Para el silicio, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>8</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>5.431</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup><mtext> </mtext><mtext>cm</mtext><msup><mo stretchy="false">)</mo><mn>3</mn></msup><mo>=</mo><mn>4.99</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>22</mn></msup><mtext> </mtext><msup><mtext>cm</mtext><mrow><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">n=8/(5.431\times10^{-8}\,\text{cm})^3=4.99\times10^{22}\ \text{cm}^{-3}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">8/</span><span class="mopen">(</span><span class="mord">5.431</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">8</span></span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">cm</span></span><span class="mclose"><span class="mclose">)</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">4.99</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">22</span></span></span></span></span></span></span></span></span><span class="mspace"> </span><span class="mord"><span class="mord text"><span class="mord">cm</span></span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mtight">3</span></span></span></span></span></span></span></span></span></span></span></span> y <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mn>2.35</mn></mrow><annotation encoding="application/x-tex">d=2.35</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.35</span></span></span></span> Å. En la zincblenda (GaAs) cada subred FCC la ocupa una especie distinta.</p>
-<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Posiciones exactas de la red del diamante y de la zincblenda (red FCC con base de dos átomos), conteo de átomos por celda, coordinación y densidad atómica.</p><p><b>Aproximaciones.</b> Esferas y barras ilustrativas con radios que no están a escala; proyección en perspectiva.</p><p><b>Deja de valer cuando.</b> Se estudian superficies, defectos, deformación de la red o aleaciones.</p><p class="refs"><b>Referencias.</b> C. Kittel, <i>Introducción a la física del estado sólido</i>, 3.ª ed. (Reverté); N. W. Ashcroft y N. D. Mermin, <i>Solid State Physics</i> (Saunders, 1976).</p></div>
-</div></div>
+M834 80h400000v40h-400000z" /></svg></span></span></span
+                                  ><span class="vlist-s">​</span></span
+                                ><span class="vlist-r"
+                                  ><span class="vlist" style="height: 0.1328em"
+                                    ><span></span></span></span></span></span></span></span></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.686em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mord mathnormal">a</span
+              ><span class="mpunct">,</span><span class="mspace" style="margin-right: 2em"></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span><span class="mop">cos</span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.02778em">θ</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 2.0074em; vertical-align: -0.686em"></span><span class="mord">−</span
+              ><span class="mord"
+                ><span class="mopen nulldelimiter"></span
+                ><span class="mfrac"
+                  ><span class="vlist-t vlist-t2"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 1.3214em"
+                        ><span style="top: -2.314em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"><span class="mord">3</span></span></span
+                        ><span style="top: -3.23em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="frac-line" style="border-bottom-width: 0.04em"></span></span
+                        ><span style="top: -3.677em"
+                          ><span class="pstrut" style="height: 3em"></span
+                          ><span class="mord"><span class="mord">1</span></span></span
+                        ></span
+                      ><span class="vlist-s">​</span></span
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.686em"><span></span></span></span></span></span
+                ><span class="mclose nulldelimiter"></span></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">⇒</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.6944em"></span
+              ><span class="mord mathnormal" style="margin-right: 0.02778em">θ</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.7241em"></span><span class="mord">109.4</span
+              ><span class="mord"
+                ><span class="mord">7</span
+                ><span class="msupsub"
+                  ><span class="vlist-t"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.7241em"
+                        ><span style="top: -3.113em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"><span class="mbin mtight">∘</span></span></span
+                        ></span
+                      ></span
+                    ></span
+                  ></span
+                ></span
+              ><span class="mord">.</span></span
+            ></span
+          ></span
+        ></span
+      >
+      <p>
+        Para el silicio,
+        <span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML"
+              ><semantics
+                ><mrow
+                  ><mi>n</mi><mo>=</mo><mn>8</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>5.431</mn
+                  ><mo>×</mo><mn>1</mn
+                  ><msup
+                    ><mn>0</mn><mrow><mo>−</mo><mn>8</mn></mrow></msup
+                  ><mtext> </mtext><mtext>cm</mtext><msup><mo stretchy="false">)</mo><mn>3</mn></msup
+                  ><mo>=</mo><mn>4.99</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>22</mn></msup
+                  ><mtext> </mtext
+                  ><msup
+                    ><mtext>cm</mtext><mrow><mo>−</mo><mn>3</mn></mrow></msup
+                  ></mrow
+                ><annotation encoding="application/x-tex"
+                  >n=8/(5.431\times10^{-8}\,\text{cm})^3=4.99\times10^{22}\ \text{cm}^{-3}</annotation
+                ></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 0.4306em"></span><span class="mord mathnormal">n</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1em; vertical-align: -0.25em"></span><span class="mord">8/</span
+              ><span class="mopen">(</span><span class="mord">5.431</span
+              ><span class="mspace" style="margin-right: 0.2222em"></span><span class="mbin">×</span
+              ><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 1.0641em; vertical-align: -0.25em"></span><span class="mord">1</span
+              ><span class="mord"
+                ><span class="mord">0</span
+                ><span class="msupsub"
+                  ><span class="vlist-t"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8141em"
+                        ><span style="top: -3.063em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"
+                              ><span class="mord mtight">−</span><span class="mord mtight">8</span></span
+                            ></span
+                          ></span
+                        ></span
+                      ></span
+                    ></span
+                  ></span
+                ></span
+              ><span class="mspace" style="margin-right: 0.1667em"></span
+              ><span class="mord text"><span class="mord">cm</span></span
+              ><span class="mclose"
+                ><span class="mclose">)</span
+                ><span class="msupsub"
+                  ><span class="vlist-t"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8141em"
+                        ><span style="top: -3.063em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span
+                        ></span
+                      ></span
+                    ></span
+                  ></span
+                ></span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.7278em; vertical-align: -0.0833em"></span
+              ><span class="mord">4.99</span><span class="mspace" style="margin-right: 0.2222em"></span
+              ><span class="mbin">×</span><span class="mspace" style="margin-right: 0.2222em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.8141em"></span><span class="mord">1</span
+              ><span class="mord"
+                ><span class="mord">0</span
+                ><span class="msupsub"
+                  ><span class="vlist-t"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8141em"
+                        ><span style="top: -3.063em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"><span class="mord mtight">22</span></span></span
+                          ></span
+                        ></span
+                      ></span
+                    ></span
+                  ></span
+                ></span
+              ><span class="mspace"> </span
+              ><span class="mord"
+                ><span class="mord text"><span class="mord">cm</span></span
+                ><span class="msupsub"
+                  ><span class="vlist-t"
+                    ><span class="vlist-r"
+                      ><span class="vlist" style="height: 0.8141em"
+                        ><span style="top: -3.063em; margin-right: 0.05em"
+                          ><span class="pstrut" style="height: 2.7em"></span
+                          ><span class="sizing reset-size6 size3 mtight"
+                            ><span class="mord mtight"
+                              ><span class="mord mtight">−</span><span class="mord mtight">3</span></span
+                            ></span
+                          ></span
+                        ></span
+                      ></span
+                    ></span
+                  ></span
+                ></span
+              ></span
+            ></span
+          ></span
+        >
+        y
+        <span class="katex"
+          ><span class="katex-mathml"
+            ><math xmlns="http://www.w3.org/1998/Math/MathML"
+              ><semantics
+                ><mrow><mi>d</mi><mo>=</mo><mn>2.35</mn></mrow
+                ><annotation encoding="application/x-tex">d=2.35</annotation></semantics
+              ></math
+            ></span
+          ><span class="katex-html" aria-hidden="true"
+            ><span class="base"
+              ><span class="strut" style="height: 0.6944em"></span><span class="mord mathnormal">d</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span><span class="mrel">=</span
+              ><span class="mspace" style="margin-right: 0.2778em"></span></span
+            ><span class="base"
+              ><span class="strut" style="height: 0.6444em"></span><span class="mord">2.35</span></span
+            ></span
+          ></span
+        >
+        Å. En la zincblenda (GaAs) cada subred FCC la ocupa una especie distinta.
+      </p>
+      <div class="limits">
+        <h3>Modelo y límites</h3>
+        <p>
+          <b>Qué se calcula.</b> Posiciones exactas de la red del diamante y de la zincblenda (red FCC con base de dos
+          átomos), conteo de átomos por celda, coordinación y densidad atómica.
+        </p>
+        <p>
+          <b>Aproximaciones.</b> Esferas y barras ilustrativas con radios que no están a escala; proyección en
+          perspectiva.
+        </p>
+        <p><b>Deja de valer cuando.</b> Se estudian superficies, defectos, deformación de la red o aleaciones.</p>
+        <p class="refs">
+          <b>Referencias.</b> C. Kittel, <i>Introducción a la física del estado sólido</i>, 3.ª ed. (Reverté); N. W.
+          Ashcroft y N. D. Mermin, <i>Solid State Physics</i> (Saunders, 1976).
+        </p>
+      </div>
+    </div>
+  </div>
 </section>

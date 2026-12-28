@@ -1,48 +1,188 @@
 <section class="mod" id="v-materiales">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="16" height="16" rx="2"/><rect x="26" y="6" width="16" height="16" rx="2"/><rect x="6" y="26" width="16" height="16" rx="2"/><rect x="26" y="26" width="16" height="16" rx="2"/></svg></div><div><small>Recursos</small><h2>Materiales semiconductores</h2><p class="lead">De dónde salen los semiconductores en la tabla periódica, cómo se comparan, por qué ganó el silicio y qué viene después: así se entiende por qué los chips son de silicio, los LED azules de GaN y los inversores de autos eléctricos de SiC.</p></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Tabla periódica</button><button type="button" role="tab" data-t="cmp" aria-selected="false">Comparar materiales</button><button type="button" role="tab" data-t="why" aria-selected="false">¿Por qué silicio?</button><button type="button" role="tab" data-t="fut" aria-selected="false">Más allá del silicio</button></div>
-<div class="pane" data-p="sim">
-<div class="ptwrap"><div><div class="chips" id="ptfilt" style="margin-bottom:12px"></div><div class="ptab" id="ptab" role="group" aria-label="Tabla periódica"></div><div id="ptleg"></div>
-<p class="note" style="margin-top:10px">Los semiconductores viven alrededor del grupo IV. Un átomo del grupo IV tiene 4 electrones de valencia y se enlaza con 4 vecinos; un par III-V o II-VI tiene en promedio los mismos 4 por átomo y forma la misma red. Los vecinos del grupo III y del V, metidos en el silicio, son sus dopantes.</p></div>
-<div class="ptduo"><div class="ptcard" id="ptcard" aria-live="polite"></div>
-<div class="pt3w" id="pt3w" hidden><canvas id="pt3c" aria-label="Estructura en 3D del material elegido"></canvas><div class="row" style="gap:8px;align-items:center;margin-top:8px"><div class="chips" id="pt3m"></div></div><div class="row g3btn" id="pt3g"></div><p class="note" id="pt3t"></p></div></div></div>
-<p class="refs" style="margin-top:14px">Gaps aproximados a 300 K: O. Madelung, <i>Semiconductors: Data Handbook</i>, 3.ª ed. (Springer, 2004); base de datos NSM del Instituto Ioffe; para MoS₂ monocapa, K. F. Mak et al., Phys. Rev. Lett. 105, 136805 (2010).</p>
-</div>
-<div class="pane" data-p="cmp" hidden>
-<div class="mcards" id="mcards"></div>
-<div class="lab" style="margin-top:20px"><div><h3 class="mini">Comparar una propiedad</h3><div class="chips" id="mprop" style="margin-bottom:10px"></div><div id="mbars" class="mbars"></div></div><div id="mdet" class="mdet"></div></div>
-<p class="note" style="margin-top:20px">Valores a 300 K. Cada ficha indica la fuente de sus datos: para Si, Ge y GaAs, la tabla clásica de los libros de texto (Neamen; Sze y Ng), que es la que usan las estaciones; para InP, GaN y SiC, la base de datos NSM del Instituto Ioffe. Las fuentes no siempre coinciden: Ioffe da para el silicio n<sub>i</sub> = 1×10¹⁰ cm⁻³ en lugar de 1.5×10¹⁰. En GaN y SiC la movilidad depende mucho de la calidad del cristal, y los valores son máximos. La figura de mérito de Baliga, ε·μ·E<sub>ruptura</sub>³, compara materiales para interruptores de potencia.</p>
-</div>
-<div class="pane" data-p="why" hidden>
-<div class="lab"><figure><canvas id="mnic" aria-label="Concentración intrínseca contra temperatura para Ge, Si, GaAs, SiC y GaN"></canvas><figcaption>Cuando n<sub>i</sub> alcanza el dopado, el material deja de comportarse como tipo n o p: el dispositivo deja de funcionar. El punto marca esa temperatura para cada material.</figcaption></figure>
-<div class="side"><div class="ctl"><label for="mnin"><span>Dopado del dispositivo</span> <output id="mnino"></output></label><input type="range" id="mnin" min="13" max="18" step="0.5" value="15"></div>
-<div class="read" id="mnir"></div>
-<p class="hint">Temperatura a la que n<sub>i</sub> iguala el dopado: el límite absoluto. Mucho antes, la fuga de las uniones (proporcional a n<sub>i</sub>²) ya es grande; por eso los aparatos con transistores de germanio eran tan sensibles al calor, y por eso la electrónica de potencia y la automotriz migran a SiC y GaN.</p></div></div>
-<div class="theory" style="margin-top:24px">
-<h3>El germanio llegó primero</h3>
-<p>El primer transistor, construido en los Laboratorios Bell en diciembre de 1947, era de germanio, y lo siguieron siendo la mayoría de los transistores de los años cincuenta: el germanio era más fácil de purificar y sus electrones y huecos se mueven más rápido que en el silicio (\(\mu_n\) ≈ 3900 contra 1350 cm²/V·s). ¿Por qué perdió?</p>
-<h3>1. El calor: un gap pequeño</h3>
-<p>Con \(E_g = 0.66\) eV, el germanio tiene \(n_i \approx 2.4\times10^{13}\) cm⁻³ a temperatura ambiente, más de mil veces que el silicio. La corriente de fuga de una unión es proporcional a \(n_i^2\), y \(n_i\) se duplica cada pocos grados (lo ves en la gráfica): un diodo de germanio fuga mucho y deja de funcionar a temperaturas que el silicio tolera sin problema.</p>
-<h3>2. El óxido: la ventaja decisiva del silicio</h3>
-<p>Al calentar silicio en oxígeno crece SiO₂: un aislante excelente, estable, que no se disuelve en agua y forma con el silicio una interfaz casi perfecta. Con él se protegen las uniones y se hace la compuerta del MOSFET. El óxido de germanio (GeO₂) es inestable y soluble en agua: no sirve. Con el proceso planar (1959), que usa el SiO₂ como máscara para dopar y como protección, se pudieron fabricar muchos transistores juntos en una sola oblea: el circuito integrado nació en silicio.</p>
-<h3>3. Abundancia y costo</h3>
-<p>El silicio es el segundo elemento más abundante de la corteza terrestre (está en toda la arena); el germanio es escaso y se obtiene como subproducto de la minería del zinc. Para una industria que procesa millones de obleas, eso decide.</p>
-<h3>El germanio regresa</h3>
-<p>Hoy el germanio vuelve en dosis pequeñas, aleado con silicio: los transistores bipolares de SiGe dominan la radiofrecuencia, el SiGe estira el canal de los MOSFET para que los portadores se muevan más rápido, y los fotodetectores de germanio sobre silicio leen la luz infrarroja de las fibras ópticas. Ganó el silicio, pero el germanio no desapareció.</p>
-<div class="limits"><h3>Modelo y límites</h3><p>\(n_i(T) = \sqrt{N_C N_V}\,(T/300)^{3/2}e^{-E_g(T)/2kT}\) con \(E_g(T)\) de Varshni para Si, Ge y GaAs (normalizado al valor de tabla a 300 K) y gap constante para SiC y GaN. En la práctica otros límites llegan antes: el encapsulado, los contactos y las fugas por defectos.</p><p class="refs">M. Riordan y L. Hoddeson, <i>Crystal Fire: The Birth of the Information Age</i> (Norton, 1997); S. M. Sze y K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 1; base de datos NSM del Instituto Ioffe para SiC y GaN.</p></div>
-</div></div>
-<div class="pane" data-p="fut" hidden>
-<div class="theory">
-<div class="callout"><b>Materiales 2D tiene su propio apartado.</b> Grafeno, nitruro de boro y MoS₂ en 3D, sus bandas de energía con los conos de Dirac y el transistor de un átomo de grueso: <a href="#mat2d">ir a Materiales 2D</a>.</div>
-<h3>Otros caminos que ya están aquí o vienen</h3>
-<div class="cgrid" style="margin-top:8px">
-<div class="fcard"><b>GaN y SiC</b><span>Ya en producción: cargadores rápidos, inversores de autos eléctricos, estaciones base 5G.</span><p><a href="#coahuila">El auto eléctrico</a></p></div>
-<div class="fcard"><b>Óxido de galio</b><span>Gap ultra ancho (≈ 4.8 eV): candidato para potencia de muy alto voltaje.</span></div>
-<div class="fcard"><b>CFET</b><span>Transistores n y p apilados uno sobre otro: la siguiente arquitectura después de GAA.</span><p><a href="#industria">Transistores en 3D</a></p></div>
-<div class="fcard"><b>Chiplets y empaquetado 3D</b><span>Varios chips unidos en un mismo encapsulado: el ensamble y la prueba se vuelven tecnología de punta.</span><p><a href="#produccion">Prueba de producción</a></p></div>
-<div class="fcard"><b>Fotónica de silicio</b><span>Luz en lugar de corriente para mover datos entre chips, con detectores de germanio.</span></div>
-<div class="fcard"><b>Qubits de espín en silicio</b><span>Computación cuántica con electrones atrapados en transistores casi convencionales.</span><p><a href="#cuantica">Fundamentos cuánticos</a></p></div>
-</div>
-
-</div></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <rect x="6" y="6" width="16" height="16" rx="2" />
+        <rect x="26" y="6" width="16" height="16" rx="2" />
+        <rect x="6" y="26" width="16" height="16" rx="2" />
+        <rect x="26" y="26" width="16" height="16" rx="2" />
+      </svg>
+    </div>
+    <div>
+      <small>Recursos</small>
+      <h2>Materiales semiconductores</h2>
+      <p class="lead">
+        De dónde salen los semiconductores en la tabla periódica, cómo se comparan, por qué ganó el silicio y qué viene
+        después: así se entiende por qué los chips son de silicio, los LED azules de GaN y los inversores de autos
+        eléctricos de SiC.
+      </p>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">Tabla periódica</button
+    ><button type="button" role="tab" data-t="cmp" aria-selected="false">Comparar materiales</button
+    ><button type="button" role="tab" data-t="why" aria-selected="false">¿Por qué silicio?</button
+    ><button type="button" role="tab" data-t="fut" aria-selected="false">Más allá del silicio</button>
+  </div>
+  <div class="pane" data-p="sim">
+    <div class="ptwrap">
+      <div>
+        <div class="chips" id="ptfilt" style="margin-bottom: 12px"></div>
+        <div class="ptab" id="ptab" role="group" aria-label="Tabla periódica"></div>
+        <div id="ptleg"></div>
+        <p class="note" style="margin-top: 10px">
+          Los semiconductores viven alrededor del grupo IV. Un átomo del grupo IV tiene 4 electrones de valencia y se
+          enlaza con 4 vecinos; un par III-V o II-VI tiene en promedio los mismos 4 por átomo y forma la misma red. Los
+          vecinos del grupo III y del V, metidos en el silicio, son sus dopantes.
+        </p>
+      </div>
+      <div class="ptduo">
+        <div class="ptcard" id="ptcard" aria-live="polite"></div>
+        <div class="pt3w" id="pt3w" hidden>
+          <canvas id="pt3c" aria-label="Estructura en 3D del material elegido"></canvas>
+          <div class="row" style="gap: 8px; align-items: center; margin-top: 8px">
+            <div class="chips" id="pt3m"></div>
+          </div>
+          <div class="row g3btn" id="pt3g"></div>
+          <p class="note" id="pt3t"></p>
+        </div>
+      </div>
+    </div>
+    <p class="refs" style="margin-top: 14px">
+      Gaps aproximados a 300 K: O. Madelung, <i>Semiconductors: Data Handbook</i>, 3.ª ed. (Springer, 2004); base de
+      datos NSM del Instituto Ioffe; para MoS₂ monocapa, K. F. Mak et al., Phys. Rev. Lett. 105, 136805 (2010).
+    </p>
+  </div>
+  <div class="pane" data-p="cmp" hidden>
+    <div class="mcards" id="mcards"></div>
+    <div class="lab" style="margin-top: 20px">
+      <div>
+        <h3 class="mini">Comparar una propiedad</h3>
+        <div class="chips" id="mprop" style="margin-bottom: 10px"></div>
+        <div id="mbars" class="mbars"></div>
+      </div>
+      <div id="mdet" class="mdet"></div>
+    </div>
+    <p class="note" style="margin-top: 20px">
+      Valores a 300 K. Cada ficha indica la fuente de sus datos: para Si, Ge y GaAs, la tabla clásica de los libros de
+      texto (Neamen; Sze y Ng), que es la que usan las estaciones; para InP, GaN y SiC, la base de datos NSM del
+      Instituto Ioffe. Las fuentes no siempre coinciden: Ioffe da para el silicio n<sub>i</sub> = 1×10¹⁰ cm⁻³ en lugar
+      de 1.5×10¹⁰. En GaN y SiC la movilidad depende mucho de la calidad del cristal, y los valores son máximos. La
+      figura de mérito de Baliga, ε·μ·E<sub>ruptura</sub>³, compara materiales para interruptores de potencia.
+    </p>
+  </div>
+  <div class="pane" data-p="why" hidden>
+    <div class="lab">
+      <figure>
+        <canvas
+          id="mnic"
+          aria-label="Concentración intrínseca contra temperatura para Ge, Si, GaAs, SiC y GaN"></canvas>
+        <figcaption>
+          Cuando n<sub>i</sub> alcanza el dopado, el material deja de comportarse como tipo n o p: el dispositivo deja
+          de funcionar. El punto marca esa temperatura para cada material.
+        </figcaption>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label for="mnin"><span>Dopado del dispositivo</span> <output id="mnino"></output></label
+          ><input type="range" id="mnin" min="13" max="18" step="0.5" value="15" />
+        </div>
+        <div class="read" id="mnir"></div>
+        <p class="hint">
+          Temperatura a la que n<sub>i</sub> iguala el dopado: el límite absoluto. Mucho antes, la fuga de las uniones
+          (proporcional a n<sub>i</sub>²) ya es grande; por eso los aparatos con transistores de germanio eran tan
+          sensibles al calor, y por eso la electrónica de potencia y la automotriz migran a SiC y GaN.
+        </p>
+      </div>
+    </div>
+    <div class="theory" style="margin-top: 24px">
+      <h3>El germanio llegó primero</h3>
+      <p>
+        El primer transistor, construido en los Laboratorios Bell en diciembre de 1947, era de germanio, y lo siguieron
+        siendo la mayoría de los transistores de los años cincuenta: el germanio era más fácil de purificar y sus
+        electrones y huecos se mueven más rápido que en el silicio (\(\mu_n\) ≈ 3900 contra 1350 cm²/V·s). ¿Por qué
+        perdió?
+      </p>
+      <h3>1. El calor: un gap pequeño</h3>
+      <p>
+        Con \(E_g = 0.66\) eV, el germanio tiene \(n_i \approx 2.4\times10^{13}\) cm⁻³ a temperatura ambiente, más de
+        mil veces que el silicio. La corriente de fuga de una unión es proporcional a \(n_i^2\), y \(n_i\) se duplica
+        cada pocos grados (lo ves en la gráfica): un diodo de germanio fuga mucho y deja de funcionar a temperaturas que
+        el silicio tolera sin problema.
+      </p>
+      <h3>2. El óxido: la ventaja decisiva del silicio</h3>
+      <p>
+        Al calentar silicio en oxígeno crece SiO₂: un aislante excelente, estable, que no se disuelve en agua y forma
+        con el silicio una interfaz casi perfecta. Con él se protegen las uniones y se hace la compuerta del MOSFET. El
+        óxido de germanio (GeO₂) es inestable y soluble en agua: no sirve. Con el proceso planar (1959), que usa el SiO₂
+        como máscara para dopar y como protección, se pudieron fabricar muchos transistores juntos en una sola oblea: el
+        circuito integrado nació en silicio.
+      </p>
+      <h3>3. Abundancia y costo</h3>
+      <p>
+        El silicio es el segundo elemento más abundante de la corteza terrestre (está en toda la arena); el germanio es
+        escaso y se obtiene como subproducto de la minería del zinc. Para una industria que procesa millones de obleas,
+        eso decide.
+      </p>
+      <h3>El germanio regresa</h3>
+      <p>
+        Hoy el germanio vuelve en dosis pequeñas, aleado con silicio: los transistores bipolares de SiGe dominan la
+        radiofrecuencia, el SiGe estira el canal de los MOSFET para que los portadores se muevan más rápido, y los
+        fotodetectores de germanio sobre silicio leen la luz infrarroja de las fibras ópticas. Ganó el silicio, pero el
+        germanio no desapareció.
+      </p>
+      <div class="limits">
+        <h3>Modelo y límites</h3>
+        <p>
+          \(n_i(T) = \sqrt{N_C N_V}\,(T/300)^{3/2}e^{-E_g(T)/2kT}\) con \(E_g(T)\) de Varshni para Si, Ge y GaAs
+          (normalizado al valor de tabla a 300 K) y gap constante para SiC y GaN. En la práctica otros límites llegan
+          antes: el encapsulado, los contactos y las fugas por defectos.
+        </p>
+        <p class="refs">
+          M. Riordan y L. Hoddeson, <i>Crystal Fire: The Birth of the Information Age</i> (Norton, 1997); S. M. Sze y K.
+          K. Ng, <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 1; base de datos NSM del Instituto
+          Ioffe para SiC y GaN.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="pane" data-p="fut" hidden>
+    <div class="theory">
+      <div class="callout">
+        <b>Materiales 2D tiene su propio apartado.</b> Grafeno, nitruro de boro y MoS₂ en 3D, sus bandas de energía con
+        los conos de Dirac y el transistor de un átomo de grueso: <a href="#mat2d">ir a Materiales 2D</a>.
+      </div>
+      <h3>Otros caminos que ya están aquí o vienen</h3>
+      <div class="cgrid" style="margin-top: 8px">
+        <div class="fcard">
+          <b>GaN y SiC</b
+          ><span>Ya en producción: cargadores rápidos, inversores de autos eléctricos, estaciones base 5G.</span>
+          <p><a href="#coahuila">El auto eléctrico</a></p>
+        </div>
+        <div class="fcard">
+          <b>Óxido de galio</b><span>Gap ultra ancho (≈ 4.8 eV): candidato para potencia de muy alto voltaje.</span>
+        </div>
+        <div class="fcard">
+          <b>CFET</b><span>Transistores n y p apilados uno sobre otro: la siguiente arquitectura después de GAA.</span>
+          <p><a href="#industria">Transistores en 3D</a></p>
+        </div>
+        <div class="fcard">
+          <b>Chiplets y empaquetado 3D</b
+          ><span
+            >Varios chips unidos en un mismo encapsulado: el ensamble y la prueba se vuelven tecnología de punta.</span
+          >
+          <p><a href="#produccion">Prueba de producción</a></p>
+        </div>
+        <div class="fcard">
+          <b>Fotónica de silicio</b
+          ><span>Luz en lugar de corriente para mover datos entre chips, con detectores de germanio.</span>
+        </div>
+        <div class="fcard">
+          <b>Qubits de espín en silicio</b
+          ><span>Computación cuántica con electrones atrapados en transistores casi convencionales.</span>
+          <p><a href="#cuantica">Fundamentos cuánticos</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>

@@ -1,58 +1,219 @@
 <section class="mod" id="v-mat2d">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l7 4v8l-7 4-7-4v-8Z"/><path d="M10 26l7 4v8l-7 4-7-4" opacity=".6"/><path d="M38 26l7 4M31 30v8l7 4 7-4" opacity=".6"/><path d="M24 22v8M17 30l7-4 7 4"/></svg></div><div><small>Recursos</small><h2>Materiales 2D</h2><p class="lead">Cristales de un átomo de grueso: grafeno, nitruro de boro y disulfuro de molibdeno. Gíralos en 3D, apílalos como piezas de Lego atómicas, mira sus bandas de energía sobre la zona de Brillouin y descubre por qué podrían ser el canal de los transistores después del silicio.</p></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Estructura en 3D</button><button type="button" role="tab" data-t="ban" aria-selected="false">Bandas en 3D</button><button type="button" role="tab" data-t="fet" aria-selected="false">El transistor 2D</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 6l7 4v8l-7 4-7-4v-8Z" />
+        <path d="M10 26l7 4v8l-7 4-7-4" opacity=".6" />
+        <path d="M38 26l7 4M31 30v8l7 4 7-4" opacity=".6" />
+        <path d="M24 22v8M17 30l7-4 7 4" />
+      </svg>
+    </div>
+    <div>
+      <small>Recursos</small>
+      <h2>Materiales 2D</h2>
+      <p class="lead">
+        Cristales de un átomo de grueso: grafeno, nitruro de boro y disulfuro de molibdeno. Gíralos en 3D, apílalos como
+        piezas de Lego atómicas, mira sus bandas de energía sobre la zona de Brillouin y descubre por qué podrían ser el
+        canal de los transistores después del silicio.
+      </p>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">Estructura en 3D</button
+    ><button type="button" role="tab" data-t="ban" aria-selected="false">Bandas en 3D</button
+    ><button type="button" role="tab" data-t="fet" aria-selected="false">El transistor 2D</button
+    ><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button>
+  </div>
 
-<div class="pane" data-p="sim">
-<div class="lab"><figure><canvas id="t2dc" aria-label="Estructura atómica en 3D del material elegido; se puede girar arrastrando"></canvas><figcaption>Esferas: átomos (tamaño ilustrativo); barras: enlaces covalentes. Las distancias son las reales, en la escala de la barra de 1 nm.</figcaption><div class="row g3btn" id="t2dg"></div></figure>
-<div class="side">
-<div class="ctl"><label><span>Material</span></label><div class="chips" id="t2dm"></div></div>
-<div class="ctl"><label for="t2dR"><span>Diámetro de la muestra</span> <output id="t2dRo"></output></label><input type="range" id="t2dR" min="6" max="22" step="1" value="12"></div>
-<div class="ctl" id="t2dgapw"><label for="t2dgap"><span>Separación entre capas</span> <output id="t2dgapo"></output></label><input type="range" id="t2dgap" min="1" max="4" step="0.1" value="1"></div>
-<label class="check"><input type="checkbox" id="t2db" checked> Enlaces</label> <label class="check"><input type="checkbox" id="t2dl" checked> Etiquetas y escala</label>
-<div class="read" id="t2dr"></div>
-<p class="guide" id="t2dtxt"></p>
-<p class="hint">Gira el MoS₂ de lado: no es plano como el grafeno, es un emparedado azufre–molibdeno–azufre. Luego elige la heteroestructura y separa las capas: nada las une más que la fuerza de van der Waals.</p>
-</div></div>
-<div class="legend3d"><span><i style="background:#5d6675"></i>Carbono</span><span><i style="background:#f0a0a0"></i>Boro</span><span><i style="background:#3c5ae0"></i>Nitrógeno</span><span><i style="background:#38a3a5"></i>Molibdeno</span><span><i style="background:#f2c81d"></i>Azufre</span></div>
-</div>
+  <div class="pane" data-p="sim">
+    <div class="lab">
+      <figure>
+        <canvas
+          id="t2dc"
+          aria-label="Estructura atómica en 3D del material elegido; se puede girar arrastrando"></canvas>
+        <figcaption>
+          Esferas: átomos (tamaño ilustrativo); barras: enlaces covalentes. Las distancias son las reales, en la escala
+          de la barra de 1 nm.
+        </figcaption>
+        <div class="row g3btn" id="t2dg"></div>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label><span>Material</span></label>
+          <div class="chips" id="t2dm"></div>
+        </div>
+        <div class="ctl">
+          <label for="t2dR"><span>Diámetro de la muestra</span> <output id="t2dRo"></output></label
+          ><input type="range" id="t2dR" min="6" max="22" step="1" value="12" />
+        </div>
+        <div class="ctl" id="t2dgapw">
+          <label for="t2dgap"><span>Separación entre capas</span> <output id="t2dgapo"></output></label
+          ><input type="range" id="t2dgap" min="1" max="4" step="0.1" value="1" />
+        </div>
+        <label class="check"><input type="checkbox" id="t2db" checked /> Enlaces</label>
+        <label class="check"><input type="checkbox" id="t2dl" checked /> Etiquetas y escala</label>
+        <div class="read" id="t2dr"></div>
+        <p class="guide" id="t2dtxt"></p>
+        <p class="hint">
+          Gira el MoS₂ de lado: no es plano como el grafeno, es un emparedado azufre–molibdeno–azufre. Luego elige la
+          heteroestructura y separa las capas: nada las une más que la fuerza de van der Waals.
+        </p>
+      </div>
+    </div>
+    <div class="legend3d">
+      <span><i style="background: #5d6675"></i>Carbono</span><span><i style="background: #f0a0a0"></i>Boro</span
+      ><span><i style="background: #3c5ae0"></i>Nitrógeno</span><span><i style="background: #38a3a5"></i>Molibdeno</span
+      ><span><i style="background: #f2c81d"></i>Azufre</span>
+    </div>
+  </div>
 
-<div class="pane" data-p="ban" hidden>
-<div class="lab"><figure><canvas id="b2dc" aria-label="Bandas de energía en 3D sobre la zona de Brillouin hexagonal"></canvas><figcaption>Superficies E(k<sub>x</sub>, k<sub>y</sub>) de las bandas de valencia (abajo) y conducción (arriba). El hexágono del piso es la zona de Brillouin; en sus esquinas K y K′ las bandas se acercan más.</figcaption><div class="row g3btn" id="b2dg"></div></figure>
-<div class="side">
-<div class="ctl"><label><span>Material</span></label><div class="chips" id="b2dm"></div></div>
-<div class="ctl"><label><span>Región</span></label><div class="chips" id="b2dz"></div></div>
-<div class="ctl"><label for="b2dN"><span>Resolución de la malla</span> <output id="b2dNo"></output></label><input type="range" id="b2dN" min="16" max="72" step="2" value="48"></div>
-<label class="check"><input type="checkbox" id="b2dv" checked> Banda de valencia</label>
-<div class="read" id="b2dr"></div>
-<p class="hint">En el grafeno las dos bandas se tocan en los puntos K: son los <b>conos de Dirac</b>, y cerca de ahí la energía crece en línea recta con el momento, como la de un fotón (E = ħv|k|). En hBN y MoS₂ la diferencia entre los dos átomos de la celda abre un gap justo en K. Acércate al punto K para ver el cono o la parábola.</p>
-</div></div>
-<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Amarre fuerte de primeros vecinos en la red de panal, con energías de sitio ±Δ en las dos subredes: \(E_\pm(\mathbf k) = \pm\sqrt{\Delta^2 + t^2|f(\mathbf k)|^2}\), con \(f(\mathbf k) = 1 + e^{i\mathbf k\cdot\mathbf a_1} + e^{i\mathbf k\cdot\mathbf a_2}\). En K se anula \(f\) y el gap vale \(2\Delta\). Grafeno: \(t = 2.8\) eV, \(\Delta = 0\). hBN: \(\Delta\) elegida para un gap de ≈ 6 eV (ilustrativo). MoS₂: el modelo de dos bandas tipo Dirac masivo de Xiao et al., con \(\hbar v = 3.51\) eV·Å y gap de 1.66 eV, escrito sobre la misma red.</p><p><b>Qué no incluye.</b> Interacción con segundos vecinos (rompe la simetría electrón-hueco), espín-órbita (separa la banda de valencia del MoS₂ en ≈ 0.15 eV) y los orbitales d que dominan lejos de K. Por eso, lejos de K, las bandas del MoS₂ son solo ilustrativas.</p><p class="refs">P. R. Wallace, Phys. Rev. 71, 622 (1947); A. H. Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009); D. Xiao et al., Phys. Rev. Lett. 108, 196802 (2012).</p></div>
-</div>
+  <div class="pane" data-p="ban" hidden>
+    <div class="lab">
+      <figure>
+        <canvas id="b2dc" aria-label="Bandas de energía en 3D sobre la zona de Brillouin hexagonal"></canvas>
+        <figcaption>
+          Superficies E(k<sub>x</sub>, k<sub>y</sub>) de las bandas de valencia (abajo) y conducción (arriba). El
+          hexágono del piso es la zona de Brillouin; en sus esquinas K y K′ las bandas se acercan más.
+        </figcaption>
+        <div class="row g3btn" id="b2dg"></div>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label><span>Material</span></label>
+          <div class="chips" id="b2dm"></div>
+        </div>
+        <div class="ctl">
+          <label><span>Región</span></label>
+          <div class="chips" id="b2dz"></div>
+        </div>
+        <div class="ctl">
+          <label for="b2dN"><span>Resolución de la malla</span> <output id="b2dNo"></output></label
+          ><input type="range" id="b2dN" min="16" max="72" step="2" value="48" />
+        </div>
+        <label class="check"><input type="checkbox" id="b2dv" checked /> Banda de valencia</label>
+        <div class="read" id="b2dr"></div>
+        <p class="hint">
+          En el grafeno las dos bandas se tocan en los puntos K: son los <b>conos de Dirac</b>, y cerca de ahí la
+          energía crece en línea recta con el momento, como la de un fotón (E = ħv|k|). En hBN y MoS₂ la diferencia
+          entre los dos átomos de la celda abre un gap justo en K. Acércate al punto K para ver el cono o la parábola.
+        </p>
+      </div>
+    </div>
+    <div class="limits">
+      <h3>Modelo y límites</h3>
+      <p>
+        <b>Qué se calcula.</b> Amarre fuerte de primeros vecinos en la red de panal, con energías de sitio ±Δ en las dos
+        subredes: \(E_\pm(\mathbf k) = \pm\sqrt{\Delta^2 + t^2|f(\mathbf k)|^2}\), con \(f(\mathbf k) = 1 + e^{i\mathbf
+        k\cdot\mathbf a_1} + e^{i\mathbf k\cdot\mathbf a_2}\). En K se anula \(f\) y el gap vale \(2\Delta\). Grafeno:
+        \(t = 2.8\) eV, \(\Delta = 0\). hBN: \(\Delta\) elegida para un gap de ≈ 6 eV (ilustrativo). MoS₂: el modelo de
+        dos bandas tipo Dirac masivo de Xiao et al., con \(\hbar v = 3.51\) eV·Å y gap de 1.66 eV, escrito sobre la
+        misma red.
+      </p>
+      <p>
+        <b>Qué no incluye.</b> Interacción con segundos vecinos (rompe la simetría electrón-hueco), espín-órbita (separa
+        la banda de valencia del MoS₂ en ≈ 0.15 eV) y los orbitales d que dominan lejos de K. Por eso, lejos de K, las
+        bandas del MoS₂ son solo ilustrativas.
+      </p>
+      <p class="refs">
+        P. R. Wallace, Phys. Rev. 71, 622 (1947); A. H. Castro Neto et al., Rev. Mod. Phys. 81, 109 (2009); D. Xiao et
+        al., Phys. Rev. Lett. 108, 196802 (2012).
+      </p>
+    </div>
+  </div>
 
-<div class="pane" data-p="fet" hidden>
-<div class="lab"><figure><canvas id="m2dc" aria-label="Longitud de compuerta mínima para un canal de silicio y uno de MoS2, y movilidad contra grosor"></canvas><figcaption>Entre más delgado el canal, mejor lo controla la compuerta; pero el silicio muy delgado pierde movilidad. Un material 2D es delgado por naturaleza.</figcaption></figure>
-<div class="side"><div class="ctl"><label for="m2dt"><span>Grosor del canal de silicio</span> <output id="m2dto"></output></label><input type="range" id="m2dt" min="1.5" max="10" step="0.1" value="6"></div>
-<div class="ctl"><label for="m2dox"><span>Grosor equivalente del óxido</span> <output id="m2doxo"></output></label><input type="range" id="m2dox" min="0.5" max="2" step="0.1" value="0.9"></div>
-<div class="read" id="m2dr"></div>
-<p class="hint">Adelgaza el silicio para acercarte al MoS₂: la compuerta mínima baja, pero mira qué le pasa a la movilidad abajo de unos 4 nm. Ese es el dilema que los materiales 2D prometen resolver.</p></div></div>
-<div class="limits"><h3>Modelo y límites</h3><p>La longitud natural \(\lambda = \sqrt{(\varepsilon_{canal}/\varepsilon_{ox})\,t_{canal}\,t_{ox}}\) viene de resolver Poisson en un canal delgado; se acepta que la compuerta controla bien el canal si su longitud es mayor que unas \(5\lambda\). Para el MoS₂ se usa \(\varepsilon \approx 7\) y \(t = 0.65\) nm. La curva de movilidad del silicio es un modelo ilustrativo con la caída \(\propto t^6\) observada en capas ultradelgadas; la movilidad del MoS₂ monocapa a temperatura ambiente depende mucho de la calidad del material.</p><p class="refs">C.-K. Yan, A. Ourmazd y K. F. Lee, IEEE Trans. Electron Devices 39, 1704 (1992); K. Uchida et al., IEDM Tech. Dig. (2002); imec, «Introducing 2D-material based devices in the logic scaling roadmap».</p></div>
-</div>
+  <div class="pane" data-p="fet" hidden>
+    <div class="lab">
+      <figure>
+        <canvas
+          id="m2dc"
+          aria-label="Longitud de compuerta mínima para un canal de silicio y uno de MoS2, y movilidad contra grosor"></canvas>
+        <figcaption>
+          Entre más delgado el canal, mejor lo controla la compuerta; pero el silicio muy delgado pierde movilidad. Un
+          material 2D es delgado por naturaleza.
+        </figcaption>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label for="m2dt"><span>Grosor del canal de silicio</span> <output id="m2dto"></output></label
+          ><input type="range" id="m2dt" min="1.5" max="10" step="0.1" value="6" />
+        </div>
+        <div class="ctl">
+          <label for="m2dox"><span>Grosor equivalente del óxido</span> <output id="m2doxo"></output></label
+          ><input type="range" id="m2dox" min="0.5" max="2" step="0.1" value="0.9" />
+        </div>
+        <div class="read" id="m2dr"></div>
+        <p class="hint">
+          Adelgaza el silicio para acercarte al MoS₂: la compuerta mínima baja, pero mira qué le pasa a la movilidad
+          abajo de unos 4 nm. Ese es el dilema que los materiales 2D prometen resolver.
+        </p>
+      </div>
+    </div>
+    <div class="limits">
+      <h3>Modelo y límites</h3>
+      <p>
+        La longitud natural \(\lambda = \sqrt{(\varepsilon_{canal}/\varepsilon_{ox})\,t_{canal}\,t_{ox}}\) viene de
+        resolver Poisson en un canal delgado; se acepta que la compuerta controla bien el canal si su longitud es mayor
+        que unas \(5\lambda\). Para el MoS₂ se usa \(\varepsilon \approx 7\) y \(t = 0.65\) nm. La curva de movilidad
+        del silicio es un modelo ilustrativo con la caída \(\propto t^6\) observada en capas ultradelgadas; la movilidad
+        del MoS₂ monocapa a temperatura ambiente depende mucho de la calidad del material.
+      </p>
+      <p class="refs">
+        C.-K. Yan, A. Ourmazd y K. F. Lee, IEEE Trans. Electron Devices 39, 1704 (1992); K. Uchida et al., IEDM Tech.
+        Dig. (2002); imec, «Introducing 2D-material based devices in the logic scaling roadmap».
+      </p>
+    </div>
+  </div>
 
-<div class="pane" data-p="teo" hidden>
-<div class="theory">
-<h3>¿Qué es un material 2D?</h3>
-<p>Muchos cristales están hechos de capas: dentro de cada capa los átomos se unen con enlaces covalentes fuertes, y entre capas solo hay la atracción débil de van der Waals. Por eso el grafito se descarapela y deja trazo en el papel. Si se separa una sola capa, se obtiene un cristal bidimensional: tiene largo y ancho, pero su grosor es el de una molécula.</p>
-<h3>El grafeno (2004)</h3>
-<p>Geim y Novoselov aislaron una capa de grafito con cinta adhesiva y medían su efecto de campo; recibieron el Nobel de Física en 2010. Sus electrones se mueven como partículas sin masa (los conos de Dirac de la pestaña de bandas), con movilidades enormes. Pero no tiene gap: la corriente no se puede apagar, y un transistor lógico necesita encenderse y apagarse con una razón de al menos 10⁴.</p>
-<h3>Dicalcogenuros de metales de transición</h3>
-<p>MoS₂, WS₂ y WSe₂ son emparedados calcógeno–metal–calcógeno. En el sólido tienen un gap indirecto, pero en una sola capa se vuelve directo, de unos 1.8 eV en el MoS₂: emite luz y absorbe con fuerza. En 2011 se fabricó el primer transistor con una monocapa de MoS₂, con una razón encendido/apagado de 10⁸. Su movilidad es menor que la del silicio en volumen, pero no se degrada al adelgazar, porque ya no hay nada que adelgazar.</p>
-<h3>El nitruro de boro: el aislante perfecto</h3>
-<p>El hBN tiene la misma red de panal que el grafeno, con boro y nitrógeno alternados. Esa diferencia entre las dos subredes abre un gap de unos 6 eV. Es plano a nivel atómico y casi no atrapa cargas, así que sirve como dieléctrico de compuerta y como sustrato: el grafeno encapsulado en hBN alcanza movilidades cercanas a 10⁵ cm²/V·s a temperatura ambiente.</p>
-<h3>Heteroestructuras de van der Waals</h3>
-<p>Como las capas no se enlazan entre sí, se pueden apilar materiales con redes distintas sin defectos en la interfase: grafeno como electrodo, hBN como aislante y MoS₂ como canal. Girar una capa respecto a otra crea patrones de moiré que cambian las propiedades electrónicas; el grafeno bicapa girado 1.1° se vuelve superconductor.</p>
-<h3>Lo que falta para la industria</h3>
-<p>Tres problemas siguen abiertos: crecer capas sin defectos sobre obleas de 300 mm, hacer contactos metálicos de baja resistencia (el canal es tan delgado que el contacto domina la resistencia total) y lograr transistores tipo p tan buenos como los tipo n. Centros como imec ya fabrican dispositivos 2D en líneas de 300 mm, y las hojas de ruta los ubican para después de mediados de la década de 2030, combinados con transistores apilados (CFET).</p>
-<p class="refs">K. S. Novoselov et al., Science 306, 666 (2004); A. K. Geim e I. V. Grigorieva, Nature 499, 419 (2013); B. Radisavljevic et al., Nature Nanotechnology 6, 147 (2011); K. F. Mak et al., Phys. Rev. Lett. 105, 136805 (2010); C. R. Dean et al., Nature Nanotechnology 5, 722 (2010); Y. Cao et al., Nature 556, 43 (2018).</p>
-</div>
-</div>
+  <div class="pane" data-p="teo" hidden>
+    <div class="theory">
+      <h3>¿Qué es un material 2D?</h3>
+      <p>
+        Muchos cristales están hechos de capas: dentro de cada capa los átomos se unen con enlaces covalentes fuertes, y
+        entre capas solo hay la atracción débil de van der Waals. Por eso el grafito se descarapela y deja trazo en el
+        papel. Si se separa una sola capa, se obtiene un cristal bidimensional: tiene largo y ancho, pero su grosor es
+        el de una molécula.
+      </p>
+      <h3>El grafeno (2004)</h3>
+      <p>
+        Geim y Novoselov aislaron una capa de grafito con cinta adhesiva y medían su efecto de campo; recibieron el
+        Nobel de Física en 2010. Sus electrones se mueven como partículas sin masa (los conos de Dirac de la pestaña de
+        bandas), con movilidades enormes. Pero no tiene gap: la corriente no se puede apagar, y un transistor lógico
+        necesita encenderse y apagarse con una razón de al menos 10⁴.
+      </p>
+      <h3>Dicalcogenuros de metales de transición</h3>
+      <p>
+        MoS₂, WS₂ y WSe₂ son emparedados calcógeno–metal–calcógeno. En el sólido tienen un gap indirecto, pero en una
+        sola capa se vuelve directo, de unos 1.8 eV en el MoS₂: emite luz y absorbe con fuerza. En 2011 se fabricó el
+        primer transistor con una monocapa de MoS₂, con una razón encendido/apagado de 10⁸. Su movilidad es menor que la
+        del silicio en volumen, pero no se degrada al adelgazar, porque ya no hay nada que adelgazar.
+      </p>
+      <h3>El nitruro de boro: el aislante perfecto</h3>
+      <p>
+        El hBN tiene la misma red de panal que el grafeno, con boro y nitrógeno alternados. Esa diferencia entre las dos
+        subredes abre un gap de unos 6 eV. Es plano a nivel atómico y casi no atrapa cargas, así que sirve como
+        dieléctrico de compuerta y como sustrato: el grafeno encapsulado en hBN alcanza movilidades cercanas a 10⁵
+        cm²/V·s a temperatura ambiente.
+      </p>
+      <h3>Heteroestructuras de van der Waals</h3>
+      <p>
+        Como las capas no se enlazan entre sí, se pueden apilar materiales con redes distintas sin defectos en la
+        interfase: grafeno como electrodo, hBN como aislante y MoS₂ como canal. Girar una capa respecto a otra crea
+        patrones de moiré que cambian las propiedades electrónicas; el grafeno bicapa girado 1.1° se vuelve
+        superconductor.
+      </p>
+      <h3>Lo que falta para la industria</h3>
+      <p>
+        Tres problemas siguen abiertos: crecer capas sin defectos sobre obleas de 300 mm, hacer contactos metálicos de
+        baja resistencia (el canal es tan delgado que el contacto domina la resistencia total) y lograr transistores
+        tipo p tan buenos como los tipo n. Centros como imec ya fabrican dispositivos 2D en líneas de 300 mm, y las
+        hojas de ruta los ubican para después de mediados de la década de 2030, combinados con transistores apilados
+        (CFET).
+      </p>
+      <p class="refs">
+        K. S. Novoselov et al., Science 306, 666 (2004); A. K. Geim e I. V. Grigorieva, Nature 499, 419 (2013); B.
+        Radisavljevic et al., Nature Nanotechnology 6, 147 (2011); K. F. Mak et al., Phys. Rev. Lett. 105, 136805
+        (2010); C. R. Dean et al., Nature Nanotechnology 5, 722 (2010); Y. Cao et al., Nature 556, 43 (2018).
+      </p>
+    </div>
+  </div>
 </section>

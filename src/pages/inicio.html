@@ -1,37 +1,155 @@
 <section class="mod" id="v-inicio">
-<div class="hero">
-<div class="hcopy">
-<small>Tecpatl · laboratorio virtual de semiconductores</small>
-<h2>Del átomo<br>al transistor</h2>
-<p>Un laboratorio para entender, y no solo calcular, cómo funciona un semiconductor. Cada estación parte de un fenómeno que puedes mover y medir, y de ahí construye la ecuación, hasta llegar al diodo, al transistor y a la forma en que la industria los fabrica y los prueba.</p>
-<div class="row"><a class="btn main" id="enter" href="#cuantica">Entrar al laboratorio</a><a class="btn" href="#industria">Cómo se fabrica un chip</a></div>
-<div class="stats"><div><b>{{N_STATIONS}}</b><span>estaciones</span></div><div><b>{{N_EXPERIMENTS}}</b><span>experimentos guiados</span></div><div><b>{{N_QUESTIONS}}</b><span>preguntas</span></div><div><b>{{N_PROBLEMS}}</b><span>problemas</span></div><div id="visits" hidden><b>0</b><span>visitas</span></div></div>
-</div>
-<div class="screen"><div class="tb"><i></i><i></i><i></i><span id="htitle">Cristal de silicio: 2×2×2 celdas</span><div class="hchips chips" id="hmode"></div></div><canvas id="hero" aria-label="Cristal de silicio en tres dimensiones con electrones y huecos en movimiento; arrastra para girarlo"></canvas></div>
-</div>
-<div class="dash"><a class="cont" id="cont" href="#cuantica"><small>Continuar</small><b id="contn">Fundamentos cuánticos</b><span>Retoma donde te quedaste</span></a><div class="avance bita"><div class="bhead"><b>Tu bitácora</b><span>Estaciones completas: <b class="prog-n">0 de {{N_STATIONS}}</b></span></div><div class="prog-bar"><i></i></div><div class="bstats" id="bstats"></div></div></div>
-<div class="grp"><div class="gh"><b>Mapa de la ruta: del átomo al transistor</b></div>{{ROUTE}}</div>
-<div class="grp"><div class="gh"><b>Cómo trabajar cada estación</b></div>
-<div class="how">
-<div><b>Simulación</b><p>Mueve un control a la vez y anota lo que pasa. Antes, predice qué esperas.</p></div>
-<div><b>Preguntas</b><p>Elige una respuesta y lee la explicación. Comprueba cada una en la simulación.</p></div>
-<div><b>Problemas</b><p>Resuélvelos con tu calculadora; pide pista si te atoras. Los datos cambian cada vez.</p></div>
-<div><b>Teoría</b><p>Las ecuaciones que formalizan lo que viste, para repasar después.</p></div>
-</div></div>
-<div class="grp"><div class="gh"><b>Más allá de las estaciones</b></div><div class="feat">
-<a href="#union"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 40h36M10 36l8-10 8 4 12-18"/><circle cx="18" cy="26" r="2.5" fill="currentColor"/><circle cx="26" cy="30" r="2.5" fill="currentColor"/><circle cx="38" cy="12" r="2.5" fill="currentColor"/></svg><b>Experimentos guiados</b><span>Mide, ajusta y escribe tu reporte; compara con tus datos del laboratorio real.</span></a>
-<a href="#industria"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 34 24 42l16-8V18L24 10 8 18Z"/><path d="M8 18l16 8 16-8M24 26v16"/></svg><b>Transistores en 3D</b><span>Planar, FinFET y GAA; la fabricación paso a paso y el límite cuántico.</span></a>
-<a href="#coahuila"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24Z"/><circle cx="24" cy="20" r="5"/></svg><b>Semiconductores en Coahuila</b><span>Autos eléctricos, el sol de La Laguna y la industria que viene.</span></a>
-<a href="#materiales"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="6" width="16" height="16" rx="2"/><rect x="26" y="6" width="16" height="16" rx="2"/><rect x="6" y="26" width="16" height="16" rx="2"/><rect x="26" y="26" width="16" height="16" rx="2"/></svg><b>Materiales</b><span>La tabla periódica de los semiconductores, por qué ganó el silicio y qué viene después.</span></a>
-<a href="#mat2d"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l7 4v8l-7 4-7-4v-8Z"/><path d="M10 26l7 4v8l-7 4-7-4" opacity=".6"/><path d="M31 30v8l7 4 7-4M38 26l7 4" opacity=".6"/><path d="M24 22v8M17 30l7-4 7 4"/></svg><b>Materiales 2D en 3D</b><span>Grafeno, hBN y MoS₂ átomo por átomo, y sus conos de Dirac.</span></a>
-<a href="#hojas"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h18l8 8v32H12Z"/><path d="M30 4v8h8M18 22h14M18 29h14M18 36h9"/></svg><b>Hojas de datos</b><span>1N4148, 2N2222A y 2N7000: sus límites reales y el chip dentro del encapsulado, en 3D.</span></a>
-</div></div>
-<div class="grp"><div class="gh"><b>En construcción: prácticas con mediciones reales</b><span class="tag">Próximamente</span></div>
-<div class="soon"><p>Estas prácticas se están desarrollando y probando en el laboratorio antes de llevarlas al aula. Cuando estén listas, cada experimento guiado tendrá datos medidos con dispositivos reales junto a la simulación.</p>
-<ul class="soonl"><li><b>Trazador de curvas con Arduino</b><span>Hardware y programa en Python listos; falta calibrarlo contra un multímetro de referencia.</span><em class="st st-on">En desarrollo</em></li>
-<li><b>Curva I-V del diodo y su temperatura</b><span>1N4148 a varias temperaturas: factor de idealidad y coeficiente térmico.</span><em class="st">Por medir</em></li>
-<li><b>Constante de Planck con LED</b><span>Voltaje de encendido contra color.</span><em class="st">Por medir</em></li>
-<li><b>Curvas del BJT y del MOSFET</b><span>2N2222A y 2N7000: β, voltaje de Early, V<sub>T</sub> y K.</span><em class="st">Por medir</em></li>
-<li><b>Lote de producción real</b><span>Varios dispositivos del mismo modelo para comparar con la prueba de producción simulada.</span><em class="st">Por medir</em></li></ul></div></div>
-{{CARDS}}
+  <div class="hero">
+    <div class="hcopy">
+      <small>Tecpatl · laboratorio virtual de semiconductores</small>
+      <h2>Del átomo<br />al transistor</h2>
+      <p>
+        Un laboratorio para entender, y no solo calcular, cómo funciona un semiconductor. Cada estación parte de un
+        fenómeno que puedes mover y medir, y de ahí construye la ecuación, hasta llegar al diodo, al transistor y a la
+        forma en que la industria los fabrica y los prueba.
+      </p>
+      <div class="row">
+        <a class="btn main" id="enter" href="#cuantica">Entrar al laboratorio</a
+        ><a class="btn" href="#industria">Cómo se fabrica un chip</a>
+      </div>
+      <div class="stats">
+        <div><b>{{N_STATIONS}}</b><span>estaciones</span></div>
+        <div><b>{{N_EXPERIMENTS}}</b><span>experimentos guiados</span></div>
+        <div><b>{{N_QUESTIONS}}</b><span>preguntas</span></div>
+        <div><b>{{N_PROBLEMS}}</b><span>problemas</span></div>
+        <div id="visits" hidden><b>0</b><span>visitas</span></div>
+      </div>
+    </div>
+    <div class="screen">
+      <div class="tb">
+        <i></i><i></i><i></i><span id="htitle">Cristal de silicio: 2×2×2 celdas</span>
+        <div class="hchips chips" id="hmode"></div>
+      </div>
+      <canvas
+        id="hero"
+        aria-label="Cristal de silicio en tres dimensiones con electrones y huecos en movimiento; arrastra para girarlo"></canvas>
+    </div>
+  </div>
+  <div class="dash">
+    <a class="cont" id="cont" href="#cuantica"
+      ><small>Continuar</small><b id="contn">Fundamentos cuánticos</b><span>Retoma donde te quedaste</span></a
+    >
+    <div class="avance bita">
+      <div class="bhead">
+        <b>Tu bitácora</b><span>Estaciones completas: <b class="prog-n">0 de {{N_STATIONS}}</b></span>
+      </div>
+      <div class="prog-bar"><i></i></div>
+      <div class="bstats" id="bstats"></div>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="gh"><b>Mapa de la ruta: del átomo al transistor</b></div>
+    {{ROUTE}}
+  </div>
+  <div class="grp">
+    <div class="gh"><b>Cómo trabajar cada estación</b></div>
+    <div class="how">
+      <div>
+        <b>Simulación</b>
+        <p>Mueve un control a la vez y anota lo que pasa. Antes, predice qué esperas.</p>
+      </div>
+      <div>
+        <b>Preguntas</b>
+        <p>Elige una respuesta y lee la explicación. Comprueba cada una en la simulación.</p>
+      </div>
+      <div>
+        <b>Problemas</b>
+        <p>Resuélvelos con tu calculadora; pide pista si te atoras. Los datos cambian cada vez.</p>
+      </div>
+      <div>
+        <b>Teoría</b>
+        <p>Las ecuaciones que formalizan lo que viste, para repasar después.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grp">
+    <div class="gh"><b>Más allá de las estaciones</b></div>
+    <div class="feat">
+      <a href="#union"
+        ><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 40h36M10 36l8-10 8 4 12-18" />
+          <circle cx="18" cy="26" r="2.5" fill="currentColor" />
+          <circle cx="26" cy="30" r="2.5" fill="currentColor" />
+          <circle cx="38" cy="12" r="2.5" fill="currentColor" /></svg
+        ><b>Experimentos guiados</b
+        ><span>Mide, ajusta y escribe tu reporte; compara con tus datos del laboratorio real.</span></a
+      >
+      <a href="#industria"
+        ><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M8 34 24 42l16-8V18L24 10 8 18Z" />
+          <path d="M8 18l16 8 16-8M24 26v16" /></svg
+        ><b>Transistores en 3D</b><span>Planar, FinFET y GAA; la fabricación paso a paso y el límite cuántico.</span></a
+      >
+      <a href="#coahuila"
+        ><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24Z" />
+          <circle cx="24" cy="20" r="5" /></svg
+        ><b>Semiconductores en Coahuila</b
+        ><span>Autos eléctricos, el sol de La Laguna y la industria que viene.</span></a
+      >
+      <a href="#materiales"
+        ><svg viewBox="0 0 48 48" aria-hidden="true">
+          <rect x="6" y="6" width="16" height="16" rx="2" />
+          <rect x="26" y="6" width="16" height="16" rx="2" />
+          <rect x="6" y="26" width="16" height="16" rx="2" />
+          <rect x="26" y="26" width="16" height="16" rx="2" /></svg
+        ><b>Materiales</b
+        ><span>La tabla periódica de los semiconductores, por qué ganó el silicio y qué viene después.</span></a
+      >
+      <a href="#mat2d"
+        ><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M24 6l7 4v8l-7 4-7-4v-8Z" />
+          <path d="M10 26l7 4v8l-7 4-7-4" opacity=".6" />
+          <path d="M31 30v8l7 4 7-4M38 26l7 4" opacity=".6" />
+          <path d="M24 22v8M17 30l7-4 7 4" /></svg
+        ><b>Materiales 2D en 3D</b><span>Grafeno, hBN y MoS₂ átomo por átomo, y sus conos de Dirac.</span></a
+      >
+      <a href="#hojas"
+        ><svg viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M12 4h18l8 8v32H12Z" />
+          <path d="M30 4v8h8M18 22h14M18 29h14M18 36h9" /></svg
+        ><b>Hojas de datos</b
+        ><span>1N4148, 2N2222A y 2N7000: sus límites reales y el chip dentro del encapsulado, en 3D.</span></a
+      >
+    </div>
+  </div>
+  <div class="grp">
+    <div class="gh"><b>En construcción: prácticas con mediciones reales</b><span class="tag">Próximamente</span></div>
+    <div class="soon">
+      <p>
+        Estas prácticas se están desarrollando y probando en el laboratorio antes de llevarlas al aula. Cuando estén
+        listas, cada experimento guiado tendrá datos medidos con dispositivos reales junto a la simulación.
+      </p>
+      <ul class="soonl">
+        <li>
+          <b>Trazador de curvas con Arduino</b
+          ><span>Hardware y programa en Python listos; falta calibrarlo contra un multímetro de referencia.</span
+          ><em class="st st-on">En desarrollo</em>
+        </li>
+        <li>
+          <b>Curva I-V del diodo y su temperatura</b
+          ><span>1N4148 a varias temperaturas: factor de idealidad y coeficiente térmico.</span
+          ><em class="st">Por medir</em>
+        </li>
+        <li>
+          <b>Constante de Planck con LED</b><span>Voltaje de encendido contra color.</span><em class="st">Por medir</em>
+        </li>
+        <li>
+          <b>Curvas del BJT y del MOSFET</b><span>2N2222A y 2N7000: β, voltaje de Early, V<sub>T</sub> y K.</span
+          ><em class="st">Por medir</em>
+        </li>
+        <li>
+          <b>Lote de producción real</b
+          ><span>Varios dispositivos del mismo modelo para comparar con la prueba de producción simulada.</span
+          ><em class="st">Por medir</em>
+        </li>
+      </ul>
+    </div>
+  </div>
+  {{CARDS}}
 </section>

@@ -1,23 +1,107 @@
 <section class="mod" id="v-hojas">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 4h18l8 8v32H12Z"/><path d="M30 4v8h8M18 22h14M18 29h14M18 36h9"/></svg></div><div><small>Recursos</small><h2>Hojas de datos interactivas</h2><p class="lead">La hoja de datos es el contrato entre el fabricante y el ingeniero. Aquí están los valores reales de tres dispositivos que se usan en el laboratorio, cada renglón explicado con la física que ya viste, y sus curvas con el área de operación segura.</p><p class="guide"><b>Pregunta guía.</b> ¿Qué garantiza el fabricante, bajo qué condiciones, y qué pasa si te sales de ellas?</p></div></div>
-<div class="chips" id="dsdev" style="margin-bottom:14px"></div>
-<div class="dshead" id="dshead"></div>
-<div class="lab"><figure><canvas id="dsc" aria-label="Curvas características típicas del dispositivo con sus límites máximos"></canvas><figcaption>Curvas típicas calculadas con los modelos del laboratorio. La región verde es el área de operación segura; las líneas rojas, los máximos absolutos de la hoja.</figcaption></figure>
-<div class="side">
-<div class="ctl"><label for="dsT"><span>Temperatura ambiente</span> <output id="dsTo"></output></label><input type="range" id="dsT" min="25" max="125" step="5" value="25"></div>
-<div class="ctl"><label for="dsx"><span id="dsxl">Corriente directa</span> <output id="dsxo"></output></label><input type="range" id="dsx" min="0" max="1" step="0.005" value="0.5"></div>
-<div class="ctl" id="dsyc"><label for="dsy"><span id="dsyl">I_B</span> <output id="dsyo"></output></label><input type="range" id="dsy" min="0" max="1" step="0.005" value="0.3"></div>
-<div class="read" id="dsread"></div>
-<p class="hint">Mueve el punto de operación (amarillo) hasta salirte del área segura y sube la temperatura: el máximo de potencia baja. Las hojas dan los máximos a 25 °C; en un aparato real hay que reducirlos.</p>
-</div></div>
-<h3 class="mini" style="margin-top:26px">El dispositivo en 3D</h3>
-<div class="lab ds3" style="margin-top:8px"><figure><canvas id="ds3c" aria-label="El dispositivo en 3D: encapsulado, corte y chip por dentro; se puede girar arrastrando"></canvas><figcaption>Encapsulados con las dimensiones de la hoja de datos; el chip y su corte son esquemáticos.</figcaption><div class="row g3btn" id="ds3g"></div></figure>
-<div class="side"><div class="chips" id="ds3m"></div><div id="ds3j"><label class="check"><input type="checkbox" id="ds3dep" checked> Zonas de agotamiento</label><div class="ctl"><label for="ds3vr"><span>Polarización inversa de las uniones</span> <output id="ds3vro"></output></label><input type="range" id="ds3vr" min="0" max="1" step="0.01" value="0"></div></div><p class="guide" id="ds3t"></p><p class="hint">Pasa del encapsulado al corte y luego al corte del chip: verás las uniones PN y sus zonas de agotamiento, que se ensanchan al polarizarlas en inversa (como en la estación de la unión PN). El colector del transistor y el drenaje del MOSFET son la parte de atrás del chip: por eso el chip va pegado a esa terminal.</p></div></div>
-<div class="dsgrid">
-<div><h3 class="mini">Máximos absolutos</h3><p class="note">Límites que no se deben rebasar ni un instante: el dispositivo puede dañarse aunque no falle de inmediato.</p><div class="tscroll"><table class="dstab" id="dsmax"></table></div>
-<h3 class="mini" style="margin-top:22px">Características eléctricas (25 °C)</h3><p class="note">Lo que el fabricante garantiza, medido en las condiciones de prueba indicadas. Un guion significa que la hoja no da ese valor.</p><div class="tscroll"><table class="dstab" id="dsel"></table></div></div>
-<aside class="dsexp" id="dsexp" aria-live="polite"></aside>
-</div>
-<p class="note" id="dssrc" style="margin-top:14px"></p>
-<div class="limits"><h3>Cómo leer una hoja de datos</h3><p><b>Máximo absoluto no es condición de operación.</b> Diseñar en el máximo es diseñar para que falle: se deja margen (en la industria, típicamente 20 a 50 %). <b>Mín., típ. y máx.</b>: el fabricante garantiza los mínimos y máximos midiendo cada pieza (como en la estación de prueba de producción); el típico es solo una referencia. <b>Las condiciones de prueba son parte del valor</b>: V<sub>F</sub> ≤ 1 V no dice nada sin «a 10 mA y 25 °C».</p><p class="refs"><b>Referencias.</b> Vishay 1N4148 (documento 81857); onsemi P2N2222A/D y 2N7000/D.</p></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M12 4h18l8 8v32H12Z" />
+        <path d="M30 4v8h8M18 22h14M18 29h14M18 36h9" />
+      </svg>
+    </div>
+    <div>
+      <small>Recursos</small>
+      <h2>Hojas de datos interactivas</h2>
+      <p class="lead">
+        La hoja de datos es el contrato entre el fabricante y el ingeniero. Aquí están los valores reales de tres
+        dispositivos que se usan en el laboratorio, cada renglón explicado con la física que ya viste, y sus curvas con
+        el área de operación segura.
+      </p>
+      <p class="guide">
+        <b>Pregunta guía.</b> ¿Qué garantiza el fabricante, bajo qué condiciones, y qué pasa si te sales de ellas?
+      </p>
+    </div>
+  </div>
+  <div class="chips" id="dsdev" style="margin-bottom: 14px"></div>
+  <div class="dshead" id="dshead"></div>
+  <div class="lab">
+    <figure>
+      <canvas id="dsc" aria-label="Curvas características típicas del dispositivo con sus límites máximos"></canvas>
+      <figcaption>
+        Curvas típicas calculadas con los modelos del laboratorio. La región verde es el área de operación segura; las
+        líneas rojas, los máximos absolutos de la hoja.
+      </figcaption>
+    </figure>
+    <div class="side">
+      <div class="ctl">
+        <label for="dsT"><span>Temperatura ambiente</span> <output id="dsTo"></output></label
+        ><input type="range" id="dsT" min="25" max="125" step="5" value="25" />
+      </div>
+      <div class="ctl">
+        <label for="dsx"><span id="dsxl">Corriente directa</span> <output id="dsxo"></output></label
+        ><input type="range" id="dsx" min="0" max="1" step="0.005" value="0.5" />
+      </div>
+      <div class="ctl" id="dsyc">
+        <label for="dsy"><span id="dsyl">I_B</span> <output id="dsyo"></output></label
+        ><input type="range" id="dsy" min="0" max="1" step="0.005" value="0.3" />
+      </div>
+      <div class="read" id="dsread"></div>
+      <p class="hint">
+        Mueve el punto de operación (amarillo) hasta salirte del área segura y sube la temperatura: el máximo de
+        potencia baja. Las hojas dan los máximos a 25 °C; en un aparato real hay que reducirlos.
+      </p>
+    </div>
+  </div>
+  <h3 class="mini" style="margin-top: 26px">El dispositivo en 3D</h3>
+  <div class="lab ds3" style="margin-top: 8px">
+    <figure>
+      <canvas
+        id="ds3c"
+        aria-label="El dispositivo en 3D: encapsulado, corte y chip por dentro; se puede girar arrastrando"></canvas>
+      <figcaption>
+        Encapsulados con las dimensiones de la hoja de datos; el chip y su corte son esquemáticos.
+      </figcaption>
+      <div class="row g3btn" id="ds3g"></div>
+    </figure>
+    <div class="side">
+      <div class="chips" id="ds3m"></div>
+      <div id="ds3j">
+        <label class="check"><input type="checkbox" id="ds3dep" checked /> Zonas de agotamiento</label>
+        <div class="ctl">
+          <label for="ds3vr"><span>Polarización inversa de las uniones</span> <output id="ds3vro"></output></label
+          ><input type="range" id="ds3vr" min="0" max="1" step="0.01" value="0" />
+        </div>
+      </div>
+      <p class="guide" id="ds3t"></p>
+      <p class="hint">
+        Pasa del encapsulado al corte y luego al corte del chip: verás las uniones PN y sus zonas de agotamiento, que se
+        ensanchan al polarizarlas en inversa (como en la estación de la unión PN). El colector del transistor y el
+        drenaje del MOSFET son la parte de atrás del chip: por eso el chip va pegado a esa terminal.
+      </p>
+    </div>
+  </div>
+  <div class="dsgrid">
+    <div>
+      <h3 class="mini">Máximos absolutos</h3>
+      <p class="note">
+        Límites que no se deben rebasar ni un instante: el dispositivo puede dañarse aunque no falle de inmediato.
+      </p>
+      <div class="tscroll"><table class="dstab" id="dsmax"></table></div>
+      <h3 class="mini" style="margin-top: 22px">Características eléctricas (25 °C)</h3>
+      <p class="note">
+        Lo que el fabricante garantiza, medido en las condiciones de prueba indicadas. Un guion significa que la hoja no
+        da ese valor.
+      </p>
+      <div class="tscroll"><table class="dstab" id="dsel"></table></div>
+    </div>
+    <aside class="dsexp" id="dsexp" aria-live="polite"></aside>
+  </div>
+  <p class="note" id="dssrc" style="margin-top: 14px"></p>
+  <div class="limits">
+    <h3>Cómo leer una hoja de datos</h3>
+    <p>
+      <b>Máximo absoluto no es condición de operación.</b> Diseñar en el máximo es diseñar para que falle: se deja
+      margen (en la industria, típicamente 20 a 50 %). <b>Mín., típ. y máx.</b>: el fabricante garantiza los mínimos y
+      máximos midiendo cada pieza (como en la estación de prueba de producción); el típico es solo una referencia.
+      <b>Las condiciones de prueba son parte del valor</b>: V<sub>F</sub> ≤ 1 V no dice nada sin «a 10 mA y 25 °C».
+    </p>
+    <p class="refs"><b>Referencias.</b> Vishay 1N4148 (documento 81857); onsemi P2N2222A/D y 2N7000/D.</p>
+  </div>
 </section>

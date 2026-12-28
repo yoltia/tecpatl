@@ -7,9 +7,13 @@
   "scripts": {
     "build": "node tools/build.mjs",
     "test": "node tools/build.mjs && python3 tests/run_tests.py",
-    "serve": "node tools/serve.mjs"
+    "serve": "node tools/serve.mjs",
+    "format": "prettier --write \"src/**/*.{html,js,css}\" \"tools/*.mjs\""
   },
   "dependencies": {
     "katex": "0.16.9"
+  },
+  "devDependencies": {
+    "prettier": "^3.10.3"
   }
 }

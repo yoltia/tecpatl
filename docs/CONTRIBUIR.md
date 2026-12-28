@@ -35,6 +35,10 @@ python3 tools/make_notebooks.py      # regenera los cuadernos
 python3 tools/validate_models.py     # compara mediciones reales con los modelos
 ```
 
+## Formato del código
+
+El código fuente está formateado con Prettier (`.prettierrc.json`). En Visual Studio Code, al abrir la carpeta te sugerirá instalar la extensión Prettier; con ella, cada archivo se acomoda solo al guardar. También puedes formatear todo con `npm run format`. No edites `dist/` ni `src/js/reference.js`: se generan.
+
 ## Agregar una estación
 
 1. Agrega la entrada en `manifest.json` (`stations`) con `id`, `name`, `desc`, `icon` (contenido SVG de 48×48) y `experiments`, y ponla en un grupo de `groups`.

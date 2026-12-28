@@ -1,67 +1,243 @@
 <section class="mod" id="v-coahuila">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24Z"/><circle cx="24" cy="20" r="5"/></svg></div><div><small>Pertinencia regional</small><h2>Semiconductores en Coahuila</h2><p class="lead">La física de este laboratorio no es lejana: está en los autos eléctricos que se arman en Ramos Arizpe, en los paneles solares de La Laguna y en la industria de chips que Coahuila busca atraer.</p><p class="guide"><b>Pregunta guía.</b> ¿Qué tiene que ver lo que estudiaste del gap, la movilidad y la unión PN con la economía de tu estado?</p></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">El auto eléctrico</button><button type="button" role="tab" data-t="sol" aria-selected="false">El sol de La Laguna</button><button type="button" role="tab" data-t="ind" aria-selected="false">La industria que viene</button></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 44s14-13 14-24a14 14 0 0 0-28 0c0 11 14 24 14 24Z" />
+        <circle cx="24" cy="20" r="5" />
+      </svg>
+    </div>
+    <div>
+      <small>Pertinencia regional</small>
+      <h2>Semiconductores en Coahuila</h2>
+      <p class="lead">
+        La física de este laboratorio no es lejana: está en los autos eléctricos que se arman en Ramos Arizpe, en los
+        paneles solares de La Laguna y en la industria de chips que Coahuila busca atraer.
+      </p>
+      <p class="guide">
+        <b>Pregunta guía.</b> ¿Qué tiene que ver lo que estudiaste del gap, la movilidad y la unión PN con la economía
+        de tu estado?
+      </p>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">El auto eléctrico</button
+    ><button type="button" role="tab" data-t="sol" aria-selected="false">El sol de La Laguna</button
+    ><button type="button" role="tab" data-t="ind" aria-selected="false">La industria que viene</button>
+  </div>
 
-<div class="pane" data-p="sim">
-<div class="ktab" style="margin-bottom:22px">
-<div><span>Vehículos de México que se arman en Coahuila</span><b>≈ 20 %</b><em>líder nacional</em></div>
-<div><span>Autos eléctricos hechos en México en 2024</span><b>71 % en Coahuila</b><em>planta de Ramos Arizpe</em></div>
-<div><span>Producción nacional de autopartes, 2025</span><b>15 % en Coahuila</b><em>primer lugar</em></div>
-</div>
-<div class="lab"><figure><canvas id="cqdc" aria-label="Resistencia de encendido ideal de Si, SiC y GaN para el voltaje de ruptura elegido"></canvas><figcaption>Límite ideal de un transistor de potencia unipolar: la resistencia mínima de la capa que soporta el voltaje.</figcaption></figure>
-<div class="side">
-<div class="ctl"><label>Batería del auto → transistor necesario</label><div class="chips" id="cqbat"></div></div>
-<div class="ctl"><label for="cqvb"><span>Voltaje que debe bloquear el transistor</span> <output id="cqvbo"></output></label><input type="range" id="cqvb" min="400" max="3300" step="50" value="1200"></div>
-<div class="read" id="cqd"></div>
-<p class="hint">El inversor del auto convierte la corriente directa de la batería en la corriente alterna del motor, prendiendo y apagando transistores miles de veces por segundo. Cada ohm de resistencia en el transistor es calor y es autonomía perdida.</p>
-</div></div>
-<div class="theory" style="margin-top:26px">
-<h3>¿Por qué el carburo de silicio?</h3>
-<p>Un transistor de potencia necesita una capa poco dopada que soporte el voltaje cuando está apagado. Para aguantar un voltaje \(V_B\) con un campo máximo \(E_c\) (el campo de ruptura del material), la capa debe medir \(W = 2V_B/E_c\) y tener un dopado \(N_D = \varepsilon E_c^2/(2qV_B)\). Cuando el transistor conduce, esa capa es una resistencia:</p>
-\[R_{on,sp} = \frac{W}{q\mu_n N_D} = \frac{4V_B^2}{\varepsilon\,\mu_n E_c^3}.\]
-<p>El campo de ruptura entra al cubo. El SiC tiene un gap de 3.2 eV, casi tres veces el del silicio, y por eso aguanta un campo unas diez veces mayor: su capa puede ser diez veces más delgada y casi cien veces más dopada. Es la figura de mérito de Baliga que viste en el <a href="#materiales">explorador de materiales</a>, ahora con números de un auto.</p>
-</div>
-<div class="limits"><h3>Modelo y límites</h3><p>Es el límite ideal de la capa de deriva de un dispositivo unipolar con campo triangular. Los transistores reales tienen además la resistencia del canal, del sustrato y de los contactos: un MOSFET de SiC de 1200 V real tiene unos pocos mΩ·cm², no 0.3. En silicio, a esos voltajes no se usan MOSFET sino IGBT, que son bipolares y reducen la resistencia inyectando portadores minoritarios (como en la base de un <a href="#bjt">BJT</a>), a costa de conmutar más lento. Valores de materiales: <a href="#materiales">explorador de materiales</a>.</p></div>
-</div>
+  <div class="pane" data-p="sim">
+    <div class="ktab" style="margin-bottom: 22px">
+      <div><span>Vehículos de México que se arman en Coahuila</span><b>≈ 20 %</b><em>líder nacional</em></div>
+      <div>
+        <span>Autos eléctricos hechos en México en 2024</span><b>71 % en Coahuila</b><em>planta de Ramos Arizpe</em>
+      </div>
+      <div><span>Producción nacional de autopartes, 2025</span><b>15 % en Coahuila</b><em>primer lugar</em></div>
+    </div>
+    <div class="lab">
+      <figure>
+        <canvas
+          id="cqdc"
+          aria-label="Resistencia de encendido ideal de Si, SiC y GaN para el voltaje de ruptura elegido"></canvas>
+        <figcaption>
+          Límite ideal de un transistor de potencia unipolar: la resistencia mínima de la capa que soporta el voltaje.
+        </figcaption>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label>Batería del auto → transistor necesario</label>
+          <div class="chips" id="cqbat"></div>
+        </div>
+        <div class="ctl">
+          <label for="cqvb"><span>Voltaje que debe bloquear el transistor</span> <output id="cqvbo"></output></label
+          ><input type="range" id="cqvb" min="400" max="3300" step="50" value="1200" />
+        </div>
+        <div class="read" id="cqd"></div>
+        <p class="hint">
+          El inversor del auto convierte la corriente directa de la batería en la corriente alterna del motor,
+          prendiendo y apagando transistores miles de veces por segundo. Cada ohm de resistencia en el transistor es
+          calor y es autonomía perdida.
+        </p>
+      </div>
+    </div>
+    <div class="theory" style="margin-top: 26px">
+      <h3>¿Por qué el carburo de silicio?</h3>
+      <p>
+        Un transistor de potencia necesita una capa poco dopada que soporte el voltaje cuando está apagado. Para
+        aguantar un voltaje \(V_B\) con un campo máximo \(E_c\) (el campo de ruptura del material), la capa debe medir
+        \(W = 2V_B/E_c\) y tener un dopado \(N_D = \varepsilon E_c^2/(2qV_B)\). Cuando el transistor conduce, esa capa
+        es una resistencia:
+      </p>
+      \[R_{on,sp} = \frac{W}{q\mu_n N_D} = \frac{4V_B^2}{\varepsilon\,\mu_n E_c^3}.\]
+      <p>
+        El campo de ruptura entra al cubo. El SiC tiene un gap de 3.2 eV, casi tres veces el del silicio, y por eso
+        aguanta un campo unas diez veces mayor: su capa puede ser diez veces más delgada y casi cien veces más dopada.
+        Es la figura de mérito de Baliga que viste en el <a href="#materiales">explorador de materiales</a>, ahora con
+        números de un auto.
+      </p>
+    </div>
+    <div class="limits">
+      <h3>Modelo y límites</h3>
+      <p>
+        Es el límite ideal de la capa de deriva de un dispositivo unipolar con campo triangular. Los transistores reales
+        tienen además la resistencia del canal, del sustrato y de los contactos: un MOSFET de SiC de 1200 V real tiene
+        unos pocos mΩ·cm², no 0.3. En silicio, a esos voltajes no se usan MOSFET sino IGBT, que son bipolares y reducen
+        la resistencia inyectando portadores minoritarios (como en la base de un <a href="#bjt">BJT</a>), a costa de
+        conmutar más lento. Valores de materiales: <a href="#materiales">explorador de materiales</a>.
+      </p>
+    </div>
+  </div>
 
-<div class="pane" data-p="sol" hidden>
-<div class="ktab" style="margin-bottom:22px">
-<div><span>Parque Solar Villanueva, Viesca</span><b>≈ 828 MW</b><em>de los más grandes de América</em></div>
-<div><span>Ubicación</span><b>Desierto de La Laguna</b><em>mucho sol… y mucho calor</em></div>
-</div>
-<div class="lab"><figure><canvas id="cqsc" aria-label="Potencia de una celda solar a 25 grados y a la temperatura elegida"></canvas><figcaption>Curva de potencia de una celda de silicio de 1 cm²: a 25 °C (punteada) y a la temperatura que alcanza con el sol y el calor elegidos.</figcaption></figure>
-<div class="side">
-<div class="ctl"><label for="cqta"><span>Temperatura del aire</span> <output id="cqtao"></output></label><input type="range" id="cqta" min="0" max="45" step="1" value="25"></div>
-<div class="ctl"><label for="cqg"><span>Irradiancia solar</span> <output id="cqgo"></output></label><input type="range" id="cqg" min="200" max="1100" step="10" value="1000"></div>
-<div class="read" id="cqs"></div>
-<p class="hint">Sube la temperatura del aire a 40 °C con sol pleno: la celda pasa de 70 °C. ¿Por qué un semiconductor caliente da menos voltaje? Piensa en qué le pasa a \(n_i\) y a la corriente de saturación cuando sube \(T\).</p>
-</div></div>
-<div class="theory" style="margin-top:26px">
-<h3>El calor le roba voltaje a la celda</h3>
-<p>El voltaje de circuito abierto es \(V_{oc} = \frac{kT}{q}\ln\left(\frac{I_L}{I_0}+1\right)\). La corriente de saturación \(I_0\) es proporcional a \(n_i^2 \propto T^3 e^{-E_g/kT}\), que crece muy rápido con la temperatura (lo viste en <a href="#portadores">Nivel de Fermi</a>). Aunque \(kT/q\) también crece, gana \(I_0\): \(V_{oc}\) baja unos 2 mV por cada grado, como el voltaje de encendido del diodo en el <a href="#union">experimento de la unión PN</a>. Por eso en un desierto los paneles se montan con espacio para ventilarse y se busca que estén lo más frescos posible.</p>
-</div>
-<div class="limits"><h3>Modelo y límites</h3><p>Celda de silicio ideal (un diodo, sin resistencias parásitas) con \(V_{oc}\) = 0.68 V a 25 °C y 1000 W/m². La temperatura de la celda se estima con el modelo NOCT: \(T_c = T_a + (\text{NOCT} - 20)\,G/800\) con NOCT = 45 °C, sin viento. Los paneles comerciales de silicio pierden típicamente de 0.3 a 0.5 % de potencia por grado; compara con lo que da el modelo.</p></div>
-</div>
+  <div class="pane" data-p="sol" hidden>
+    <div class="ktab" style="margin-bottom: 22px">
+      <div><span>Parque Solar Villanueva, Viesca</span><b>≈ 828 MW</b><em>de los más grandes de América</em></div>
+      <div><span>Ubicación</span><b>Desierto de La Laguna</b><em>mucho sol… y mucho calor</em></div>
+    </div>
+    <div class="lab">
+      <figure>
+        <canvas id="cqsc" aria-label="Potencia de una celda solar a 25 grados y a la temperatura elegida"></canvas>
+        <figcaption>
+          Curva de potencia de una celda de silicio de 1 cm²: a 25 °C (punteada) y a la temperatura que alcanza con el
+          sol y el calor elegidos.
+        </figcaption>
+      </figure>
+      <div class="side">
+        <div class="ctl">
+          <label for="cqta"><span>Temperatura del aire</span> <output id="cqtao"></output></label
+          ><input type="range" id="cqta" min="0" max="45" step="1" value="25" />
+        </div>
+        <div class="ctl">
+          <label for="cqg"><span>Irradiancia solar</span> <output id="cqgo"></output></label
+          ><input type="range" id="cqg" min="200" max="1100" step="10" value="1000" />
+        </div>
+        <div class="read" id="cqs"></div>
+        <p class="hint">
+          Sube la temperatura del aire a 40 °C con sol pleno: la celda pasa de 70 °C. ¿Por qué un semiconductor caliente
+          da menos voltaje? Piensa en qué le pasa a \(n_i\) y a la corriente de saturación cuando sube \(T\).
+        </p>
+      </div>
+    </div>
+    <div class="theory" style="margin-top: 26px">
+      <h3>El calor le roba voltaje a la celda</h3>
+      <p>
+        El voltaje de circuito abierto es \(V_{oc} = \frac{kT}{q}\ln\left(\frac{I_L}{I_0}+1\right)\). La corriente de
+        saturación \(I_0\) es proporcional a \(n_i^2 \propto T^3 e^{-E_g/kT}\), que crece muy rápido con la temperatura
+        (lo viste en <a href="#portadores">Nivel de Fermi</a>). Aunque \(kT/q\) también crece, gana \(I_0\): \(V_{oc}\)
+        baja unos 2 mV por cada grado, como el voltaje de encendido del diodo en el
+        <a href="#union">experimento de la unión PN</a>. Por eso en un desierto los paneles se montan con espacio para
+        ventilarse y se busca que estén lo más frescos posible.
+      </p>
+    </div>
+    <div class="limits">
+      <h3>Modelo y límites</h3>
+      <p>
+        Celda de silicio ideal (un diodo, sin resistencias parásitas) con \(V_{oc}\) = 0.68 V a 25 °C y 1000 W/m². La
+        temperatura de la celda se estima con el modelo NOCT: \(T_c = T_a + (\text{NOCT} - 20)\,G/800\) con NOCT = 45
+        °C, sin viento. Los paneles comerciales de silicio pierden típicamente de 0.3 a 0.5 % de potencia por grado;
+        compara con lo que da el modelo.
+      </p>
+    </div>
+  </div>
 
-<div class="pane" data-p="ind" hidden>
-<div class="theory">
-<h3>Coahuila quiere entrar al mapa de los chips</h3>
-<p>Coahuila es líder en autos y autopartes, pero hasta hace poco no figuraba en la industria de semiconductores. Eso empezó a cambiar en 2026:</p>
-</div>
-<div class="tline">
-<div><small>Abril de 2026</small><b>Alianza con Arizona State University</b><p>El gobierno del estado firmó un memorándum de entendimiento con ASU, enfocado en formar talento especializado en semiconductores y atraer inversión.</p></div>
-<div><small>Agosto de 2026</small><b>Meta: ensamble y prueba</b><p>El estado se propuso arrancar en aproximadamente un año con actividades de empaque y prueba de semiconductores, y atraer proyectos de entre 150 y 500 millones de dólares.</p></div>
-<div><small>Octubre de 2026</small><b>Primera inversión anunciada</b><p>Se anunció una inversión de más de 2,000 millones de pesos de una empresa de semiconductores en Arteaga, con cientos de empleos; no se reveló el nombre de la compañía.</p></div>
-</div>
-<a class="indban" href="#produccion" style="margin-top:22px"><div><small>Practica la primera fase del plan</small><b>Prueba eléctrica de producción</b><span>La primera fase que busca el estado es ensamble y prueba. En esta estación manejas una línea de prueba: límites de hoja de datos, rendimiento, C<sub>pk</sub>, escapes y banda de guarda.</span></div><svg viewBox="0 0 120 80" aria-hidden="true"><circle cx="60" cy="42" r="32" fill="#9fb2c7"/><g fill="#0d8a7a"><rect x="40" y="26" width="9" height="9"/><rect x="51" y="26" width="9" height="9"/><rect x="62" y="26" width="9" height="9"/><rect x="40" y="37" width="9" height="9"/><rect x="62" y="37" width="9" height="9"/><rect x="51" y="48" width="9" height="9"/><rect x="62" y="48" width="9" height="9"/></g><rect x="51" y="37" width="9" height="9" fill="#c1121f"/><rect x="40" y="48" width="9" height="9" fill="#a8327f"/><path d="M55 4v30" stroke="#fff" stroke-width="2"/></svg></a>
-<h3 class="mini" style="margin-top:28px">¿Qué estudiar para cada eslabón?</h3>
-<p>El <a href="#industria">recorrido de fabricación</a> tiene muchos trabajos distintos. Estas son las estaciones del laboratorio que más usarías en cada uno:</p>
-<div class="cgrid">
-<div class="fcard"><b>Ensamble y prueba</b><span>Medir curvas, detectar chips defectuosos, entender por qué fallan.</span><p><a href="#produccion">Prueba de producción</a> · <a href="#union">Unión PN</a> · <a href="#diodos">Diodos</a> · <a href="#fet">MOSFET</a> · experimentos guiados</p></div>
-<div class="fcard"><b>Electrónica de potencia automotriz</b><span>Inversores, cargadores y convertidores para autos eléctricos.</span><p><a href="#materiales">Materiales</a> · <a href="#fet">MOSFET</a> · <a href="#bjt">BJT</a> · <a href="#diodos">Diodos</a></p></div>
-<div class="fcard"><b>Procesos de fabricación</b><span>Oxidación, litografía, dopado y control de calidad de obleas.</span><p><a href="#cristal">El cristal</a> · <a href="#red">Red y dopado</a> · <a href="#transporte">Transporte</a> · <a href="#industria">Industria</a></p></div>
-<div class="fcard"><b>Energía solar</b><span>Diseño, instalación y mantenimiento de plantas fotovoltaicas.</span><p><a href="#luz">Luz y semiconductores</a> · <a href="#portadores">Nivel de Fermi</a> · <a href="#bandas">Bandas</a></p></div>
-</div>
-<div class="limits"><h3>Fuentes</h3><p class="refs">Producción de vehículos: Vanguardia (2024). Autos eléctricos: Cluster Industrial, «Coahuila fabrica 7 de cada 10 autos eléctricos en México en 2024» (noviembre de 2024). Autopartes: Industria Nacional de Autopartes vía Mexico Industry (marzo de 2026). Parque Villanueva: PV Tech, «Enel completes largest solar project in Mexico». Alianza con ASU: Cluster Industrial (abril de 2026). Metas de ensamble y prueba: Periódico La Voz de Saltillo (19 de agosto de 2026). Inversión en Arteaga: Mexico Industry (9 de octubre de 2026). Son noticias de prensa: los proyectos pueden cambiar.</p></div>
-</div>
+  <div class="pane" data-p="ind" hidden>
+    <div class="theory">
+      <h3>Coahuila quiere entrar al mapa de los chips</h3>
+      <p>
+        Coahuila es líder en autos y autopartes, pero hasta hace poco no figuraba en la industria de semiconductores.
+        Eso empezó a cambiar en 2026:
+      </p>
+    </div>
+    <div class="tline">
+      <div>
+        <small>Abril de 2026</small><b>Alianza con Arizona State University</b>
+        <p>
+          El gobierno del estado firmó un memorándum de entendimiento con ASU, enfocado en formar talento especializado
+          en semiconductores y atraer inversión.
+        </p>
+      </div>
+      <div>
+        <small>Agosto de 2026</small><b>Meta: ensamble y prueba</b>
+        <p>
+          El estado se propuso arrancar en aproximadamente un año con actividades de empaque y prueba de
+          semiconductores, y atraer proyectos de entre 150 y 500 millones de dólares.
+        </p>
+      </div>
+      <div>
+        <small>Octubre de 2026</small><b>Primera inversión anunciada</b>
+        <p>
+          Se anunció una inversión de más de 2,000 millones de pesos de una empresa de semiconductores en Arteaga, con
+          cientos de empleos; no se reveló el nombre de la compañía.
+        </p>
+      </div>
+    </div>
+    <a class="indban" href="#produccion" style="margin-top: 22px"
+      ><div>
+        <small>Practica la primera fase del plan</small><b>Prueba eléctrica de producción</b
+        ><span
+          >La primera fase que busca el estado es ensamble y prueba. En esta estación manejas una línea de prueba:
+          límites de hoja de datos, rendimiento, C<sub>pk</sub>, escapes y banda de guarda.</span
+        >
+      </div>
+      <svg viewBox="0 0 120 80" aria-hidden="true">
+        <circle cx="60" cy="42" r="32" fill="#9fb2c7" />
+        <g fill="#0d8a7a">
+          <rect x="40" y="26" width="9" height="9" />
+          <rect x="51" y="26" width="9" height="9" />
+          <rect x="62" y="26" width="9" height="9" />
+          <rect x="40" y="37" width="9" height="9" />
+          <rect x="62" y="37" width="9" height="9" />
+          <rect x="51" y="48" width="9" height="9" />
+          <rect x="62" y="48" width="9" height="9" />
+        </g>
+        <rect x="51" y="37" width="9" height="9" fill="#c1121f" />
+        <rect x="40" y="48" width="9" height="9" fill="#a8327f" />
+        <path d="M55 4v30" stroke="#fff" stroke-width="2" /></svg
+    ></a>
+    <h3 class="mini" style="margin-top: 28px">¿Qué estudiar para cada eslabón?</h3>
+    <p>
+      El <a href="#industria">recorrido de fabricación</a> tiene muchos trabajos distintos. Estas son las estaciones del
+      laboratorio que más usarías en cada uno:
+    </p>
+    <div class="cgrid">
+      <div class="fcard">
+        <b>Ensamble y prueba</b><span>Medir curvas, detectar chips defectuosos, entender por qué fallan.</span>
+        <p>
+          <a href="#produccion">Prueba de producción</a> · <a href="#union">Unión PN</a> ·
+          <a href="#diodos">Diodos</a> · <a href="#fet">MOSFET</a> · experimentos guiados
+        </p>
+      </div>
+      <div class="fcard">
+        <b>Electrónica de potencia automotriz</b
+        ><span>Inversores, cargadores y convertidores para autos eléctricos.</span>
+        <p>
+          <a href="#materiales">Materiales</a> · <a href="#fet">MOSFET</a> · <a href="#bjt">BJT</a> ·
+          <a href="#diodos">Diodos</a>
+        </p>
+      </div>
+      <div class="fcard">
+        <b>Procesos de fabricación</b><span>Oxidación, litografía, dopado y control de calidad de obleas.</span>
+        <p>
+          <a href="#cristal">El cristal</a> · <a href="#red">Red y dopado</a> · <a href="#transporte">Transporte</a> ·
+          <a href="#industria">Industria</a>
+        </p>
+      </div>
+      <div class="fcard">
+        <b>Energía solar</b><span>Diseño, instalación y mantenimiento de plantas fotovoltaicas.</span>
+        <p>
+          <a href="#luz">Luz y semiconductores</a> · <a href="#portadores">Nivel de Fermi</a> ·
+          <a href="#bandas">Bandas</a>
+        </p>
+      </div>
+    </div>
+    <div class="limits">
+      <h3>Fuentes</h3>
+      <p class="refs">
+        Producción de vehículos: Vanguardia (2024). Autos eléctricos: Cluster Industrial, «Coahuila fabrica 7 de cada 10
+        autos eléctricos en México en 2024» (noviembre de 2024). Autopartes: Industria Nacional de Autopartes vía Mexico
+        Industry (marzo de 2026). Parque Villanueva: PV Tech, «Enel completes largest solar project in Mexico». Alianza
+        con ASU: Cluster Industrial (abril de 2026). Metas de ensamble y prueba: Periódico La Voz de Saltillo (19 de
+        agosto de 2026). Inversión en Arteaga: Mexico Industry (9 de octubre de 2026). Son noticias de prensa: los
+        proyectos pueden cambiar.
+      </p>
+    </div>
+  </div>
 </section>

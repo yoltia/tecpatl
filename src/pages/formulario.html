@@ -1,80 +1,188 @@
 <section class="mod" id="v-formulario">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 8h28v32H10Z"/><path d="M16 16h16M16 24h16M16 32h10"/></svg></div><div><small>Recursos</small><h2>Formulario, constantes y glosario</h2><p class="lead">Lo esencial del curso en una sola página, para repasar o tener a la mano al resolver problemas.</p></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Constantes</button><button type="button" role="tab" data-t="form" aria-selected="false">Formulario</button><button type="button" role="tab" data-t="glos" aria-selected="false">Glosario</button></div>
-<div class="pane" data-p="sim"><div class="ktab">
-<div><span>Carga elemental</span><b>q = 1.602176634×10⁻¹⁹ C</b><em>exacta</em></div>
-<div><span>Constante de Planck</span><b>h = 6.62607015×10⁻³⁴ J·s</b><em>exacta; ħ = 1.054572×10⁻³⁴ J·s</em></div>
-<div><span>Constante de Boltzmann</span><b>k = 1.380649×10⁻²³ J/K</b><em>exacta; 8.617333×10⁻⁵ eV/K</em></div>
-<div><span>Velocidad de la luz</span><b>c = 299 792 458 m/s</b><em>exacta</em></div>
-<div><span>Masa del electrón</span><b>m₀ = 9.1093837×10⁻³¹ kg</b><em></em></div>
-<div><span>Permitividad del vacío</span><b>ε₀ = 8.8541878×10⁻¹⁴ F/cm</b><em>8.8541878×10⁻¹² F/m</em></div>
-<div><span>Número de Avogadro</span><b>N_A = 6.02214076×10²³ mol⁻¹</b><em>exacta</em></div>
-<div><span>Voltaje térmico a 300 K</span><b>kT/q = 25.85 mV</b><em>kT = 0.02585 eV</em></div>
-<div><span>Producto hc</span><b>hc = 1239.84 eV·nm</b><em>λ(nm) ≈ 1240/E(eV)</em></div>
-<div><span>Electrón-volt</span><b>1 eV = 1.602176634×10⁻¹⁹ J</b><em>exacta</em></div>
-</div>
-<h3 class="mini" style="margin-top:24px">Código de colores del laboratorio</h3>
-<div class="colors">
-<div><i style="background:var(--cb)"></i><b>Electrones</b><span>y banda de conducción</span></div>
-<div><i style="background:transparent;border:2.5px solid var(--vb)"></i><b>Huecos</b><span>y banda de valencia</span></div>
-<div><i style="background:var(--p)"></i><b>Donadores</b><span>fósforo, arsénico (tipo n)</span></div>
-<div><i style="background:var(--b)"></i><b>Aceptores</b><span>boro (tipo p)</span></div>
-<div><i style="background:var(--si)"></i><b>Silicio</b><span>átomos de la red</span></div>
-<div><i style="background:#c47a3a"></i><b>Metal</b><span>contactos e interconexiones</span></div>
-</div>
-<h3 class="mini" style="margin-top:24px">Silicio a 300 K (valores usados en el laboratorio)</h3>
-<div class="ktab">
-<div><span>Gap</span><b>E_g = 1.12 eV</b><em>indirecto</em></div>
-<div><span>Densidades efectivas de estados</span><b>N_C = 2.8×10¹⁹, N_V = 1.04×10¹⁹ cm⁻³</b><em></em></div>
-<div><span>Concentración intrínseca</span><b>n_i = 1.5×10¹⁰ cm⁻³</b><em>medidas recientes: 9.65×10⁹</em></div>
-<div><span>Permitividad</span><b>ε_s = 11.7 ε₀ = 1.036×10⁻¹² F/cm</b><em></em></div>
-<div><span>Movilidades</span><b>μ_n = 1350, μ_p = 480 cm²/V·s</b><em>dopado bajo</em></div>
-<div><span>Red</span><b>a = 5.431 Å, 5.0×10²² átomos/cm³</b><em>afinidad χ = 4.05 eV</em></div>
-</div></div>
-<div class="pane" data-p="form" hidden><div class="theory formu">
-<h3>Cuántica</h3>
-<div class="fgrid"><div>\[E=hf=\frac{hc}{\lambda}\]</div><div>\[\lambda=\frac{h}{p}\]</div><div>\[K_{\max}=hf-\phi\]</div><div>\[E_n=-\frac{13.6\ \text{eV}}{n^2}\]</div><div>\[E_n=\frac{n^2h^2}{8mL^2}\]</div></div>
-<h3>Estadística y portadores</h3>
-<div class="fgrid"><div>\[f(E)=\frac{1}{1+e^{(E-E_F)/kT}}\]</div><div>\[n=N_Ce^{-(E_C-E_F)/kT}\]</div><div>\[p=N_Ve^{-(E_F-E_V)/kT}\]</div><div>\[np=n_i^2=N_CN_Ve^{-E_g/kT}\]</div></div>
-<div class="fgrid"><div>\[n+N_A^-=p+N_D^+\]</div><div>\[E_F-E_i=kT\ln\frac{n}{n_i}\]</div></div>
-<h3>Transporte</h3>
-<div class="fgrid"><div>\[J=qn\mu_nE+qp\mu_pE+qD_n\frac{dn}{dx}-qD_p\frac{dp}{dx}\]</div><div>\[\sigma=q(n\mu_n+p\mu_p)\]</div><div>\[\frac{D}{\mu}=\frac{kT}{q}\]</div><div>\[L=\sqrt{D\tau}\]</div></div>
-<h3>Unión PN</h3>
-<div class="fgrid"><div>\[V_{bi}=\frac{kT}{q}\ln\frac{N_AN_D}{n_i^2}\]</div><div>\[W=\sqrt{\frac{2\varepsilon_s(V_{bi}-V)}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)}\]</div><div>\[x_nN_D=x_pN_A\]</div><div>\[C_j=\frac{\varepsilon_sA}{W}\]</div></div>
-<div class="fgrid"><div>\[I=I_s\left(e^{qV/nkT}-1\right)\]</div><div>\[I_s=qAn_i^2\left(\frac{D_n}{L_nN_A}+\frac{D_p}{L_pN_D}\right)\]</div></div>
-<h3>Diodos y optoelectrónica</h3>
-<div class="fgrid"><div>\[\phi_B=\phi_m-\chi\]</div><div>\[V_r\approx\frac{V_p}{fRC}\]</div><div>\[\lambda_c=\frac{hc}{E_g}\]</div><div>\[I=I_L-I_0\left(e^{qV/kT}-1\right)\]</div><div>\[V_{oc}=\frac{kT}{q}\ln\left(\frac{I_L}{I_0}+1\right)\]</div></div>
-<h3>BJT</h3>
-<div class="fgrid"><div>\[I_E=I_B+I_C\]</div><div>\[I_C=\beta I_B\]</div><div>\[\alpha=\frac{\beta}{\beta+1}=\gamma\alpha_T\]</div><div>\[g_m=\frac{I_C}{V_T}\]</div><div>\[V_{CE}=V_{CC}-I_CR_C\]</div></div>
-<h3>FET</h3>
-<div class="fgrid"><div>\[I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2\]</div><div>\[I_D=K(V_{GS}-V_T)^2\ \text{(saturación)}\]</div><div>\[I_D=K\left[2(V_{GS}-V_T)V_{DS}-V_{DS}^2\right]\ \text{(óhmica)}\]</div></div>
-</div></div>
-<div class="pane" data-p="glos" hidden><dl class="glos">
-<dt>Banda de conducción</dt><dd>Banda de estados de energía, vacía a 0 K en un semiconductor, donde los electrones pueden moverse libremente.</dd>
-<dt>Banda de valencia</dt><dd>Banda de estados ocupados por los electrones de los enlaces covalentes.</dd>
-<dt>Gap (banda prohibida)</dt><dd>Intervalo de energías sin estados entre la banda de valencia y la de conducción.</dd>
-<dt>Gap directo e indirecto</dt><dd>Directo: el mínimo de conducción y el máximo de valencia están en el mismo k, y la luz se emite con facilidad (GaAs, GaN). Indirecto: están en distinto k y se necesita un fonón (Si, Ge).</dd>
-<dt>Hueco</dt><dd>Ausencia de un electrón en un enlace; se comporta como una partícula de carga positiva.</dd>
-<dt>Portador mayoritario y minoritario</dt><dd>El tipo de portador más abundante (electrones en tipo n) y el menos abundante (huecos en tipo n).</dd>
-<dt>Donador y aceptor</dt><dd>Impurezas que ceden un electrón (fósforo en Si) o capturan uno (boro en Si).</dd>
-<dt>Nivel de Fermi</dt><dd>Energía donde la probabilidad de ocupación es 1/2; en equilibrio es la misma en todo el sistema.</dd>
-<dt>Concentración intrínseca</dt><dd>Concentración de electrones (igual a la de huecos) en un semiconductor puro, n<sub>i</sub>.</dd>
-<dt>Masa efectiva</dt><dd>Masa con la que un electrón responde a fuerzas dentro del cristal; incluye el efecto de la red.</dd>
-<dt>Deriva</dt><dd>Movimiento neto de los portadores causado por un campo eléctrico.</dd>
-<dt>Difusión</dt><dd>Movimiento neto de los portadores de donde hay más hacia donde hay menos.</dd>
-<dt>Movilidad</dt><dd>Velocidad de deriva por unidad de campo, μ = v<sub>d</sub>/E.</dd>
-<dt>Tiempo de vida</dt><dd>Tiempo promedio que vive un portador en exceso antes de recombinarse.</dd>
-<dt>Recombinación</dt><dd>Encuentro de un electrón y un hueco que desaparecen liberando energía como luz o calor.</dd>
-<dt>Zona de agotamiento</dt><dd>Región junto a la unión sin portadores libres, donde quedan iones fijos y un campo eléctrico.</dd>
-<dt>Potencial de contacto</dt><dd>Diferencia de potencial interna de una unión en equilibrio, V<sub>bi</sub>.</dd>
-<dt>Polarización directa e inversa</dt><dd>Voltaje que reduce (directa) o aumenta (inversa) la barrera de una unión.</dd>
-<dt>Factor de idealidad</dt><dd>Número n en la ecuación del diodo; vale 1 si domina la difusión y se acerca a 2 si domina la recombinación en la zona de agotamiento.</dd>
-<dt>Ruptura Zener y avalancha</dt><dd>Aumento brusco de la corriente inversa por efecto túnel (Zener) o por multiplicación por impacto (avalancha).</dd>
-<dt>Contacto Schottky y óhmico</dt><dd>Unión metal-semiconductor con barrera que rectifica (Schottky) o sin barrera efectiva (óhmico).</dd>
-<dt>Región activa, corte y saturación</dt><dd>Regiones de operación del BJT según la polarización de sus dos uniones.</dd>
-<dt>Voltaje umbral</dt><dd>Voltaje de compuerta a partir del cual se forma el canal de inversión de un MOSFET, V<sub>T</sub>.</dd>
-<dt>Estrangulamiento</dt><dd>Cierre del canal de un FET junto al drenaje, que hace que la corriente se sature.</dd>
-<dt>Transconductancia</dt><dd>Cambio de la corriente de salida por cambio del voltaje de entrada, g<sub>m</sub> = ∂I/∂V.</dd>
-<dt>Fotolitografía</dt><dd>Técnica de fabricación que transfiere un patrón a la oblea con luz, una máscara y una resina fotosensible.</dd>
-</dl></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M10 8h28v32H10Z" />
+        <path d="M16 16h16M16 24h16M16 32h10" />
+      </svg>
+    </div>
+    <div>
+      <small>Recursos</small>
+      <h2>Formulario, constantes y glosario</h2>
+      <p class="lead">
+        Lo esencial del curso en una sola página, para repasar o tener a la mano al resolver problemas.
+      </p>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">Constantes</button
+    ><button type="button" role="tab" data-t="form" aria-selected="false">Formulario</button
+    ><button type="button" role="tab" data-t="glos" aria-selected="false">Glosario</button>
+  </div>
+  <div class="pane" data-p="sim">
+    <div class="ktab">
+      <div><span>Carga elemental</span><b>q = 1.602176634×10⁻¹⁹ C</b><em>exacta</em></div>
+      <div><span>Constante de Planck</span><b>h = 6.62607015×10⁻³⁴ J·s</b><em>exacta; ħ = 1.054572×10⁻³⁴ J·s</em></div>
+      <div><span>Constante de Boltzmann</span><b>k = 1.380649×10⁻²³ J/K</b><em>exacta; 8.617333×10⁻⁵ eV/K</em></div>
+      <div><span>Velocidad de la luz</span><b>c = 299 792 458 m/s</b><em>exacta</em></div>
+      <div><span>Masa del electrón</span><b>m₀ = 9.1093837×10⁻³¹ kg</b><em></em></div>
+      <div><span>Permitividad del vacío</span><b>ε₀ = 8.8541878×10⁻¹⁴ F/cm</b><em>8.8541878×10⁻¹² F/m</em></div>
+      <div><span>Número de Avogadro</span><b>N_A = 6.02214076×10²³ mol⁻¹</b><em>exacta</em></div>
+      <div><span>Voltaje térmico a 300 K</span><b>kT/q = 25.85 mV</b><em>kT = 0.02585 eV</em></div>
+      <div><span>Producto hc</span><b>hc = 1239.84 eV·nm</b><em>λ(nm) ≈ 1240/E(eV)</em></div>
+      <div><span>Electrón-volt</span><b>1 eV = 1.602176634×10⁻¹⁹ J</b><em>exacta</em></div>
+    </div>
+    <h3 class="mini" style="margin-top: 24px">Código de colores del laboratorio</h3>
+    <div class="colors">
+      <div><i style="background: var(--cb)"></i><b>Electrones</b><span>y banda de conducción</span></div>
+      <div>
+        <i style="background: transparent; border: 2.5px solid var(--vb)"></i><b>Huecos</b
+        ><span>y banda de valencia</span>
+      </div>
+      <div><i style="background: var(--p)"></i><b>Donadores</b><span>fósforo, arsénico (tipo n)</span></div>
+      <div><i style="background: var(--b)"></i><b>Aceptores</b><span>boro (tipo p)</span></div>
+      <div><i style="background: var(--si)"></i><b>Silicio</b><span>átomos de la red</span></div>
+      <div><i style="background: #c47a3a"></i><b>Metal</b><span>contactos e interconexiones</span></div>
+    </div>
+    <h3 class="mini" style="margin-top: 24px">Silicio a 300 K (valores usados en el laboratorio)</h3>
+    <div class="ktab">
+      <div><span>Gap</span><b>E_g = 1.12 eV</b><em>indirecto</em></div>
+      <div><span>Densidades efectivas de estados</span><b>N_C = 2.8×10¹⁹, N_V = 1.04×10¹⁹ cm⁻³</b><em></em></div>
+      <div><span>Concentración intrínseca</span><b>n_i = 1.5×10¹⁰ cm⁻³</b><em>medidas recientes: 9.65×10⁹</em></div>
+      <div><span>Permitividad</span><b>ε_s = 11.7 ε₀ = 1.036×10⁻¹² F/cm</b><em></em></div>
+      <div><span>Movilidades</span><b>μ_n = 1350, μ_p = 480 cm²/V·s</b><em>dopado bajo</em></div>
+      <div><span>Red</span><b>a = 5.431 Å, 5.0×10²² átomos/cm³</b><em>afinidad χ = 4.05 eV</em></div>
+    </div>
+  </div>
+  <div class="pane" data-p="form" hidden>
+    <div class="theory formu">
+      <h3>Cuántica</h3>
+      <div class="fgrid">
+        <div>\[E=hf=\frac{hc}{\lambda}\]</div>
+        <div>\[\lambda=\frac{h}{p}\]</div>
+        <div>\[K_{\max}=hf-\phi\]</div>
+        <div>\[E_n=-\frac{13.6\ \text{eV}}{n^2}\]</div>
+        <div>\[E_n=\frac{n^2h^2}{8mL^2}\]</div>
+      </div>
+      <h3>Estadística y portadores</h3>
+      <div class="fgrid">
+        <div>\[f(E)=\frac{1}{1+e^{(E-E_F)/kT}}\]</div>
+        <div>\[n=N_Ce^{-(E_C-E_F)/kT}\]</div>
+        <div>\[p=N_Ve^{-(E_F-E_V)/kT}\]</div>
+        <div>\[np=n_i^2=N_CN_Ve^{-E_g/kT}\]</div>
+      </div>
+      <div class="fgrid">
+        <div>\[n+N_A^-=p+N_D^+\]</div>
+        <div>\[E_F-E_i=kT\ln\frac{n}{n_i}\]</div>
+      </div>
+      <h3>Transporte</h3>
+      <div class="fgrid">
+        <div>\[J=qn\mu_nE+qp\mu_pE+qD_n\frac{dn}{dx}-qD_p\frac{dp}{dx}\]</div>
+        <div>\[\sigma=q(n\mu_n+p\mu_p)\]</div>
+        <div>\[\frac{D}{\mu}=\frac{kT}{q}\]</div>
+        <div>\[L=\sqrt{D\tau}\]</div>
+      </div>
+      <h3>Unión PN</h3>
+      <div class="fgrid">
+        <div>\[V_{bi}=\frac{kT}{q}\ln\frac{N_AN_D}{n_i^2}\]</div>
+        <div>\[W=\sqrt{\frac{2\varepsilon_s(V_{bi}-V)}{q}\left(\frac{1}{N_A}+\frac{1}{N_D}\right)}\]</div>
+        <div>\[x_nN_D=x_pN_A\]</div>
+        <div>\[C_j=\frac{\varepsilon_sA}{W}\]</div>
+      </div>
+      <div class="fgrid">
+        <div>\[I=I_s\left(e^{qV/nkT}-1\right)\]</div>
+        <div>\[I_s=qAn_i^2\left(\frac{D_n}{L_nN_A}+\frac{D_p}{L_pN_D}\right)\]</div>
+      </div>
+      <h3>Diodos y optoelectrónica</h3>
+      <div class="fgrid">
+        <div>\[\phi_B=\phi_m-\chi\]</div>
+        <div>\[V_r\approx\frac{V_p}{fRC}\]</div>
+        <div>\[\lambda_c=\frac{hc}{E_g}\]</div>
+        <div>\[I=I_L-I_0\left(e^{qV/kT}-1\right)\]</div>
+        <div>\[V_{oc}=\frac{kT}{q}\ln\left(\frac{I_L}{I_0}+1\right)\]</div>
+      </div>
+      <h3>BJT</h3>
+      <div class="fgrid">
+        <div>\[I_E=I_B+I_C\]</div>
+        <div>\[I_C=\beta I_B\]</div>
+        <div>\[\alpha=\frac{\beta}{\beta+1}=\gamma\alpha_T\]</div>
+        <div>\[g_m=\frac{I_C}{V_T}\]</div>
+        <div>\[V_{CE}=V_{CC}-I_CR_C\]</div>
+      </div>
+      <h3>FET</h3>
+      <div class="fgrid">
+        <div>\[I_D=I_{DSS}\left(1-\frac{V_{GS}}{V_P}\right)^2\]</div>
+        <div>\[I_D=K(V_{GS}-V_T)^2\ \text{(saturación)}\]</div>
+        <div>\[I_D=K\left[2(V_{GS}-V_T)V_{DS}-V_{DS}^2\right]\ \text{(óhmica)}\]</div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" data-p="glos" hidden>
+    <dl class="glos">
+      <dt>Banda de conducción</dt>
+      <dd>
+        Banda de estados de energía, vacía a 0 K en un semiconductor, donde los electrones pueden moverse libremente.
+      </dd>
+      <dt>Banda de valencia</dt>
+      <dd>Banda de estados ocupados por los electrones de los enlaces covalentes.</dd>
+      <dt>Gap (banda prohibida)</dt>
+      <dd>Intervalo de energías sin estados entre la banda de valencia y la de conducción.</dd>
+      <dt>Gap directo e indirecto</dt>
+      <dd>
+        Directo: el mínimo de conducción y el máximo de valencia están en el mismo k, y la luz se emite con facilidad
+        (GaAs, GaN). Indirecto: están en distinto k y se necesita un fonón (Si, Ge).
+      </dd>
+      <dt>Hueco</dt>
+      <dd>Ausencia de un electrón en un enlace; se comporta como una partícula de carga positiva.</dd>
+      <dt>Portador mayoritario y minoritario</dt>
+      <dd>El tipo de portador más abundante (electrones en tipo n) y el menos abundante (huecos en tipo n).</dd>
+      <dt>Donador y aceptor</dt>
+      <dd>Impurezas que ceden un electrón (fósforo en Si) o capturan uno (boro en Si).</dd>
+      <dt>Nivel de Fermi</dt>
+      <dd>Energía donde la probabilidad de ocupación es 1/2; en equilibrio es la misma en todo el sistema.</dd>
+      <dt>Concentración intrínseca</dt>
+      <dd>Concentración de electrones (igual a la de huecos) en un semiconductor puro, n<sub>i</sub>.</dd>
+      <dt>Masa efectiva</dt>
+      <dd>Masa con la que un electrón responde a fuerzas dentro del cristal; incluye el efecto de la red.</dd>
+      <dt>Deriva</dt>
+      <dd>Movimiento neto de los portadores causado por un campo eléctrico.</dd>
+      <dt>Difusión</dt>
+      <dd>Movimiento neto de los portadores de donde hay más hacia donde hay menos.</dd>
+      <dt>Movilidad</dt>
+      <dd>Velocidad de deriva por unidad de campo, μ = v<sub>d</sub>/E.</dd>
+      <dt>Tiempo de vida</dt>
+      <dd>Tiempo promedio que vive un portador en exceso antes de recombinarse.</dd>
+      <dt>Recombinación</dt>
+      <dd>Encuentro de un electrón y un hueco que desaparecen liberando energía como luz o calor.</dd>
+      <dt>Zona de agotamiento</dt>
+      <dd>Región junto a la unión sin portadores libres, donde quedan iones fijos y un campo eléctrico.</dd>
+      <dt>Potencial de contacto</dt>
+      <dd>Diferencia de potencial interna de una unión en equilibrio, V<sub>bi</sub>.</dd>
+      <dt>Polarización directa e inversa</dt>
+      <dd>Voltaje que reduce (directa) o aumenta (inversa) la barrera de una unión.</dd>
+      <dt>Factor de idealidad</dt>
+      <dd>
+        Número n en la ecuación del diodo; vale 1 si domina la difusión y se acerca a 2 si domina la recombinación en la
+        zona de agotamiento.
+      </dd>
+      <dt>Ruptura Zener y avalancha</dt>
+      <dd>
+        Aumento brusco de la corriente inversa por efecto túnel (Zener) o por multiplicación por impacto (avalancha).
+      </dd>
+      <dt>Contacto Schottky y óhmico</dt>
+      <dd>Unión metal-semiconductor con barrera que rectifica (Schottky) o sin barrera efectiva (óhmico).</dd>
+      <dt>Región activa, corte y saturación</dt>
+      <dd>Regiones de operación del BJT según la polarización de sus dos uniones.</dd>
+      <dt>Voltaje umbral</dt>
+      <dd>Voltaje de compuerta a partir del cual se forma el canal de inversión de un MOSFET, V<sub>T</sub>.</dd>
+      <dt>Estrangulamiento</dt>
+      <dd>Cierre del canal de un FET junto al drenaje, que hace que la corriente se sature.</dd>
+      <dt>Transconductancia</dt>
+      <dd>Cambio de la corriente de salida por cambio del voltaje de entrada, g<sub>m</sub> = ∂I/∂V.</dd>
+      <dt>Fotolitografía</dt>
+      <dd>
+        Técnica de fabricación que transfiere un patrón a la oblea con luz, una máscara y una resina fotosensible.
+      </dd>
+    </dl>
+  </div>
 </section>

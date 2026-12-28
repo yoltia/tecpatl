@@ -1,0 +1,9 @@
+{
+  "editor.wordWrap": "on",
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[python]": { "editor.defaultFormatter": null, "editor.formatOnSave": false },
+  "[markdown]": { "editor.formatOnSave": false },
+  "files.exclude": { "dist": false, "node_modules": true },
+  "search.exclude": { "dist": true, "node_modules": true, "src/vendor": true, "src/js/reference.js": true }
+}

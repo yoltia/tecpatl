@@ -1,51 +1,349 @@
 <section class="mod" id="v-diodos">
-<div class="shead"><div class="sic"><svg viewBox="0 0 48 48" aria-hidden="true" class=""><path d="M4 24h12M32 24h12"/><path d="M16 12v24l16-12Z"/><path d="M32 12v24"/></svg></div><div><small>Unión PN y diodos</small><h2>La familia de los diodos</h2><p class="lead">La misma unión PN, usada de cuatro maneras: como válvula que convierte corriente alterna en directa, como referencia de voltaje cuando se rompe a propósito, como contacto con un metal y como capacitor que cambia con el voltaje.</p><p class="guide"><b>Pregunta guía.</b> ¿Qué más puede hacer una unión PN además de dejar pasar la corriente en un solo sentido?</p><details class="objs"><summary>Objetivos de aprendizaje</summary><p>Al terminar esta estación podrás:</p><ul><li>Analizar rectificadores de media onda y de onda completa, con y sin filtro.</li><li>Diferenciar la ruptura Zener de la avalancha.</li><li>Distinguir un contacto Schottky de uno óhmico y explicar la capacitancia de la unión.</li></ul></details></div></div>
-<div class="stabs" role="tablist"><button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button></div>
-<div class="pane" data-p="sim">
-<div class="lab">
-<div class="stack"><figure><canvas id="dc" aria-label="Simulación de diodos"></canvas></figure><figure><canvas id="dg" aria-label="Gráfica del diodo"></canvas></figure></div>
-<div class="side">
-<div class="ctl"><label>Aplicación</label><div class="chips" id="dmode"></div></div>
-<div id="dd-rect" class="sub">
-<div class="ctl"><label>Rectificador</label><div class="chips" id="dwave"></div></div>
-<div class="ctl"><label>Tipo de diodo</label><div class="chips" id="ddio"></div></div>
-<div class="ctl"><label for="dVp"><span>Voltaje pico de entrada</span> <output id="dVpo"></output></label><input type="range" id="dVp" min="2" max="20" step="1" value="12"></div>
-<label class="check"><input type="checkbox" id="dfilt"> Capacitor de filtro</label>
-<div class="ctl"><label for="dC"><span>Capacitor</span> <output id="dCo"></output></label><input type="range" id="dC" min="10" max="1000" step="10" value="100"></div>
-</div>
-<div id="dd-zener" class="sub">
-<div class="ctl"><label>Mecanismo</label><div class="chips" id="dzt"></div></div>
-<div class="ctl"><label for="dVR"><span>Voltaje inverso V<sub>R</sub></span> <output id="dVRo"></output></label><input type="range" id="dVR" min="0" max="8" step="0.1" value="0"></div>
-</div>
-<div id="dd-schottky" class="sub">
-<div class="ctl"><label for="dphi"><span>Función trabajo del metal φ<sub>m</sub></span> <output id="dphio"></output></label><input type="range" id="dphi" min="3.8" max="5.1" step="0.01" value="4.6"></div>
-<div class="ctl"><label for="dND"><span>Dopado del silicio N<sub>D</sub></span> <output id="dNDo"></output></label><input type="range" id="dND" min="15" max="18" step="0.1" value="16"></div>
-<p class="hint">Referencias: Al 4.28 eV, Ti 4.33 eV, Cr 4.5 eV, Au 5.1 eV. Modelo ideal de Schottky-Mott; en la práctica los estados de superficie fijan la barrera entre 0.5 y 0.9 eV.</p>
-</div>
-<div id="dd-cap" class="sub">
-<div class="ctl"><label for="dVc"><span>Voltaje aplicado</span> <output id="dVco"></output></label><input type="range" id="dVc" min="-10" max="0.5" step="0.05" value="-3"></div>
-<div class="ctl"><label for="dNDc"><span>Dopado del lado n</span> <output id="dNDco"></output></label><input type="range" id="dNDc" min="15" max="17" step="0.1" value="16"></div>
-</div>
-<div class="read" id="dread"><div><span></span><b id="rd1"></b></div><div><span></span><b id="rd2"></b></div><div><span></span><b id="rd3"></b></div><div><span></span><b id="rd4"></b></div><div><span></span><b id="rd5"></b></div><div><span></span><b id="rd6"></b></div></div>
-</div></div>
-</div>
-<div class="pane" data-p="preg" hidden><p class="hint">Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación, compruébalo y regresa.</p><div class="quiz" id="q-diodos"></div></div>
-<div class="pane" data-p="prob" hidden><div class="probs" id="p-diodos"></div></div>
-<div class="pane" data-p="teo" hidden><div class="theory">
-<div class="nutshell"><small>En pocas palabras</small><h3>Una unión, muchos usos</h3><p>Todo diodo es una unión con su barrera, y cada tipo aprovecha un aspecto distinto. En directa conduce a partir de unos 0.6 V en silicio; en inversa hay una pequeña fuga y, al llegar a la ruptura, conduce de golpe, lo que el Zener usa como referencia de voltaje. La zona de agotamiento es un capacitor cuyo ancho cambia con el voltaje (varactor), y una unión metal-semiconductor (Schottky) cae menos voltaje y conmuta más rápido.</p><p class="ncav"><b>Ojo:</b> Los modelos aquí ignoran efectos de alta corriente y de temperatura que en un circuito real importan.</p></div>
+  <div class="shead">
+    <div class="sic">
+      <svg viewBox="0 0 48 48" aria-hidden="true" class="">
+        <path d="M4 24h12M32 24h12" />
+        <path d="M16 12v24l16-12Z" />
+        <path d="M32 12v24" />
+      </svg>
+    </div>
+    <div>
+      <small>Unión PN y diodos</small>
+      <h2>La familia de los diodos</h2>
+      <p class="lead">
+        La misma unión PN, usada de cuatro maneras: como válvula que convierte corriente alterna en directa, como
+        referencia de voltaje cuando se rompe a propósito, como contacto con un metal y como capacitor que cambia con el
+        voltaje.
+      </p>
+      <p class="guide">
+        <b>Pregunta guía.</b> ¿Qué más puede hacer una unión PN además de dejar pasar la corriente en un solo sentido?
+      </p>
+      <details class="objs">
+        <summary>Objetivos de aprendizaje</summary>
+        <p>Al terminar esta estación podrás:</p>
+        <ul>
+          <li>Analizar rectificadores de media onda y de onda completa, con y sin filtro.</li>
+          <li>Diferenciar la ruptura Zener de la avalancha.</li>
+          <li>Distinguir un contacto Schottky de uno óhmico y explicar la capacitancia de la unión.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+  <div class="stabs" role="tablist">
+    <button type="button" role="tab" data-t="sim" aria-selected="true">Simulación</button
+    ><button type="button" role="tab" data-t="preg" aria-selected="false">Preguntas</button
+    ><button type="button" role="tab" data-t="prob" aria-selected="false">Problemas</button
+    ><button type="button" role="tab" data-t="teo" aria-selected="false">Teoría</button>
+  </div>
+  <div class="pane" data-p="sim">
+    <div class="lab">
+      <div class="stack">
+        <figure><canvas id="dc" aria-label="Simulación de diodos"></canvas></figure>
+        <figure><canvas id="dg" aria-label="Gráfica del diodo"></canvas></figure>
+      </div>
+      <div class="side">
+        <div class="ctl">
+          <label>Aplicación</label>
+          <div class="chips" id="dmode"></div>
+        </div>
+        <div id="dd-rect" class="sub">
+          <div class="ctl">
+            <label>Rectificador</label>
+            <div class="chips" id="dwave"></div>
+          </div>
+          <div class="ctl">
+            <label>Tipo de diodo</label>
+            <div class="chips" id="ddio"></div>
+          </div>
+          <div class="ctl">
+            <label for="dVp"><span>Voltaje pico de entrada</span> <output id="dVpo"></output></label
+            ><input type="range" id="dVp" min="2" max="20" step="1" value="12" />
+          </div>
+          <label class="check"><input type="checkbox" id="dfilt" /> Capacitor de filtro</label>
+          <div class="ctl">
+            <label for="dC"><span>Capacitor</span> <output id="dCo"></output></label
+            ><input type="range" id="dC" min="10" max="1000" step="10" value="100" />
+          </div>
+        </div>
+        <div id="dd-zener" class="sub">
+          <div class="ctl">
+            <label>Mecanismo</label>
+            <div class="chips" id="dzt"></div>
+          </div>
+          <div class="ctl">
+            <label for="dVR"
+              ><span>Voltaje inverso V<sub>R</sub></span> <output id="dVRo"></output></label
+            ><input type="range" id="dVR" min="0" max="8" step="0.1" value="0" />
+          </div>
+        </div>
+        <div id="dd-schottky" class="sub">
+          <div class="ctl">
+            <label for="dphi"
+              ><span>Función trabajo del metal φ<sub>m</sub></span> <output id="dphio"></output></label
+            ><input type="range" id="dphi" min="3.8" max="5.1" step="0.01" value="4.6" />
+          </div>
+          <div class="ctl">
+            <label for="dND"
+              ><span>Dopado del silicio N<sub>D</sub></span> <output id="dNDo"></output></label
+            ><input type="range" id="dND" min="15" max="18" step="0.1" value="16" />
+          </div>
+          <p class="hint">
+            Referencias: Al 4.28 eV, Ti 4.33 eV, Cr 4.5 eV, Au 5.1 eV. Modelo ideal de Schottky-Mott; en la práctica los
+            estados de superficie fijan la barrera entre 0.5 y 0.9 eV.
+          </p>
+        </div>
+        <div id="dd-cap" class="sub">
+          <div class="ctl">
+            <label for="dVc"><span>Voltaje aplicado</span> <output id="dVco"></output></label
+            ><input type="range" id="dVc" min="-10" max="0.5" step="0.05" value="-3" />
+          </div>
+          <div class="ctl">
+            <label for="dNDc"><span>Dopado del lado n</span> <output id="dNDco"></output></label
+            ><input type="range" id="dNDc" min="15" max="17" step="0.1" value="16" />
+          </div>
+        </div>
+        <div class="read" id="dread">
+          <div><span></span><b id="rd1"></b></div>
+          <div><span></span><b id="rd2"></b></div>
+          <div><span></span><b id="rd3"></b></div>
+          <div><span></span><b id="rd4"></b></div>
+          <div><span></span><b id="rd5"></b></div>
+          <div><span></span><b id="rd6"></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="pane" data-p="preg" hidden>
+    <p class="hint">
+      Responde con la simulación a la mano: cuando una pregunta diga "Observa", cambia a la pestaña Simulación,
+      compruébalo y regresa.
+    </p>
+    <div class="quiz" id="q-diodos"></div>
+  </div>
+  <div class="pane" data-p="prob" hidden><div class="probs" id="p-diodos"></div></div>
+  <div class="pane" data-p="teo" hidden>
+    <div class="theory">
+      <div class="nutshell">
+        <small>En pocas palabras</small>
+        <h3>Una unión, muchos usos</h3>
+        <p>
+          Todo diodo es una unión con su barrera, y cada tipo aprovecha un aspecto distinto. En directa conduce a partir
+          de unos 0.6 V en silicio; en inversa hay una pequeña fuga y, al llegar a la ruptura, conduce de golpe, lo que
+          el Zener usa como referencia de voltaje. La zona de agotamiento es un capacitor cuyo ancho cambia con el
+          voltaje (varactor), y una unión metal-semiconductor (Schottky) cae menos voltaje y conmuta más rápido.
+        </p>
+        <p class="ncav">
+          <b>Ojo:</b> Los modelos aquí ignoran efectos de alta corriente y de temperatura que en un circuito real
+          importan.
+        </p>
+      </div>
 
-<div class="symblk"><h3>El símbolo y lo que dice</h3><p>Todos los diodos comparten el triángulo (la unión, y la dirección de conducción) y la barra del cátodo; la forma de la barra o unas flechas dicen qué tipo de diodo es.</p><div class="symgrid"><figure class="symc"><svg viewBox="0 0 140 90" width="140" height="90" role="img"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 45h50M84 45h48"/><path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12"/><path d="M84 28v34"/></g><text x="18" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">A</text><text x="122" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">K</text></svg><figcaption><b>Diodo rectificador</b><span>La barra es el cátodo, marcado con una franja en el encapsulado real (como la del 1N4148 en Hojas de datos). Conduce de A a K.</span></figcaption></figure><figure class="symc"><svg viewBox="0 0 140 90" width="140" height="90" role="img"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 45h50M84 45h48"/><path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12"/><path d="M78 24l6 4v34l6 4"/></g><text x="18" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">A</text><text x="122" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">K</text></svg><figcaption><b>Diodo Zener</b><span>Las «alas» de la barra recuerdan una Z. Se usa en inversa: al llegar al voltaje Zener conduce y lo mantiene casi fijo, por eso sirve como referencia de voltaje.</span></figcaption></figure><figure class="symc"><svg viewBox="0 0 140 90" width="140" height="90" role="img"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 45h50M84 45h48"/><path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12"/><path d="M78 34v-6h6v34h6v-6"/></g><text x="18" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">A</text><text x="122" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">K</text></svg><figcaption><b>Diodo Schottky</b><span>La barra en forma de S. Es una unión metal-semiconductor: cae menos voltaje en directa (≈ 0.3 V) y conmuta más rápido, porque no guarda portadores minoritarios.</span></figcaption></figure><figure class="symc"><svg viewBox="0 0 140 90" width="140" height="90" role="img"><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 45h50M84 45h48"/><path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12"/><path d="M84 28v34"/><path d="M74 22l12-12M80 10h6v6M86 26l12-12M92 14h6v6"/></g><text x="18" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">A</text><text x="122" y="32" font-size="13" text-anchor="middle" fill="currentColor" stroke="none" font-weight="600">K</text></svg><figcaption><b>LED</b><span>Las flechas salen: el diodo emite luz al recombinarse electrones y huecos en la unión. El color lo fija el gap del material.</span></figcaption></figure></div></div>
+      <div class="symblk">
+        <h3>El símbolo y lo que dice</h3>
+        <p>
+          Todos los diodos comparten el triángulo (la unión, y la dirección de conducción) y la barra del cátodo; la
+          forma de la barra o unas flechas dicen qué tipo de diodo es.
+        </p>
+        <div class="symgrid">
+          <figure class="symc">
+            <svg viewBox="0 0 140 90" width="140" height="90" role="img">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 45h50M84 45h48" />
+                <path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12" />
+                <path d="M84 28v34" />
+              </g>
+              <text
+                x="18"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                A
+              </text>
+              <text
+                x="122"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                K
+              </text>
+            </svg>
+            <figcaption>
+              <b>Diodo rectificador</b
+              ><span
+                >La barra es el cátodo, marcado con una franja en el encapsulado real (como la del 1N4148 en Hojas de
+                datos). Conduce de A a K.</span
+              >
+            </figcaption>
+          </figure>
+          <figure class="symc">
+            <svg viewBox="0 0 140 90" width="140" height="90" role="img">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 45h50M84 45h48" />
+                <path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12" />
+                <path d="M78 24l6 4v34l6 4" />
+              </g>
+              <text
+                x="18"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                A
+              </text>
+              <text
+                x="122"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                K
+              </text>
+            </svg>
+            <figcaption>
+              <b>Diodo Zener</b
+              ><span
+                >Las «alas» de la barra recuerdan una Z. Se usa en inversa: al llegar al voltaje Zener conduce y lo
+                mantiene casi fijo, por eso sirve como referencia de voltaje.</span
+              >
+            </figcaption>
+          </figure>
+          <figure class="symc">
+            <svg viewBox="0 0 140 90" width="140" height="90" role="img">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 45h50M84 45h48" />
+                <path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12" />
+                <path d="M78 34v-6h6v34h6v-6" />
+              </g>
+              <text
+                x="18"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                A
+              </text>
+              <text
+                x="122"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                K
+              </text>
+            </svg>
+            <figcaption>
+              <b>Diodo Schottky</b
+              ><span
+                >La barra en forma de S. Es una unión metal-semiconductor: cae menos voltaje en directa (≈ 0.3 V) y
+                conmuta más rápido, porque no guarda portadores minoritarios.</span
+              >
+            </figcaption>
+          </figure>
+          <figure class="symc">
+            <svg viewBox="0 0 140 90" width="140" height="90" role="img">
+              <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M8 45h50M84 45h48" />
+                <path d="M58 28v34l26-17Z" fill="currentColor" fill-opacity=".12" />
+                <path d="M84 28v34" />
+                <path d="M74 22l12-12M80 10h6v6M86 26l12-12M92 14h6v6" />
+              </g>
+              <text
+                x="18"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                A
+              </text>
+              <text
+                x="122"
+                y="32"
+                font-size="13"
+                text-anchor="middle"
+                fill="currentColor"
+                stroke="none"
+                font-weight="600">
+                K
+              </text>
+            </svg>
+            <figcaption>
+              <b>LED</b
+              ><span
+                >Las flechas salen: el diodo emite luz al recombinarse electrones y huecos en la unión. El color lo fija
+                el gap del material.</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </div>
 
-<p>Rectificación: con entrada \(v=V_p\sin\omega t\), el rectificador de media onda entrega \(V_{DC}\approx V_p/\pi\) y el de onda completa \(V_{DC}\approx 2V_p/\pi\) (menos las caídas de los diodos). Con un capacitor de filtro el rizo pico a pico es aproximadamente</p>
-\[V_r\approx\frac{V_p}{f_rRC},\]
-<p>con \(f_r\) la frecuencia del rizo (60 Hz en media onda, 120 Hz en onda completa).</p>
-<p>Ruptura: en inversa el campo en la zona de agotamiento crece como \(\mathcal{E}_{\max}\approx 2(V_{bi}+V_R)/W\). En uniones muy dopadas (W de decenas de nm) los electrones atraviesan el gap por efecto túnel: ruptura Zener, típica debajo de unos 5 V y con coeficiente de temperatura negativo. En uniones poco dopadas los portadores ganan energía suficiente para ionizar átomos por impacto y se multiplican: avalancha, con coeficiente positivo.</p>
-<p>Contacto metal-semiconductor (tipo n): si \(\phi_m>\phi_s\) aparece una barrera</p>
-\[\phi_B=\phi_m-\chi,\qquad J=A^*T^2e^{-q\phi_B/kT}\left(e^{qV/kT}-1\right),\]
-<p>con \(A^*\approx112\ \text{A/cm}^2\text{K}^2\) para Si tipo n. Conduce con portadores mayoritarios, enciende con menos voltaje y conmuta más rápido que un diodo PN. Si \(\phi_m<\phi_s\), o si el semiconductor está muy dopado y la barrera es tan delgada que se cruza por túnel, el contacto es óhmico.</p>
-<p>Capacitancia de la unión (p⁺n): la zona de agotamiento es el dieléctrico de un capacitor de placas separadas una distancia W,</p>
-\[C_j=\frac{\varepsilon_sA}{W}=A\sqrt{\frac{q\varepsilon_sN_D}{2(V_{bi}-V)}},\qquad f=\frac{1}{2\pi\sqrt{LC_j}}.\]
-<p>El varactor aprovecha esta dependencia para sintonizar circuitos con voltaje.</p>
-<div class="limits"><h3>Modelo y límites</h3><p><b>Qué se calcula.</b> Rectificador con diodo de caída constante y capacitor con descarga exponencial; ruptura con voltaje fijo; contacto Schottky con emisión termoiónica y regla de Schottky-Mott; capacitancia de una unión p⁺n abrupta.</p><p><b>Aproximaciones.</b> En el rectificador el diodo es un interruptor con caída fija; la resistencia dinámica del Zener (8 Ω) es un valor representativo y la curva después de la ruptura es lineal; las animaciones de túnel y avalancha son cualitativas; la regla de Schottky-Mott ignora los estados de superficie (las barreras reales en silicio tipo n están entre 0.5 y 0.9 eV); el contacto óhmico se dibuja como una resistencia fija; A* = 112 A/cm²K².</p><p><b>Deja de valer cuando.</b> Importan las altas frecuencias (tiempo de recuperación inversa), la temperatura (coeficientes de V<sub>Z</sub>) o la unión es gradual (entonces C ∝ V<sup>−1/3</sup>).</p><p class="refs"><b>Referencias.</b> A. S. Sedra y K. C. Smith, <i>Circuitos microelectrónicos</i> (McGraw-Hill); E. H. Rhoderick y R. H. Williams, <i>Metal-Semiconductor Contacts</i>, 2.ª ed. (Oxford, 1988); S. M. Sze y K. K. Ng, <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 2 y 3; D. A. Neamen, <i>Semiconductor Physics and Devices</i>, 4.ª ed. (McGraw-Hill, 2012), cap. 8 y 9.</p></div>
-</div></div>
+      <p>
+        Rectificación: con entrada \(v=V_p\sin\omega t\), el rectificador de media onda entrega \(V_{DC}\approx
+        V_p/\pi\) y el de onda completa \(V_{DC}\approx 2V_p/\pi\) (menos las caídas de los diodos). Con un capacitor de
+        filtro el rizo pico a pico es aproximadamente
+      </p>
+      \[V_r\approx\frac{V_p}{f_rRC},\]
+      <p>con \(f_r\) la frecuencia del rizo (60 Hz en media onda, 120 Hz en onda completa).</p>
+      <p>
+        Ruptura: en inversa el campo en la zona de agotamiento crece como \(\mathcal{E}_{\max}\approx 2(V_{bi}+V_R)/W\).
+        En uniones muy dopadas (W de decenas de nm) los electrones atraviesan el gap por efecto túnel: ruptura Zener,
+        típica debajo de unos 5 V y con coeficiente de temperatura negativo. En uniones poco dopadas los portadores
+        ganan energía suficiente para ionizar átomos por impacto y se multiplican: avalancha, con coeficiente positivo.
+      </p>
+      <p>Contacto metal-semiconductor (tipo n): si \(\phi_m>\phi_s\) aparece una barrera</p>
+      \[\phi_B=\phi_m-\chi,\qquad J=A^*T^2e^{-q\phi_B/kT}\left(e^{qV/kT}-1\right),\]
+      <p>
+        con \(A^*\approx112\ \text{A/cm}^2\text{K}^2\) para Si tipo n. Conduce con portadores mayoritarios, enciende con
+        menos voltaje y conmuta más rápido que un diodo PN. Si \(\phi_m<\phi_s\), o si el semiconductor está muy dopado
+        y la barrera es tan delgada que se cruza por túnel, el contacto es óhmico.
+      </p>
+      <p>
+        Capacitancia de la unión (p⁺n): la zona de agotamiento es el dieléctrico de un capacitor de placas separadas una
+        distancia W,
+      </p>
+      \[C_j=\frac{\varepsilon_sA}{W}=A\sqrt{\frac{q\varepsilon_sN_D}{2(V_{bi}-V)}},\qquad f=\frac{1}{2\pi\sqrt{LC_j}}.\]
+      <p>El varactor aprovecha esta dependencia para sintonizar circuitos con voltaje.</p>
+      <div class="limits">
+        <h3>Modelo y límites</h3>
+        <p>
+          <b>Qué se calcula.</b> Rectificador con diodo de caída constante y capacitor con descarga exponencial; ruptura
+          con voltaje fijo; contacto Schottky con emisión termoiónica y regla de Schottky-Mott; capacitancia de una
+          unión p⁺n abrupta.
+        </p>
+        <p>
+          <b>Aproximaciones.</b> En el rectificador el diodo es un interruptor con caída fija; la resistencia dinámica
+          del Zener (8 Ω) es un valor representativo y la curva después de la ruptura es lineal; las animaciones de
+          túnel y avalancha son cualitativas; la regla de Schottky-Mott ignora los estados de superficie (las barreras
+          reales en silicio tipo n están entre 0.5 y 0.9 eV); el contacto óhmico se dibuja como una resistencia fija; A*
+          = 112 A/cm²K².
+        </p>
+        <p>
+          <b>Deja de valer cuando.</b> Importan las altas frecuencias (tiempo de recuperación inversa), la temperatura
+          (coeficientes de V<sub>Z</sub>) o la unión es gradual (entonces C ∝ V<sup>−1/3</sup>).
+        </p>
+        <p class="refs">
+          <b>Referencias.</b> A. S. Sedra y K. C. Smith, <i>Circuitos microelectrónicos</i> (McGraw-Hill); E. H.
+          Rhoderick y R. H. Williams, <i>Metal-Semiconductor Contacts</i>, 2.ª ed. (Oxford, 1988); S. M. Sze y K. K. Ng,
+          <i>Physics of Semiconductor Devices</i>, 3.ª ed. (Wiley, 2007), cap. 2 y 3; D. A. Neamen,
+          <i>Semiconductor Physics and Devices</i>, 4.ª ed. (McGraw-Hill, 2012), cap. 8 y 9.
+        </p>
+      </div>
+    </div>
+  </div>
 </section>
