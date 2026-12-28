@@ -42,6 +42,9 @@ def bisect(f, lo, hi, n=200):
 
 cases = []
 def add(group, name, js, expected, tol):
+    # 10 cifras significativas: muy por debajo de cualquier tolerancia, y el archivo sale idéntico
+    # aunque numpy o el procesador cambien el último dígito (así la revisión de GitHub Actions no falla)
+    if isinstance(expected, float): expected = float(f'{expected:.10g}')
     cases.append({'grupo': group, 'nombre': name, 'js': js, 'esperado': expected, 'tol': tol})
 
 # 1. Portadores: neutralidad de carga resuelta por bisección sobre E_F (no con la fórmula cerrada).
