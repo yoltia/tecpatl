@@ -27,7 +27,7 @@ Es un sitio estático: no necesita servidor ni base de datos. El trabajo de cada
 ```
 npm install       # una vez
 npm run build     # construye dist/
-npm run serve     # http://localhost:8000
+npm run serve     # http://localhost:8000 (o el siguiente puerto libre)
 npm test          # construye y corre todas las revisiones (requiere Python con playwright)
 ```
 
