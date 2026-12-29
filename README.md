@@ -39,14 +39,6 @@ La organización del código y cómo agregar una estación están en [docs/CONTR
 2. En *Settings → Pages*, elige *Source: GitHub Actions*.
 3. Cada vez que subas cambios a `main`, el flujo `.github/workflows/ci.yml` construye el sitio, corre todas las pruebas y, solo si pasan, lo publica.
 
-**Contador de visitas (opcional).** Crea una cuenta gratuita en [goatcounter.com](https://www.goatcounter.com) con un código (por ejemplo `tecpatl`), activa en su configuración *Allow adding visitor counts on your website* y escribe ese código en `manifest.json`, en `"goatcounter"`. El inicio mostrará el total de visitas. GoatCounter no usa cookies ni guarda datos personales, y no cuenta las visitas desde `localhost`.
-
-## Archivarlo en Zenodo (DOI)
-
-1. Entra a [zenodo.org](https://zenodo.org) con tu cuenta de GitHub y, en *GitHub*, activa el repositorio `tecpatl`.
-2. En GitHub, crea un *Release* desde la etiqueta `v1.0.0`. Zenodo lo archiva solo y le asigna un DOI, con los datos de `.zenodo.json`.
-3. Escribe el DOI en `manifest.json` (campo `"doi"`, por ejemplo `10.5281/zenodo.1234567`) y en `CITATION.cff` (agrega una línea `doi: 10.5281/zenodo.1234567`). Al construir, la página «Licencia, cita y contribuir» cambia sola la cita para usar el DOI. Cada versión recibe su propio DOI; el DOI «concepto» siempre apunta a la más reciente y es el que conviene poner.
-
 ## Verificación y validación
 
 - **Verificación:** 148 pruebas automáticas, incluidas 67 comparaciones con implementaciones independientes en Python (bisección, Poisson integrado, matriz de transferencia, diagonalización).

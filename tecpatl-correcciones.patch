@@ -1,0 +1,110 @@
+From 17d6bf35d73ea7f8fbbb38775b57913e9dafe1d4 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 16:35:22 -0600
+Subject: [PATCH 1/2] =?UTF-8?q?Modo=20oscuro:=20l=C3=ADneas=20y=20puntos?=
+ =?UTF-8?q?=20del=20ajuste=20legibles;=20leyenda=20de=20la=20oblea=20sin?=
+ =?UTF-8?q?=20sub=C3=ADndices=20separados?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/js/core.js         | 5 +++++
+ src/js/exp.js          | 7 +++++--
+ src/js/m-produccion.js | 2 +-
+ 3 files changed, 11 insertions(+), 3 deletions(-)
+
+diff --git a/src/js/core.js b/src/js/core.js
+index 5e67067..86f9dde 100644
+--- a/src/js/core.js
++++ b/src/js/core.js
+@@ -32,6 +32,11 @@ window.LAB = (() => {
+     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', refresh);
+   } catch (e) {}
+   const rgba = (c, a) => {
++    // acepta también #rrggbb: antes se leían mal sus dígitos y el color salía casi negro
++    if (c[0] === '#' && c.length === 7) {
++      const n = parseInt(c.slice(1), 16);
++      return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`;
++    }
+     const m = c.match(/[\d.]+/g) || [0, 0, 0];
+     return `rgba(${m[0]},${m[1]},${m[2]},${a})`;
+   };
+diff --git a/src/js/exp.js b/src/js/exp.js
+index d7c1392..9793346 100644
+--- a/src/js/exp.js
++++ b/src/js/exp.js
+@@ -2,7 +2,8 @@
+   const L = LAB,
+     { pal, rgba } = L;
+   const kB = CONST.kB,
+-    COLS = ['#0b4f8a', '#c1121f', '#0d8a7a', '#a8327f', '#c9822b', '#6d5bd0', '#2f7d32'];
++    COLS = ['#0b4f8a', '#c1121f', '#0d8a7a', '#a8327f', '#c9822b', '#6d5bd0', '#2f7d32'],
++    COLS_OSC = ['#5aa2e6', '#ff5a64', '#2fc4ae', '#e46bbd', '#e5a04f', '#a596f5', '#6fc274']; // las mismas series, legibles sobre fondo oscuro
+   const noise = (x, r = 0.01) => x * (1 + r * L.gauss());
+   const esc = s =>
+     String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+@@ -673,8 +674,10 @@
+     L.text(c, E.yl, x0 + 6, y1 + 2, pal.mut, 12, 'left');
+     const series = [...new Set(rows.map(E.ser))];
+     ui.series = series;
++    const oscuro = (pal.bg.match(/[\d.]+/g) || [255]).slice(0, 3).every(v => +v < 128),
++      cols = oscuro ? COLS_OSC : COLS;
+     const col = s =>
+-      s.includes('lab') ? pal.vb : COLS[series.filter(z => !z.includes('lab')).indexOf(s) % COLS.length];
++      s.includes('lab') ? pal.vb : cols[series.filter(z => !z.includes('lab')).indexOf(s) % cols.length];
+     c.save();
+     c.beginPath();
+     c.rect(x0, y1, x1 - x0, y0 - y1);
+diff --git a/src/js/m-produccion.js b/src/js/m-produccion.js
+index e26d733..369f472 100644
+--- a/src/js/m-produccion.js
++++ b/src/js/m-produccion.js
+@@ -554,7 +554,7 @@
+       const ds = () => {
+         const pr = PRODUCTS[S.prod];
+         L.$('#v-produccion .binleg').innerHTML = pr.bins
+-          .map((b, k) => `<i style="background:${BINCOL[k]}"></i>${sub(b)}`)
++          .map((b, k) => `<span><i style="background:${BINCOL[k]}"></i>${sub(b)}</span>`)
+           .join(' ');
+         L.$('#prds').innerHTML =
+           `<b>Límites de la hoja de datos</b> (${pr.ds}): ` +
+-- 
+2.43.0
+
+
+From 5c4ccaed1485c1da4cbe2cad3e1f4aaae446014d Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Mon, 28 Dec 2026 16:36:19 -0600
+Subject: [PATCH 2/2] =?UTF-8?q?Experimentos:=20marcas=20del=20eje=20logar?=
+ =?UTF-8?q?=C3=ADtmico=20en=20d=C3=A9cadas=20enteras?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+---
+ src/js/exp.js | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/src/js/exp.js b/src/js/exp.js
+index 9793346..9279aa5 100644
+--- a/src/js/exp.js
++++ b/src/js/exp.js
+@@ -657,9 +657,11 @@
+         return y0 - ((v - ymin) / (ymax - ymin || 1)) * (y0 - y1);
+       };
+     ui.map = { X, Y, x0, x1, y0, y1, xmin, xmax, ymin, ymax, logy };
+-    for (let k = 0; k <= 5; k++) {
+-      const v = ymin + ((ymax - ymin) * k) / 5,
+-        y = y0 - ((y0 - y1) * k) / 5;
++    // en escala logarítmica las marcas van en décadas enteras, para que la etiqueta coincida con su posición
++    const pasoY = logy ? Math.max(1, Math.ceil((ymax - ymin) / 8)) : (ymax - ymin) / 5;
++    for (let k = 0; k * pasoY <= ymax - ymin + 1e-9 * pasoY; k++) {
++      const v = ymin + k * pasoY,
++        y = y0 - ((y0 - y1) * (v - ymin)) / (ymax - ymin || 1);
+       L.line(c, x0, y, x1, y, pal.line, 1);
+       L.text(c, logy ? '10' + L.supn(Math.round(v)) : fmt(v, 2), x0 - 6, y, pal.mut, 11, 'right');
+     }
+-- 
+2.43.0
+
